@@ -126,8 +126,8 @@ h2{font:700 25px/1.18 var(--h);letter-spacing:-.01em;margin:0 0 10px}
 
 /* why */
 .why{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
-.why li{display:grid;grid-template-columns:124px 1fr;gap:14px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
-.why b{font:700 22px/1.1 var(--h)}
+.why li{display:grid;grid-template-columns:minmax(124px,auto) 1fr;gap:14px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
+.why b{font:700 22px/1.1 var(--h);overflow-wrap:normal;white-space:nowrap}
 .why span{color:var(--muted)}
 .why-photo{margin:0 0 26px;aspect-ratio:16/10;overflow:hidden;border-radius:var(--r)}
 .why-photo img{width:100%;height:100%;object-fit:cover}
@@ -301,11 +301,11 @@ footer.site .ph{border-color:rgba(255,255,255,.5)}
       <h2>Наши работы</h2>
       <p class="sub">Объекты в Новосибирске: световые линии, парящий и теневой профиль, трековый свет, встроенные карнизы</p>
       <div class="full-bleed">
-        <div class="ba-slider" style="--pos:50%">
+        <div class="ba-slider" style="--pos:68%">
           <img src="assets/w10.webp" alt="Ванная после монтажа натяжного потолка" loading="lazy">
           <img class="ba-before" src="assets/w09.webp" alt="Та же ванная до монтажа" loading="lazy">
           <span class="ba-line" aria-hidden="true"><i>‹ ›</i></span>
-          <input type="range" min="0" max="100" value="50" aria-label="Сравнить до и после: потяните">
+          <input type="range" min="0" max="100" value="68" aria-label="Сравнить до и после: потяните">
         </div>
         <p class="ba-hint">Потяните, чтобы сравнить до и после</p>
         <div class="grid">
@@ -358,7 +358,7 @@ footer.site .ph{border-color:rgba(255,255,255,.5)}
           <div class="area-num"><input id="areaNum" type="number" inputmode="numeric" min="1" max="1000" value="60" aria-label="Площадь потолка, м²"><span>м²</span></div>
         </div>
         <p class="result" aria-live="polite">Стоимость потолка<b id="sum">от 11&nbsp;940 ₽</b></p>
-        <p class="note" id="calcNote">По базовой цене 199 ₽ за м². Минимальный заказ – 10&nbsp;000 ₽.</p>
+        <p class="note" id="calcNote">По базовой цене 199 ₽ за м². Минимальный заказ – 10&nbsp;000 ₽</p>
         <a class="btn btn-white" href="tel:+7">Вызвать замерщика</a>
       </div>
     </div>
@@ -476,7 +476,7 @@ footer.site .ph{border-color:rgba(255,255,255,.5)}
     v=Math.max(1,Math.round(+v||1));
     var raw=v*BASE, total=Math.max(raw,MIN);
     s.textContent='от '+fmt(total)+' ₽';
-    note.textContent= raw<MIN ? v+' м² × 199 ₽ = '+fmt(raw)+' ₽ – это меньше минимального заказа, поэтому показан минимум 10 000 ₽.' : 'По базовой цене 199 ₽ за м². Минимальный заказ – 10 000 ₽.';
+    note.textContent= raw<MIN ? v+' м² × 199 ₽ = '+fmt(raw)+' ₽ – это меньше минимального заказа, поэтому показан минимум 10 000 ₽' : 'По базовой цене 199 ₽ за м². Минимальный заказ – 10 000 ₽';
   }
   r.addEventListener('input',function(){n.value=r.value;upd(r.value)});
   n.addEventListener('input',function(){if(+n.value>=1){r.value=Math.min(200,Math.max(5,n.value))};upd(n.value)});
