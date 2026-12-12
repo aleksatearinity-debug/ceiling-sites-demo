@@ -268,6 +268,48 @@ footer.site b{color:var(--ink)}
 .js-reveal .rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
 .js-reveal .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.js-reveal .rv{opacity:1;transform:none;transition:none}}
+
+/* ===== richer light layout ===== */
+.over{margin:0 0 10px;font:600 12px/1 var(--b);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.price-card .over{margin-bottom:10px}
+h2{font-size:27px}
+/* statement moment */
+.moment{padding:0}
+.moment-photo{position:relative;margin:0;height:78svh;min-height:440px;max-height:760px;overflow:hidden;background:#1a1a1c}
+.moment-photo img{width:100%;height:100%;object-fit:cover}
+.moment-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,17,19,0) 40%,rgba(17,17,19,.82) 100%)}
+.moment-text{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:0 var(--pad) 34px;color:#fff;font:700 38px/1.02 var(--h);letter-spacing:-.02em}
+.moment-text span,.moment-text b{display:block}
+.moment-text span:last-child{font:500 16px/1.4 var(--b);letter-spacing:0;margin-top:12px;color:rgba(255,255,255,.8)}
+/* prices: open list, no box */
+.price-card{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+.ptable .head{padding:18px 0}
+.ptable .head dt{font-size:18px}
+.ptable .head dd{font-size:26px}
+/* steps: timeline */
+.steps{gap:0;position:relative}
+.steps li{background:transparent!important;border:0!important;box-shadow:none!important;padding:0 0 26px 54px!important;position:relative}
+.steps li::before{content:counter(st)!important;left:0!important;top:0!important;width:36px;height:36px;border-radius:50%;background:#111113;color:#fff!important;display:grid;place-items:center;font:700 15px var(--h)!important}
+.steps li::after{content:"";position:absolute;left:17px;top:40px;bottom:4px;width:2px;background:var(--line)}
+.steps li:last-child::after{display:none}
+.steps li:last-child{padding-bottom:0!important}
+.steps b{font-size:18px;padding-top:6px}
+/* photo reveal: gentle zoom-out */
+.js-reveal .grid figure.rv img,.js-reveal .ba-slider.rv img,.js-reveal .why-photo.rv img,.js-reveal .moment-photo.rv img{transform:scale(1.08);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.js-reveal .rv.in img{transform:none}
+.js-reveal .grid figure.in:hover img{transform:scale(1.03)}
+@media (min-width:760px){
+  h2{font-size:40px}
+  .moment-photo{height:86vh;max-height:820px}
+  .moment-text{font-size:72px;padding:0 max(36px,calc((100vw - 1180px)/2 + 36px)) 64px}
+  .moment-text span:last-child{font-size:20px}
+  .steps{grid-template-columns:repeat(4,1fr);gap:24px}
+  .steps li{padding:52px 0 0 0!important}
+  .steps li::after{left:44px;right:-20px;top:17px;bottom:auto;width:auto;height:2px}
+  .steps li:last-child::after{display:none}
+  .steps b{padding-top:0}
+}
+@media (prefers-reduced-motion:reduce){.js-reveal .rv img{transform:none!important}}
 </style>
 </head>
 <body>
@@ -311,16 +353,17 @@ footer.site b{color:var(--ink)}
   <section class="stats" id="stats" aria-label="Коротко о нас">
     <div class="wrap">
       <ul class="stat-list">
-        <li><b>14+</b><span>лет монтируем потолки</span></li>
+        <li><b data-count="14" data-suffix="+">14+</b><span>лет монтируем потолки</span></li>
         <li><b>1 день</b><span>на монтаж под ключ</span></li>
         <li><b>5,0</b><span>58 отзывов на Авито</span></li>
-        <li><b>199 ₽</b><span>от, за м² потолка</span></li>
+        <li><b data-count="199" data-suffix=" ₽">199 ₽</b><span>от, за м² потолка</span></li>
       </ul>
     </div>
   </section>
 
   <section id="works">
     <div class="wrap">
+      <p class="over">Портфолио</p>
       <h2>Наши работы</h2>
       <p class="sub">Объекты в Новосибирске: световые линии, парящий и теневой профиль, трековый свет, встроенные карнизы</p>
       <div class="full-bleed">
@@ -333,7 +376,7 @@ footer.site b{color:var(--ink)}
         <p class="ba-hint">Потяните, чтобы сравнить до и после</p>
         <div class="grid">
           <figure class="wide"><img src="assets/g1_09.webp" alt="Кухня со световой линией по периметру" loading="lazy"></figure>
-          <figure><img src="assets/g0_06.webp" alt="Световые линии в комнате с обоями" loading="lazy"></figure>
+          <figure><img src="assets/g4_23.webp" alt="Встроенный карниз с подсветкой у окна" loading="lazy"></figure>
           <figure><img src="assets/g2_13.webp" alt="Магнитный трековый свет и подвесы" loading="lazy"></figure>
           <figure><img src="assets/g4_20.webp" alt="Встроенный карниз с подсветкой" loading="lazy"></figure>
           <figure><img src="assets/g1_08.webp" alt="Световые линии в пустой комнате" loading="lazy"></figure>
@@ -345,10 +388,18 @@ footer.site b{color:var(--ink)}
     </div>
   </section>
 
+    <section class="moment" aria-label="Монтаж за один день">
+    <figure class="moment-photo">
+      <img src="assets/g0_06.webp" alt="Световые линии в ванной" loading="lazy">
+      <figcaption class="moment-text"><span>Монтаж</span><b>за один день</b><span>Без пыли и грязи</span></figcaption>
+    </figure>
+  </section>
+
   <section class="prices" id="prices">
     <div class="wrap">
       <div class="price-card">
-        <h2>Цены на работы</h2>
+        <p class="over">Стоимость</p>
+      <h2>Цены на работы</h2>
         <p class="sub">Итоговую сумму считаем на замере и фиксируем до начала работ. Образцы полотен привозим с собой</p>
         <dl class="ptable">
           <div class="head"><dt>Натяжной потолок под ключ<small>монтаж за 1 день</small></dt><dd>от 199 ₽<small>за м²</small></dd></div>
@@ -367,7 +418,8 @@ footer.site b{color:var(--ink)}
   <section class="calc-sec" id="calc">
     <div class="wrap calc-wrap">
       <div>
-        <h2>Сколько стоит ваш потолок</h2>
+        <p class="over">Калькулятор</p>
+      <h2>Сколько стоит ваш потолок</h2>
         <p class="sub">Укажите площадь – калькулятор посчитает стоимость по базовой цене. Светильники, линии и карнизы добавим в расчёт на замере</p>
       </div>
       <div class="calc">
@@ -386,6 +438,7 @@ footer.site b{color:var(--ink)}
 
   <section id="process">
     <div class="wrap">
+      <p class="over">Этапы</p>
       <h2>Как проходит работа</h2>
       <p class="sub">От звонка до готового потолка – без сюрпризов в цене и без грязи в квартире</p>
       <ol class="steps">
@@ -401,7 +454,8 @@ footer.site b{color:var(--ink)}
     <div class="wrap why-wrap">
       <figure class="why-photo"><img src="assets/g4_21.webp" alt="Встроенный карниз с подсветкой над окном" loading="lazy"></figure>
       <div>
-        <h2>Почему выбирают нас</h2>
+        <p class="over">О компании</p>
+      <h2>Почему выбирают нас</h2>
         <p class="sub">Больше 14 лет опыта и монтаж потолка за один день</p>
         <ul class="why">
           <li><b>14+ лет</b><span>монтируем натяжные потолки</span></li>
@@ -417,6 +471,7 @@ footer.site b{color:var(--ink)}
 
   <section id="reviews" style="padding-top:8px">
     <div class="wrap">
+      <p class="over">Отзывы</p>
       <h2>Отзывы клиентов</h2>
       <p class="sub"><span class="stars" aria-hidden="true">★★★★★</span> 5,0 на Авито по 58 отзывам. Вот три из них</p>
       <div class="reviews">
@@ -445,6 +500,7 @@ footer.site b{color:var(--ink)}
 
   <section id="faq" style="padding-top:8px">
     <div class="wrap">
+      <p class="over">Вопросы</p>
       <h2>Частые вопросы</h2>
       <div class="faq">
         <details><summary>Сколько стоит натяжной потолок?</summary><p>От 199 ₽ за м², минимальный заказ – 10&nbsp;000 ₽. Светильники, линии и карнизы считаются отдельно, итоговую цену фиксируем до начала работ</p></details>
@@ -458,7 +514,8 @@ footer.site b{color:var(--ink)}
   <section class="contact-sec" id="contacts">
     <div class="wrap">
       <div class="contact-wrap">
-        <h2>Вызвать замерщика</h2>
+        <p class="over">Контакты</p>
+      <h2>Вызвать замерщика</h2>
         <p class="sub">Позвоните или напишите Вячеславу в MAX – приедем с образцами полотен, замерим и посчитаем цену</p>
         <ul class="c-list">
           <li><span>Телефон · Вячеслав</span><a class="ph" href="tel:+7">+7 ··· ··· ·· ··</a></li>
@@ -523,14 +580,15 @@ footer.site b{color:var(--ink)}
 (function(){
   if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   document.documentElement.classList.add('js-reveal');
-  var sel='main section:not(.hero) h2, main section:not(.hero) .sub, .stat-list li, .ba-slider, .grid figure, .price-card, .calc, .steps li, .why-photo, .why li, .review, .faq details, .c-list, .c-actions';
+  var sel='main section:not(.hero) h2, main section:not(.hero) .sub, .stat-list li, .ba-slider, .grid figure, .price-card, .calc, .steps li, .why-photo, .why li, .review, .faq details, .c-list, .c-actions, .moment-photo, .ptable div, .minorder';
   var els=[].slice.call(document.querySelectorAll(sel));
   els.forEach(function(el){
     el.classList.add('rv');
     var sib=el.parentElement?[].slice.call(el.parentElement.children).filter(function(c){return c.matches(sel)}):[];
     var i=sib.indexOf(el); if(i>0) el.style.setProperty('--d',Math.min(i,5)*0.07+'s');
   });
-  var io=new IntersectionObserver(function(ents){ents.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:0.08});
+  function count(el){var b=el.querySelector('[data-count]');if(!b||b.dataset.done)return;b.dataset.done=1;var n=+b.dataset.count,suf=b.dataset.suffix||'',t0=null;function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1100),v=Math.round(n*(1-Math.pow(1-p,3)));b.textContent=v+suf;if(p<1)requestAnimationFrame(f)}b.textContent='0'+suf;requestAnimationFrame(f)}
+  var io=new IntersectionObserver(function(ents){ents.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');count(e.target);io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:0.08});
   els.forEach(function(el){io.observe(el)});
 })();
 </script>
