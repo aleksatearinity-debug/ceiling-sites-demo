@@ -8,7 +8,7 @@
 <meta property="og:title" content="Натяжные потолки Новосибирск | НСК – под ключ за 1 день">
 <meta property="og:description" content="От 199 ₽. Больше 14 лет опыта, договор и гарантия, образцы полотен на замере.">
 <meta property="og:image" content="assets/g3_17.webp">
-<meta name="theme-color" content="#0F0F11">
+<meta name="theme-color" content="#F4F4F2">
 <style>@font-face{font-family:"Montserrat";font-weight:700;font-display:swap;src:url(assets/montserrat-cyrillic-700-normal.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:"Montserrat";font-weight:700;font-display:swap;src:url(assets/montserrat-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20BD}
 @font-face{font-family:"Golos";font-weight:400;font-display:swap;src:url(assets/golos-text-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
@@ -234,6 +234,40 @@ footer.site b{color:#fff}
   .why-photo{margin:0;aspect-ratio:4/5}
   .contact-wrap{max-width:640px}
 }
+
+/* ===== light theme ===== */
+:root{--bg:#F4F4F2;--card:#FFFFFF;--card-2:#ECECE9;--ink:#111113;--muted:rgba(17,17,19,.62);--line:rgba(17,17,19,.1)}
+html,body{background:var(--bg);color:var(--ink)}
+:focus-visible{outline-color:#111113}
+.top{background:rgba(244,244,242,.86);border-bottom:1px solid var(--line)}
+.top .brand{color:var(--ink)}
+.top-nav a:hover{color:var(--ink)}
+.top .btn-white,.bar .btn-white,main section:not(.hero) .btn-white{background:#111113;color:#fff}
+.top .btn-white:hover,.bar .btn-white:hover,main section:not(.hero) .btn-white:hover{background:#2B2B2F}
+.bar .btn-glass,main section:not(.hero) .btn-glass{background:#E4E4E1;color:#111113}
+.bar .btn-glass:hover,main section:not(.hero) .btn-glass:hover{background:#D9D9D5}
+.bar{background:rgba(244,244,242,.92)}
+.hero{color:#fff;background:#111113}
+.hero .shade{background:linear-gradient(180deg,rgba(17,17,19,.15) 15%,rgba(17,17,19,.6) 52%,rgba(17,17,19,.9) 100%)}
+.hero .lead,.hero .hero-price span,.hero .trust{color:rgba(255,255,255,.78)}
+.hero .trust b{color:#fff}
+.stat-list{border-bottom:0}
+.stats{background:var(--card);border-bottom:1px solid var(--line)}
+.price-card,.calc,.steps li,.review,.faq details{box-shadow:0 1px 2px rgba(17,17,19,.04),0 8px 24px rgba(17,17,19,.05)}
+.minorder{background:#111113;color:#fff}
+.area-row input[type=range]{accent-color:#111113}
+.area-num{background:var(--bg);border:1px solid var(--line)}
+.result b{color:var(--ink)}
+.steps li::before{color:rgba(17,17,19,.28)}
+.ph{border-bottom-color:rgba(17,17,19,.5)}
+footer.site b{color:var(--ink)}
+.ba-line i{box-shadow:0 4px 18px rgba(0,0,0,.25)}
+.grid figure,.ba-slider{background:#E4E4E1}
+@media (min-width:760px){.grid{gap:8px}}
+/* reveal on scroll */
+.js-reveal .rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js-reveal .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js-reveal .rv{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -482,6 +516,22 @@ footer.site b{color:#fff}
   document.querySelectorAll('.grid figure img').forEach(function(im){im.addEventListener('click',function(){li.src=im.src;li.alt=im.alt;lb.classList.add('on')})});
   function close(){lb.classList.remove('on')}
   lb.addEventListener('click',close);document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+})();
+</script>
+
+<script>
+(function(){
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.documentElement.classList.add('js-reveal');
+  var sel='main section:not(.hero) h2, main section:not(.hero) .sub, .stat-list li, .ba-slider, .grid figure, .price-card, .calc, .steps li, .why-photo, .why li, .review, .faq details, .c-list, .c-actions';
+  var els=[].slice.call(document.querySelectorAll(sel));
+  els.forEach(function(el){
+    el.classList.add('rv');
+    var sib=el.parentElement?[].slice.call(el.parentElement.children).filter(function(c){return c.matches(sel)}):[];
+    var i=sib.indexOf(el); if(i>0) el.style.setProperty('--d',Math.min(i,5)*0.07+'s');
+  });
+  var io=new IntersectionObserver(function(ents){ents.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:0.08});
+  els.forEach(function(el){io.observe(el)});
 })();
 </script>
 </body>
