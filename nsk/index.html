@@ -701,7 +701,7 @@ h2{font-size:27px}
     var i=sib.indexOf(el); if(i>0) el.style.setProperty('--d',Math.min(i,5)*0.07+'s');
   });
   function count(el){var b=el.querySelector('[data-count]');if(!b||b.dataset.done)return;b.dataset.done=1;var n=+b.dataset.count,suf=b.dataset.suffix||'',t0=null;function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1100),v=Math.round(n*(1-Math.pow(1-p,3)));b.textContent=v+suf;if(p<1)requestAnimationFrame(f)}b.textContent='0'+suf;requestAnimationFrame(f)}
-  var io=new IntersectionObserver(function(ents){ents.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');count(e.target);io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:0.08});
+  var io=new IntersectionObserver(function(ents){ents.forEach(function(e){if(e.isIntersecting){var t=e.target,g=t.matches('.svc-card,.review')?[].slice.call(t.parentElement.children):[t];g.forEach(function(x){if(x.classList.contains('rv')){x.classList.add('in');count(x);io.unobserve(x)}})}})},{rootMargin:'0px 0px -8% 0px',threshold:0.08});
   els.forEach(function(el){io.observe(el)});
 })();
 </script>
