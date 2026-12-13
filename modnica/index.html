@@ -476,7 +476,7 @@ L.Icon.Default.imagePath=base+'images/';
 var p=[58.611255,49.660504];
 var map=L.map(el,{center:p,zoom:16,zoomControl:false,gestureHandling:true,gestureHandlingOptions:{duration:1500,text:{touch:'Чтобы переместить карту, проведите по ней двумя пальцами',scroll:'Чтобы изменить масштаб, прокручивайте карту, удерживая Ctrl',scrollMac:'Чтобы изменить масштаб, прокручивайте карту, удерживая \u2318'}}});
 map.attributionControl.setPrefix(false);
-L.control.zoom({position:'topright',zoomInTitle:'Приблизить',zoomOutTitle:'Отдалить'}).addTo(map);
+L.control.zoom({position:'bottomright',zoomInTitle:'Приблизить',zoomOutTitle:'Отдалить'}).addTo(map);
 var tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(map);
 L.marker(p,{title:'Ателье «Модница»',alt:'Ателье «Модница»'}).addTo(map);
 tiles.once('tileload',function(){el.style.visibility='';var i=box.querySelector('.map-img');if(i)i.style.visibility='hidden'});
