@@ -85,6 +85,9 @@
     });
     const sel = document.querySelector('[data-lang-select]');
     if (sel) sel.value = lang;
+    const full = document.querySelector('[data-lang-full]'), short = document.querySelector('[data-lang-short]');
+    if (full && sel) full.textContent = sel.options[sel.selectedIndex].text;
+    if (short) short.textContent = lang.toUpperCase();
     document.querySelectorAll('[data-wa]').forEach((a) => { a.href = `https://wa.me/${WA}?text=${encodeURIComponent(T[lang].hello)}`; });
     document.querySelectorAll('.qty').forEach((q) => {
       q.querySelector('.qty__plus').setAttribute('aria-label', T[lang].add + q.dataset.name);
