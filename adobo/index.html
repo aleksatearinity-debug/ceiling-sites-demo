@@ -48,6 +48,7 @@
 </ul>
 </div>
 <button class="btn btn--light btn--sm" data-ja="注文" data-ko="주문" data-order="" data-ru="Заказать" data-vi="Đặt món" type="button">Order</button>
+<button aria-controls="nav-sheet" aria-haspopup="dialog" aria-label="Sections" class="nav__burger" data-ja-aria="セクション" data-ko-aria="섹션" data-ru-aria="Разделы" data-vi-aria="Các mục" id="nav-open" type="button"><span aria-hidden="true" class="nav__lines"></span></button>
 </div>
 </div>
 </header>
@@ -181,7 +182,7 @@
 <li class="item"><span class="item__name">Churros, 9 pcs / 5 pcs<abbr class="tag tag--V" data-ja="V" data-ja-title="ベジタリアン" data-ko="V" data-ko-title="채식" data-ru="V" data-ru-title="Вегетарианское" data-vi="V" data-vi-title="Chay" title="Vegetarian">V</abbr></span><span class="item__prices"><span class="price">135 / 80</span></span><p class="item__desc" data-ja="シナモンシュガーのサクサクチュロス、ドゥルセ・デ・レチェとチョコレートのディップ付き" data-ko="바삭한 시나몬 슈가 츄러스, 둘세 데 레체와 초콜릿 디핑 소스" data-ru="Хрустящие чуррос с корицей и сахаром, соусы дульсе де лече и шоколадный" data-vi="Churros giòn phủ đường quế, chấm dulce de leche và sốt sô cô la">Crispy cinnamon-sugar churros with dulce de leche and chocolate dipping sauces</p></li>
 </ul>
 </article>
-<article class="cat cat--photo" id="cat-extras">
+<article class="cat cat--photo" data-more="" id="cat-extras">
 <h3 class="cat__title" data-ja="チップス＆サイド" data-ko="칩 &amp; 사이드" data-ru="Чипсы и добавки" data-vi="Chips &amp; món thêm">Chips &amp; extras</h3>
 <figure class="cat__photo cat__photo--chips"><img alt="Tortilla chips with salsas and guacamole" data-ja-alt="サルサとワカモレ付きトルティーヤチップス" data-ko-alt="살사와 과카몰리를 곁들인 토르티야 칩" data-ru-alt="Тортилья-чипсы с сальсами и гуакамоле" data-vi-alt="Bánh tortilla chiên với salsa và guacamole" decoding="async" height="781" loading="lazy" sizes="(min-width: 64rem) 36vw, 92vw" src="assets/chips-1200.webp" srcset="assets/chips-640.webp 640w, assets/chips-1200.webp 1200w" width="1200"/></figure>
 <ul class="items" role="list">
@@ -191,17 +192,18 @@
 <li class="item"><span class="item__name">Tortilla Chips + 6 Salsas</span><span class="item__prices"><span class="price">155</span></span></li>
 <li class="item"><span class="item__name">Tortilla Chips + Queso</span><span class="item__prices"><span class="price">145</span></span></li>
 <li class="item"><span class="item__name">Chips + 6 Salsas + Guacamole + Queso</span><span class="item__prices"><span class="price">220</span></span></li>
-<li class="item"><span class="item__name">Large Guacamole</span><span class="item__prices"><span class="price">85</span></span></li>
-<li class="item"><span class="item__name">Large Salsa</span><span class="item__prices"><span class="price">45</span></span></li>
-<li class="item"><span class="item__name">Large Queso</span><span class="item__prices"><span class="price">85</span></span></li>
+<li class="item item--more"><span class="item__name">Large Guacamole</span><span class="item__prices"><span class="price">85</span></span></li>
+<li class="item item--more"><span class="item__name">Large Salsa</span><span class="item__prices"><span class="price">45</span></span></li>
+<li class="item item--more"><span class="item__name">Large Queso</span><span class="item__prices"><span class="price">85</span></span></li>
 </ul>
+<button class="more" data-ja="すべて表示（9）" data-ko="전체 보기 (9)" data-ru="Показать все 9" data-vi="Xem tất cả 9" type="button">Show all 9</button>
 </article>
 </div>
 </div>
 <div aria-labelledby="tab-drinks" class="panel" data-inactive="" id="panel-drinks" role="tabpanel">
 <nav aria-label="Drink categories" class="cats" data-for="drinks" data-ja-aria="ドリンクのカテゴリー" data-ko-aria="음료 카테고리" data-ru-aria="Категории напитков" data-vi-aria="Danh mục đồ uống"><a data-ja="シグネチャーカクテル" data-ko="시그니처 칵테일" data-ru="Фирменные коктейли" data-vi="Cocktail đặc trưng" href="#cat-cocktails">Signature cocktails</a><a data-ja="マルガリータ＆モヒート" data-ko="마르가리타 &amp; 모히토" data-ru="Маргариты и мохито" data-vi="Margarita &amp; mojito" href="#cat-margaritas">Margaritas &amp; mojitos</a><a data-ja="クラシック" data-ko="클래식" data-ru="Классика" data-vi="Cocktail cổ điển" href="#cat-classics">Classics</a><a data-ja="フレッシュジュース＆自家製ドリンク" data-ko="생과일 주스 &amp; 홈메이드" data-ru="Свежие соки и домашние напитки" data-vi="Nước ép tươi &amp; đồ uống nhà làm" href="#cat-juices">Fresh juices &amp; homemade</a><a data-ja="ベトナムのクラフトビール" data-ko="베트남 크래프트 맥주" data-ru="Крафтовое пиво из Вьетнама" data-vi="Bia thủ công Việt Nam" href="#cat-craft">Craft beer made in Vietnam</a><a data-ja="テキーラ" data-ko="데킬라" data-ru="Текила" data-vi="Tequila" href="#cat-tequila">Tequila</a><a data-ja="メスカル＆飲み比べ" data-ko="메스칼 &amp; 플라이트" data-ru="Мескаль и сеты" data-vi="Mezcal &amp; set thử" href="#cat-mezcal">Mezcal &amp; flights</a><a data-ja="ビール＆ソフトドリンク" data-ko="맥주 &amp; 음료" data-ru="Пиво и безалкогольные напитки" data-vi="Bia &amp; nước ngọt" href="#cat-beer">Beer &amp; soft drinks</a></nav>
 <div class="cats-grid">
-<article class="cat cat--photo" id="cat-cocktails">
+<article class="cat cat--photo" data-more="" id="cat-cocktails">
 <h3 class="cat__title" data-ja="シグネチャーカクテル" data-ko="시그니처 칵테일" data-ru="Фирменные коктейли" data-vi="Cocktail đặc trưng">Signature cocktails</h3>
 <figure class="cat__photo cat__photo--pho-margarita"><img alt="Pho Margarita with star anise and basil" data-ja-alt="八角とバジルのフォー・マルガリータ" data-ko-alt="팔각과 바질을 올린 포 마르가리타" data-ru-alt="Фо-маргарита с бадьяном и базиликом" data-vi-alt="Pho Margarita với hoa hồi và húng quế" decoding="async" height="999" loading="lazy" sizes="(min-width: 64rem) 36vw, 92vw" src="assets/pho-margarita-1200.webp" srcset="assets/pho-margarita-640.webp 640w, assets/pho-margarita-1200.webp 1200w" width="1200"/></figure>
 <ul class="items" role="list">
@@ -211,10 +213,11 @@
 <li class="item"><span class="item__name">Guajillo Old Fashion</span><span class="item__prices"><span class="price">190</span></span><p class="item__desc" data-ja="テキーラ1800 Añejo、グアヒージョ唐辛子のアガベシロップ、アンゴスチュラビターズ、オレンジピール" data-ko="1800 아녜호 데킬라, 과히요 아가베 시럽, 앙고스투라 비터스, 오렌지 제스트" data-ru="Текила 1800 Añejo, сироп агавы на перце гуахильо, биттер Angostura, апельсиновая цедра" data-vi="Tequila 1800 Añejo, siro agave ngâm ớt guajillo, Angostura bitters, vỏ cam">1800 Añejo tequila, guajillo-infused agave syrup, Angostura bitters, orange zest</p></li>
 <li class="item"><span class="item__name">Spicy Margarita<abbr class="tag tag--spicy" data-ja="辛口" data-ja-title="辛口" data-ko="매움" data-ko-title="매운 맛" data-ru="остро" data-ru-title="Острое" data-vi="cay" data-vi-title="Cay" title="Spicy">spicy</abbr></span><span class="item__prices"><span class="price">155</span></span><p class="item__desc" data-ja="グアヒージョ唐辛子漬けテキーラ、ライム、アガベシロップ、コアントロー、フレッシュ青唐辛子" data-ko="과히요를 우린 데킬라, 라임, 아가베 시럽, 쿠앵트로, 생 청고추" data-ru="Текила на перце гуахильо, лайм, сироп агавы, Cointreau, свежий зелёный перец" data-vi="Tequila ngâm ớt guajillo, chanh, siro agave, Cointreau, ớt xanh tươi">Guajillo-infused tequila, lime, agave syrup, Cointreau, fresh green pepper</p></li>
 <li class="item"><span class="item__name">Rosemary Mezcal Sour</span><span class="item__prices"><span class="price">185</span></span><p class="item__desc" data-ja="メスカル400 Conejos、ライム、炙りローズマリー、卵白、ソーダ" data-ko="400 코네호스 메스칼, 라임, 구운 로즈메리, 달걀흰자, 소다" data-ru="Мескаль 400 Conejos, лайм, обжаренный розмарин, яичный белок, содовая" data-vi="Mezcal 400 Conejos, chanh, hương thảo nướng, lòng trắng trứng, soda">400 Conejos mezcal, lime, toasted rosemary, egg white, soda</p></li>
-<li class="item"><span class="item__name">Mezcalita</span><span class="item__prices"><span class="price">170</span></span><p class="item__desc" data-ja="400 Conejos、トリプルセック、ライム、アガベネクター" data-ko="400 코네호스, 트리플 섹, 라임, 아가베 넥타" data-ru="400 Conejos, трипл сек, лайм, нектар агавы" data-vi="400 Conejos, triple sec, chanh, mật agave">400 Conejos, triple sec, lime, agave nectar</p></li>
-<li class="item"><span class="item__name">Michelada</span><span class="item__prices"><span class="price">125</span></span><p class="item__desc" data-ja="ラルービール、ライム、トマトジュース、醤油、ウスターソース、ホットソース。コロナに変更 +60" data-ko="라루 맥주, 라임, 토마토 주스, 간장, 우스터소스, 핫소스. 코로나 업그레이드 +60" data-ru="Пиво Larue, лайм, томатный сок, соевый соус, вустерский соус, острый соус. С Corona +60" data-vi="Bia Larue, chanh, nước ép cà chua, nước tương, sốt Worcestershire, tương ớt. Nâng cấp Corona +60">Larue beer, lime, tomato juice, soy sauce, Worcestershire, hot sauce. Corona upgrade +60</p></li>
-<li class="item"><span class="item__name">Homemade Rumchata</span><span class="item__prices"><span class="price">135</span></span><p class="item__desc" data-ja="ハバナクラブ、アマレット、オルチャータ" data-ko="하바나 클럽, 아마레토, 오르차타" data-ru="Havana Club, амаретто, орчата" data-vi="Havana Club, amaretto, horchata">Havana Club, amaretto, horchata</p></li>
+<li class="item item--more"><span class="item__name">Mezcalita</span><span class="item__prices"><span class="price">170</span></span><p class="item__desc" data-ja="400 Conejos、トリプルセック、ライム、アガベネクター" data-ko="400 코네호스, 트리플 섹, 라임, 아가베 넥타" data-ru="400 Conejos, трипл сек, лайм, нектар агавы" data-vi="400 Conejos, triple sec, chanh, mật agave">400 Conejos, triple sec, lime, agave nectar</p></li>
+<li class="item item--more"><span class="item__name">Michelada</span><span class="item__prices"><span class="price">125</span></span><p class="item__desc" data-ja="ラルービール、ライム、トマトジュース、醤油、ウスターソース、ホットソース。コロナに変更 +60" data-ko="라루 맥주, 라임, 토마토 주스, 간장, 우스터소스, 핫소스. 코로나 업그레이드 +60" data-ru="Пиво Larue, лайм, томатный сок, соевый соус, вустерский соус, острый соус. С Corona +60" data-vi="Bia Larue, chanh, nước ép cà chua, nước tương, sốt Worcestershire, tương ớt. Nâng cấp Corona +60">Larue beer, lime, tomato juice, soy sauce, Worcestershire, hot sauce. Corona upgrade +60</p></li>
+<li class="item item--more"><span class="item__name">Homemade Rumchata</span><span class="item__prices"><span class="price">135</span></span><p class="item__desc" data-ja="ハバナクラブ、アマレット、オルチャータ" data-ko="하바나 클럽, 아마레토, 오르차타" data-ru="Havana Club, амаретто, орчата" data-vi="Havana Club, amaretto, horchata">Havana Club, amaretto, horchata</p></li>
 </ul>
+<button class="more" data-ja="すべて表示（9）" data-ko="전체 보기 (9)" data-ru="Показать все 9" data-vi="Xem tất cả 9" type="button">Show all 9</button>
 </article>
 <article class="cat cat--photo cat--cols" id="cat-margaritas">
 <h3 class="cat__title" data-ja="マルガリータ＆モヒート" data-ko="마르가리타 &amp; 모히토" data-ru="Маргариты и мохито" data-vi="Margarita &amp; mojito">Margaritas &amp; mojitos</h3>
@@ -237,7 +240,7 @@
 <li class="item"><span class="item__name">Jack &amp; Coke</span><span class="item__prices"><span class="price">119</span></span><p class="item__desc" data-ja="ジャックダニエル、コーラ" data-ko="잭 다니엘, 콜라" data-ru="Jack Daniel’s, кола" data-vi="Jack Daniel’s, Coca-Cola">Jack Daniel’s, Coke</p></li>
 </ul>
 </article>
-<article class="cat" id="cat-juices">
+<article class="cat" data-more="" id="cat-juices">
 <h3 class="cat__title" data-ja="フレッシュジュース＆自家製ドリンク" data-ko="생과일 주스 &amp; 홈메이드" data-ru="Свежие соки и домашние напитки" data-vi="Nước ép tươi &amp; đồ uống nhà làm">Fresh juices &amp; homemade</h3>
 <ul class="items" role="list">
 <li class="item"><span class="item__name">Honey Glow</span><span class="item__prices"><span class="price">55</span></span><p class="item__desc" data-ja="オレンジ、はちみつ" data-ko="오렌지, 꿀" data-ru="Апельсин, мёд" data-vi="Cam, mật ong">Orange, honey</p></li>
@@ -246,14 +249,15 @@
 <li class="item"><span class="item__name">Guava Green</span><span class="item__prices"><span class="price">65</span></span><p class="item__desc" data-ja="グァバ、青りんご" data-ko="구아바, 청사과" data-ru="Гуава, зелёное яблоко" data-vi="Ổi, táo xanh">Guava, green apple</p></li>
 <li class="item"><span class="item__name">Pineapple Punch</span><span class="item__prices"><span class="price">55</span></span><p class="item__desc" data-ja="パイナップル、しょうが" data-ko="파인애플, 생강" data-ru="Ананас, имбирь" data-vi="Dứa, gừng">Pineapple, ginger</p></li>
 <li class="item"><span class="item__name">Horchata</span><span class="item__prices"><span class="price">65</span></span></li>
-<li class="item"><span class="item__name">Hibiscus Tea</span><span class="item__prices"><span class="price">45</span></span></li>
-<li class="item"><span class="item__name">Cloudy Limeade</span><span class="item__prices"><span class="price">45</span></span></li>
-<li class="item"><span class="item__name">Sparkling Hibiscus Orange</span><span class="item__prices"><span class="price">55</span></span></li>
-<li class="item"><span class="item__name">Sparkling Hibiscus Lime</span><span class="item__prices"><span class="price">55</span></span></li>
+<li class="item item--more"><span class="item__name">Hibiscus Tea</span><span class="item__prices"><span class="price">45</span></span></li>
+<li class="item item--more"><span class="item__name">Cloudy Limeade</span><span class="item__prices"><span class="price">45</span></span></li>
+<li class="item item--more"><span class="item__name">Sparkling Hibiscus Orange</span><span class="item__prices"><span class="price">55</span></span></li>
+<li class="item item--more"><span class="item__name">Sparkling Hibiscus Lime</span><span class="item__prices"><span class="price">55</span></span></li>
 </ul>
+<button class="more" data-ja="すべて表示（10）" data-ko="전체 보기 (10)" data-ru="Показать все 10" data-vi="Xem tất cả 10" type="button">Show all 10</button>
 <p class="cat__note" data-ja="フレッシュジュースは砂糖不使用" data-ko="생과일 주스는 무가당입니다" data-ru="В свежих соках нет добавленного сахара" data-vi="Nước ép tươi không thêm đường">Fresh juices have no added sugar</p>
 </article>
-<article class="cat" id="cat-craft">
+<article class="cat" data-more="" id="cat-craft">
 <h3 class="cat__title" data-ja="ベトナムのクラフトビール" data-ko="베트남 크래프트 맥주" data-ru="Крафтовое пиво из Вьетнама" data-vi="Bia thủ công Việt Nam">Craft beer made in Vietnam</h3>
 <ul class="items" role="list">
 <li class="item"><span class="item__name">Pink Guava</span><span class="item__prices"><span class="price">85</span></span><p class="item__desc" data-ja="Steersman, ホーチミン, 6.9%" data-ko="Steersman, 호찌민, 6.9%" data-ru="Steersman, Хошимин, 6.9%" data-vi="Steersman, TP.HCM, 6.9%">Steersman, HCMC, 6.9%</p></li>
@@ -262,20 +266,21 @@
 <li class="item"><span class="item__name">Hibiscus Cider</span><span class="item__prices"><span class="price">90</span></span><p class="item__desc" data-ja="Bazan, ホーチミン, 6.5%" data-ko="Bazan, 호찌민, 6.5%" data-ru="Bazan, Хошимин, 6.5%" data-vi="Bazan, TP.HCM, 6.5%">Bazan, HCMC, 6.5%</p></li>
 <li class="item"><span class="item__name">Beach Blonde Ale</span><span class="item__prices"><span class="price">90</span></span><p class="item__desc" data-ja="7 Bridges, ダナン, 4.8%" data-ko="7 Bridges, 다낭, 4.8%" data-ru="7 Bridges, Дананг, 4.8%" data-vi="7 Bridges, Đà Nẵng, 4.8%">7 Bridges, Da Nang, 4.8%</p></li>
 <li class="item"><span class="item__name">Dragon IPA</span><span class="item__prices"><span class="price">90</span></span><p class="item__desc" data-ja="7 Bridges, ダナン, 5%" data-ko="7 Bridges, 다낭, 5%" data-ru="7 Bridges, Дананг, 5%" data-vi="7 Bridges, Đà Nẵng, 5%">7 Bridges, Da Nang, 5%</p></li>
-<li class="item"><span class="item__name">Summer Hefeweizen</span><span class="item__prices"><span class="price">75</span></span><p class="item__desc" data-ja="East West, ホーチミン, 5.9%" data-ko="East West, 호찌민, 5.9%" data-ru="East West, Хошимин, 5.9%" data-vi="East West, TP.HCM, 5.9%">East West, HCMC, 5.9%</p></li>
-<li class="item"><span class="item__name">Pacific Pilsner</span><span class="item__prices"><span class="price">75</span></span><p class="item__desc" data-ja="East West, ホーチミン, 5%" data-ko="East West, 호찌민, 5%" data-ru="East West, Хошимин, 5%" data-vi="East West, TP.HCM, 5%">East West, HCMC, 5%</p></li>
-<li class="item"><span class="item__name">Far East IPA</span><span class="item__prices"><span class="price">85</span></span><p class="item__desc" data-ja="East West, ホーチミン, 5.7%" data-ko="East West, 호찌민, 5.7%" data-ru="East West, Хошимин, 5.7%" data-vi="East West, TP.HCM, 5.7%">East West, HCMC, 5.7%</p></li>
-<li class="item"><span class="item__name">Pale Ale</span><span class="item__prices"><span class="price">75</span></span><p class="item__desc" data-ja="East West, ホーチミン, 6%" data-ko="East West, 호찌민, 6%" data-ru="East West, Хошимин, 6%" data-vi="East West, TP.HCM, 6%">East West, HCMC, 6%</p></li>
-<li class="item"><span class="item__name">John Lemon</span><span class="item__prices"><span class="price">75</span></span><p class="item__desc" data-ja="Fuzzy Logic, ホーチミン, 5%" data-ko="Fuzzy Logic, 호찌민, 5%" data-ru="Fuzzy Logic, Хошимин, 5%" data-vi="Fuzzy Logic, TP.HCM, 5%">Fuzzy Logic, HCMC, 5%</p></li>
-<li class="item"><span class="item__name">Partea</span><span class="item__prices"><span class="price">70</span></span><p class="item__desc" data-ja="Mixtape, ホーチミン, 4.2%" data-ko="Mixtape, 호찌민, 4.2%" data-ru="Mixtape, Хошимин, 4.2%" data-vi="Mixtape, TP.HCM, 4.2%">Mixtape, HCMC, 4.2%</p></li>
-<li class="item"><span class="item__name">Dream Alone</span><span class="item__prices"><span class="price">75</span></span><p class="item__desc" data-ja="Heart of Darkness, ホーチミン, 5.7%" data-ko="Heart of Darkness, 호찌민, 5.7%" data-ru="Heart of Darkness, Хошимин, 5.7%" data-vi="Heart of Darkness, TP.HCM, 5.7%">Heart of Darkness, HCMC, 5.7%</p></li>
-<li class="item"><span class="item__name">NEIPA</span><span class="item__prices"><span class="price">85</span></span><p class="item__desc" data-ja="Bia Nha, ダナン, 5%" data-ko="Bia Nha, 다낭, 5%" data-ru="Bia Nha, Дананг, 5%" data-vi="Bia Nha, Đà Nẵng, 5%">Bia Nha, Da Nang, 5%</p></li>
-<li class="item"><span class="item__name">Milk Stout</span><span class="item__prices"><span class="price">85</span></span><p class="item__desc" data-ja="Bia Nha, ダナン, 6%" data-ko="Bia Nha, 다낭, 6%" data-ru="Bia Nha, Дананг, 6%" data-vi="Bia Nha, Đà Nẵng, 6%">Bia Nha, Da Nang, 6%</p></li>
-<li class="item"><span class="item__name">Pineapple Wheat</span><span class="item__prices"><span class="price">75</span></span><p class="item__desc" data-ja="Bia Nha, ダナン, 4.5%" data-ko="Bia Nha, 다낭, 4.5%" data-ru="Bia Nha, Дананг, 4.5%" data-vi="Bia Nha, Đà Nẵng, 4.5%">Bia Nha, Da Nang, 4.5%</p></li>
-<li class="item"><span class="item__name">Watermelon Wheat</span><span class="item__prices"><span class="price">75</span></span><p class="item__desc" data-ja="Bia Nha, ダナン, 5%" data-ko="Bia Nha, 다낭, 5%" data-ru="Bia Nha, Дананг, 5%" data-vi="Bia Nha, Đà Nẵng, 5%">Bia Nha, Da Nang, 5%</p></li>
+<li class="item item--more"><span class="item__name">Summer Hefeweizen</span><span class="item__prices"><span class="price">75</span></span><p class="item__desc" data-ja="East West, ホーチミン, 5.9%" data-ko="East West, 호찌민, 5.9%" data-ru="East West, Хошимин, 5.9%" data-vi="East West, TP.HCM, 5.9%">East West, HCMC, 5.9%</p></li>
+<li class="item item--more"><span class="item__name">Pacific Pilsner</span><span class="item__prices"><span class="price">75</span></span><p class="item__desc" data-ja="East West, ホーチミン, 5%" data-ko="East West, 호찌민, 5%" data-ru="East West, Хошимин, 5%" data-vi="East West, TP.HCM, 5%">East West, HCMC, 5%</p></li>
+<li class="item item--more"><span class="item__name">Far East IPA</span><span class="item__prices"><span class="price">85</span></span><p class="item__desc" data-ja="East West, ホーチミン, 5.7%" data-ko="East West, 호찌민, 5.7%" data-ru="East West, Хошимин, 5.7%" data-vi="East West, TP.HCM, 5.7%">East West, HCMC, 5.7%</p></li>
+<li class="item item--more"><span class="item__name">Pale Ale</span><span class="item__prices"><span class="price">75</span></span><p class="item__desc" data-ja="East West, ホーチミン, 6%" data-ko="East West, 호찌민, 6%" data-ru="East West, Хошимин, 6%" data-vi="East West, TP.HCM, 6%">East West, HCMC, 6%</p></li>
+<li class="item item--more"><span class="item__name">John Lemon</span><span class="item__prices"><span class="price">75</span></span><p class="item__desc" data-ja="Fuzzy Logic, ホーチミン, 5%" data-ko="Fuzzy Logic, 호찌민, 5%" data-ru="Fuzzy Logic, Хошимин, 5%" data-vi="Fuzzy Logic, TP.HCM, 5%">Fuzzy Logic, HCMC, 5%</p></li>
+<li class="item item--more"><span class="item__name">Partea</span><span class="item__prices"><span class="price">70</span></span><p class="item__desc" data-ja="Mixtape, ホーチミン, 4.2%" data-ko="Mixtape, 호찌민, 4.2%" data-ru="Mixtape, Хошимин, 4.2%" data-vi="Mixtape, TP.HCM, 4.2%">Mixtape, HCMC, 4.2%</p></li>
+<li class="item item--more"><span class="item__name">Dream Alone</span><span class="item__prices"><span class="price">75</span></span><p class="item__desc" data-ja="Heart of Darkness, ホーチミン, 5.7%" data-ko="Heart of Darkness, 호찌민, 5.7%" data-ru="Heart of Darkness, Хошимин, 5.7%" data-vi="Heart of Darkness, TP.HCM, 5.7%">Heart of Darkness, HCMC, 5.7%</p></li>
+<li class="item item--more"><span class="item__name">NEIPA</span><span class="item__prices"><span class="price">85</span></span><p class="item__desc" data-ja="Bia Nha, ダナン, 5%" data-ko="Bia Nha, 다낭, 5%" data-ru="Bia Nha, Дананг, 5%" data-vi="Bia Nha, Đà Nẵng, 5%">Bia Nha, Da Nang, 5%</p></li>
+<li class="item item--more"><span class="item__name">Milk Stout</span><span class="item__prices"><span class="price">85</span></span><p class="item__desc" data-ja="Bia Nha, ダナン, 6%" data-ko="Bia Nha, 다낭, 6%" data-ru="Bia Nha, Дананг, 6%" data-vi="Bia Nha, Đà Nẵng, 6%">Bia Nha, Da Nang, 6%</p></li>
+<li class="item item--more"><span class="item__name">Pineapple Wheat</span><span class="item__prices"><span class="price">75</span></span><p class="item__desc" data-ja="Bia Nha, ダナン, 4.5%" data-ko="Bia Nha, 다낭, 4.5%" data-ru="Bia Nha, Дананг, 4.5%" data-vi="Bia Nha, Đà Nẵng, 4.5%">Bia Nha, Da Nang, 4.5%</p></li>
+<li class="item item--more"><span class="item__name">Watermelon Wheat</span><span class="item__prices"><span class="price">75</span></span><p class="item__desc" data-ja="Bia Nha, ダナン, 5%" data-ko="Bia Nha, 다낭, 5%" data-ru="Bia Nha, Дананг, 5%" data-vi="Bia Nha, Đà Nẵng, 5%">Bia Nha, Da Nang, 5%</p></li>
 </ul>
+<button class="more" data-ja="すべて表示（17）" data-ko="전체 보기 (17)" data-ru="Показать все 17" data-vi="Xem tất cả 17" type="button">Show all 17</button>
 </article>
-<article class="cat cat--cols" id="cat-tequila">
+<article class="cat cat--cols" data-more="" id="cat-tequila">
 <h3 class="cat__title" data-ja="テキーラ" data-ko="데킬라" data-ru="Текила" data-vi="Tequila">Tequila</h3>
 <div aria-hidden="true" class="cols-head cols-2"><span></span><span data-ja="ショット" data-ko="샷" data-ru="Шот" data-vi="Shot">Shot</span><span data-ja="ボトル" data-ko="보틀" data-ru="Бутылка" data-vi="Chai">Bottle</span></div>
 <ul class="items" role="list">
@@ -285,21 +290,22 @@
 <li class="item item--cols cols-2"><span class="item__name">Sauza Silver</span><span class="item__prices"><span class="price">60</span><span class="price">1,000</span></span></li>
 <li class="item item--cols cols-2"><span class="item__name">Sauza Gold</span><span class="item__prices"><span class="price">60</span><span class="price">1,000</span></span></li>
 <li class="item item--cols cols-2"><span class="item__name">Olmeca Altos Plata</span><span class="item__prices"><span class="price">90</span><span class="price">1,400</span></span></li>
-<li class="item item--cols cols-2"><span class="item__name">Olmeca Altos Reposado</span><span class="item__prices"><span class="price">100</span><span class="price">1,550</span></span></li>
-<li class="item item--cols cols-2"><span class="item__name">Tequila Rose</span><span class="item__prices"><span class="price">100</span><span class="price">1,550</span></span></li>
-<li class="item item--cols cols-2"><span class="item__name">1800 Reserva Silver</span><span class="item__prices"><span class="price">150</span><span class="price">2,200</span></span></li>
-<li class="item item--cols cols-2"><span class="item__name">1800 Reserva Reposado</span><span class="item__prices"><span class="price">150</span><span class="price">2,200</span></span></li>
-<li class="item item--cols cols-2"><span class="item__name">1800 Reserva Añejo</span><span class="item__prices"><span class="price">180</span><span class="price">2,600</span></span></li>
-<li class="item item--cols cols-2"><span class="item__name">Don Julio Blanco</span><span class="item__prices"><span class="price">180</span><span class="price">2,800</span></span></li>
-<li class="item item--cols cols-2"><span class="item__name">Don Julio Reposado</span><span class="item__prices"><span class="price">250</span><span class="price">3,500</span></span></li>
-<li class="item item--cols cols-2"><span class="item__name">Espolón Blanco</span><span class="item__prices"><span class="price">190</span><span class="price">2,600</span></span></li>
-<li class="item item--cols cols-2"><span class="item__name">Patrón XO Cafe</span><span class="item__prices"><span class="price">170</span><span class="price">2,300</span></span></li>
-<li class="item item--cols cols-2"><span class="item__name">Patrón Silver</span><span class="item__prices"><span class="price">240</span><span class="price">3,500</span></span></li>
-<li class="item item--cols cols-2"><span class="item__name">Patrón Añejo Lot #221</span><span class="item__prices"><span class="price price--none"><span class="visually-hidden" data-ja="なし" data-ko="없음" data-ru="нет" data-vi="không có">not available</span></span><span class="price">5,400</span></span></li>
-<li class="item item--cols cols-2"><span class="item__name">Butterfly Cannon Silver</span><span class="item__prices"><span class="price">200</span><span class="price">2,300</span></span></li>
-<li class="item item--cols cols-2"><span class="item__name">Butterfly Cannon Blue</span><span class="item__prices"><span class="price">200</span><span class="price">2,300</span></span></li>
-<li class="item item--cols cols-2"><span class="item__name">Butterfly Cannon Rosa</span><span class="item__prices"><span class="price">200</span><span class="price">2,300</span></span></li>
+<li class="item item--cols cols-2 item--more"><span class="item__name">Olmeca Altos Reposado</span><span class="item__prices"><span class="price">100</span><span class="price">1,550</span></span></li>
+<li class="item item--cols cols-2 item--more"><span class="item__name">Tequila Rose</span><span class="item__prices"><span class="price">100</span><span class="price">1,550</span></span></li>
+<li class="item item--cols cols-2 item--more"><span class="item__name">1800 Reserva Silver</span><span class="item__prices"><span class="price">150</span><span class="price">2,200</span></span></li>
+<li class="item item--cols cols-2 item--more"><span class="item__name">1800 Reserva Reposado</span><span class="item__prices"><span class="price">150</span><span class="price">2,200</span></span></li>
+<li class="item item--cols cols-2 item--more"><span class="item__name">1800 Reserva Añejo</span><span class="item__prices"><span class="price">180</span><span class="price">2,600</span></span></li>
+<li class="item item--cols cols-2 item--more"><span class="item__name">Don Julio Blanco</span><span class="item__prices"><span class="price">180</span><span class="price">2,800</span></span></li>
+<li class="item item--cols cols-2 item--more"><span class="item__name">Don Julio Reposado</span><span class="item__prices"><span class="price">250</span><span class="price">3,500</span></span></li>
+<li class="item item--cols cols-2 item--more"><span class="item__name">Espolón Blanco</span><span class="item__prices"><span class="price">190</span><span class="price">2,600</span></span></li>
+<li class="item item--cols cols-2 item--more"><span class="item__name">Patrón XO Cafe</span><span class="item__prices"><span class="price">170</span><span class="price">2,300</span></span></li>
+<li class="item item--cols cols-2 item--more"><span class="item__name">Patrón Silver</span><span class="item__prices"><span class="price">240</span><span class="price">3,500</span></span></li>
+<li class="item item--cols cols-2 item--more"><span class="item__name">Patrón Añejo Lot #221</span><span class="item__prices"><span class="price price--none"><span class="visually-hidden" data-ja="なし" data-ko="없음" data-ru="нет" data-vi="không có">not available</span></span><span class="price">5,400</span></span></li>
+<li class="item item--cols cols-2 item--more"><span class="item__name">Butterfly Cannon Silver</span><span class="item__prices"><span class="price">200</span><span class="price">2,300</span></span></li>
+<li class="item item--cols cols-2 item--more"><span class="item__name">Butterfly Cannon Blue</span><span class="item__prices"><span class="price">200</span><span class="price">2,300</span></span></li>
+<li class="item item--cols cols-2 item--more"><span class="item__name">Butterfly Cannon Rosa</span><span class="item__prices"><span class="price">200</span><span class="price">2,300</span></span></li>
 </ul>
+<button class="more" data-ja="すべて表示（20）" data-ko="전체 보기 (20)" data-ru="Показать все 20" data-vi="Xem tất cả 20" type="button">Show all 20</button>
 </article>
 <article class="cat cat--cols" id="cat-mezcal">
 <h3 class="cat__title" data-ja="メスカル＆飲み比べ" data-ko="메스칼 &amp; 플라이트" data-ru="Мескаль и сеты" data-vi="Mezcal &amp; set thử">Mezcal &amp; flights</h3>
@@ -346,7 +352,7 @@
 </div>
 </div>
 </section>
-<section aria-labelledby="info-title" class="info">
+<section aria-labelledby="info-title" class="info" id="info">
 <div class="container info__grid">
 <h2 data-ja="ご案内" data-ko="알아두세요" data-ru="Полезно знать" data-vi="Lưu ý" id="info-title">Good to know</h2>
 <ul class="info__list" role="list">
@@ -414,8 +420,31 @@
 <div class="actbar" id="actbar">
 <a class="actbar__btn" data-ja="電話する" data-ko="전화" data-ru="Позвонить" data-vi="Gọi" href="tel:+84766733289">Call</a>
 <a class="actbar__btn" data-messenger="" href="https://m.me/adobomexicangrill" rel="noopener" target="_blank">Messenger</a>
+<a class="actbar__btn" data-ja="地図" data-ko="지도" data-ru="Карта" data-vi="Bản đồ" href="#visit" id="actbar-map">Map</a>
 <button class="actbar__btn actbar__btn--order" data-order="build" hidden="" id="actbar-order" type="button"><span data-ja="注文" data-ko="주문" data-ru="Заказать" data-vi="Đặt món">Order</span><b id="actbar-total">190k</b></button>
 </div>
+<a aria-label="Back to top" class="totop" data-ja-aria="トップへ" data-ko-aria="맨 위로" data-ru-aria="Наверх" data-vi-aria="Lên đầu trang" href="#top" id="totop"><span aria-hidden="true" class="totop__chev"></span></a>
+<dialog aria-label="Sections" class="sheet" data-ja-aria="セクション" data-ko-aria="섹션" data-ru-aria="Разделы" data-vi-aria="Các mục" id="nav-sheet">
+<div class="sheet__top">
+<img alt="" class="sheet__logo" height="924" src="assets/logo-white.svg" width="2320"/>
+<form method="dialog"><button aria-label="Close" class="sheet__close" data-ja-aria="閉じる" data-ko-aria="닫기" data-ru-aria="Закрыть" data-vi-aria="Đóng" type="submit">×</button></form>
+</div>
+<nav aria-label="Sections" class="sheet__links" data-ja-aria="セクション" data-ko-aria="섹션" data-ru-aria="Разделы" data-vi-aria="Các mục">
+<a data-ja="メニュー" data-ko="메뉴" data-ru="Меню" data-vi="Thực đơn" href="#menu">Menu</a>
+<a data-ja="自分で作る" data-ko="직접 만들기" data-ru="Собери сам" data-vi="Tự chọn món" href="#build">Create your own</a>
+<a data-ja="レビュー" data-ko="리뷰" data-ru="Отзывы" data-vi="Đánh giá" href="#reviews">Reviews</a>
+<a data-ja="ご案内" data-ko="알아두세요" data-ru="Полезно знать" data-vi="Lưu ý" href="#info">Good to know</a>
+<a data-ja="アクセス" data-ko="오시는 길" data-ru="Как добраться" data-vi="Địa chỉ" href="#visit">Visit</a>
+</nav>
+<div class="sheet__foot">
+<p class="sheet__addr">23 An Thượng 2, Đà Nẵng</p>
+<p class="sheet__hours" data-ja="毎日 11:00〜23:00" data-ko="매일 11:00~23:00" data-ru="Каждый день с 11:00 до 23:00" data-vi="Mỗi ngày 11:00 đến 23:00">Every day 11:00 to 23:00</p>
+<div class="sheet__actions">
+<a class="btn btn--light" data-ja="電話する" data-ko="전화" data-ru="Позвонить" data-vi="Gọi" href="tel:+84766733289">Call</a>
+<a class="link link--light" data-ja="道順を見る" data-ko="길찾기" data-ru="Проложить маршрут" data-vi="Chỉ đường" href="https://www.google.com/maps/dir/?api=1&amp;destination=Adobo%20Mexican%20Grill%2C%2023%20An%20Th%C6%B0%E1%BB%A3ng%202%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng&amp;destination_place_id=ChIJtz9HNHoXQjERvfNM9mKz--c" rel="noopener" target="_blank">Get directions</a>
+</div>
+</div>
+</dialog>
 <dialog aria-labelledby="order-title" class="order" id="order-dialog">
 <form class="order__x" method="dialog"><button aria-label="Close" class="order__close" data-ja-aria="閉じる" data-ko-aria="닫기" data-ru-aria="Закрыть" data-vi-aria="Đóng" type="submit">×</button></form>
 <h2 autofocus="" class="order__title" data-ja="Adoboに注文" data-ko="아도보에 주문하기" data-ru="Заказ в Adobo" data-vi="Đặt món tại Adobo" id="order-title" tabindex="-1">Order from Adobo</h2>

@@ -238,9 +238,85 @@
   const buildSec = $('#build');
   const barOrder = $('#actbar-order');
   if (buildSec && barOrder && 'IntersectionObserver' in window) {
+    const barMap = $('#actbar-map');
     new IntersectionObserver((entries) => {
-      entries.forEach((en) => { barOrder.hidden = !en.isIntersecting; });
+      entries.forEach((en) => { barOrder.hidden = !en.isIntersecting; if (barMap) barMap.hidden = en.isIntersecting; });
     }, { rootMargin: '-30% 0px -30% 0px' }).observe(buildSec);
+  }
+
+  /* ---------- long lists: first six, then "show all" ---------- */
+  $$('.cat[data-more]').forEach((cat) => {
+    cat.classList.add('is-collapsed');
+    const btn = $('.more', cat);
+    btn?.addEventListener('click', () => {
+      const first = $('.item--more', cat);
+      cat.classList.remove('is-collapsed');
+      btn.hidden = true;
+      if (first) { first.tabIndex = -1; first.focus({ preventScroll: true }); }
+    });
+  });
+
+  /* ---------- phone menu sheet ---------- */
+  const sheet = $('#nav-sheet');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const go = (id) => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); };
+  $('#nav-open')?.addEventListener('click', () => { if (sheet && typeof sheet.showModal === 'function') sheet.showModal(); });
+  $$('.sheet__links a', sheet || document).forEach((a) => a.addEventListener('click', (e) => {
+    e.preventDefault();
+    sheet.close();
+    go(a.getAttribute('href').slice(1));
+  }));
+
+  /* ---------- where am I: section links and menu categories ---------- */
+  if ('IntersectionObserver' in window) {
+    const links = $$('.nav__links a, .sheet__links a');
+    const secIO = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        links.forEach((a) => { if (a.getAttribute('href') === '#' + en.target.id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    ['menu', 'build', 'reviews', 'info', 'visit'].forEach((id) => { const el = document.getElementById(id); if (el) secIO.observe(el); });
+    // clear the highlight in the hero; the back-to-top arrow shows only while scrolling up past the hero
+    const heroEl = $('.hero');
+    const toTop = $('#totop');
+    let pastHero = false;
+    let lastY = window.scrollY;
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const y = window.scrollY;
+        if (y < lastY - 6 && pastHero) toTop?.classList.add('is-visible');
+        else if (y > lastY + 6) toTop?.classList.remove('is-visible');
+        lastY = y; ticking = false;
+      });
+    }, { passive: true });
+    new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) links.forEach((a) => a.removeAttribute('aria-current'));
+        pastHero = !en.isIntersecting;
+        if (!pastHero) toTop?.classList.remove('is-visible');
+      });
+    }).observe(heroEl);
+
+    const catIO = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        const panel = en.target.closest('.panel');
+        const row = $('.cats', panel);
+        $$('a', row).forEach((a) => {
+          const on = a.getAttribute('href') === '#' + en.target.id;
+          if (on) {
+            a.setAttribute('aria-current', 'true');
+            const left = a.offsetLeft - row.offsetLeft - 16;
+            if (a.offsetLeft < row.scrollLeft || a.offsetLeft + a.offsetWidth > row.scrollLeft + row.clientWidth) row.scrollTo({ left, behavior: reduce ? 'auto' : 'smooth' });
+          } else a.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '-35% 0px -60% 0px' });
+    $$('.cat').forEach((c) => catIO.observe(c));
   }
 
   /* ---------- start ---------- */

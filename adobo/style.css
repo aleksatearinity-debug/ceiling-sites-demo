@@ -48,6 +48,15 @@ html:is([lang="vi"], [lang="ru"], [lang="ja"]) :is(h1, h2, h3) { font-family: va
 .nav__links a { padding: var(--space-xs) var(--space-sm); border-radius: var(--radius-pill); color: var(--color-on-wine-2); font-size: 0.9375rem; font-weight: 500; text-decoration: none; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
 .nav__links a:hover { background: color-mix(in oklab, var(--color-on-wine) 12%, transparent); color: var(--color-on-wine); }
 .nav__links a:focus-visible { outline: 2px solid var(--color-on-wine); outline-offset: 0; }
+.nav__links a[aria-current="true"] { background: color-mix(in oklab, var(--color-on-wine) 16%, transparent); color: var(--color-on-wine); }
+.nav__burger { display: none; position: relative; width: 44px; height: 44px; flex: none; border: 1.5px solid color-mix(in oklab, var(--color-on-wine) 35%, transparent); border-radius: 50%; background: transparent; color: var(--color-on-wine); cursor: pointer; transition: border-color var(--dur-short) var(--ease-out); }
+.nav__burger:hover { border-color: var(--color-on-wine); }
+.nav__burger:focus-visible { outline: 2px solid var(--color-on-wine); outline-offset: 2px; }
+.nav__lines, .nav__lines::before, .nav__lines::after { position: absolute; left: calc(50% - var(--space-xs)); width: 16px; height: 1.5px; background: currentColor; border-radius: 2px; }
+.nav__lines { top: 50%; margin-top: -1px; }
+.nav__lines::before, .nav__lines::after { content: ""; left: 0; }
+.nav__lines::before { top: -5px; }
+.nav__lines::after { top: 5px; }
 .nav__end { display: flex; align-items: center; gap: var(--space-md); margin-left: auto; }
 .lang { position: relative; }
 .lang__toggle { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 44px; padding: 0 var(--space-sm) 0 var(--space-md); border: 1.5px solid color-mix(in oklab, var(--color-on-wine) 35%, transparent); border-radius: var(--radius-pill); background: transparent; color: var(--color-on-wine); font-family: var(--font-body); font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out); }
@@ -188,6 +197,12 @@ html:is([lang="vi"], [lang="ru"], [lang="ja"]) :is(.cat__title, .sum__title, .or
 .tag--spicy { background: var(--color-spicy-bg); color: var(--color-spicy-ink); }
 .cat__note { margin-top: var(--space-sm); font-size: 0.875rem; line-height: 1.5; color: var(--color-ink-2); }
 .js .panel[data-inactive] { display: none; }
+.is-collapsed .item--more { display: none; }
+.more { display: inline-flex; align-items: center; min-height: 44px; margin-top: var(--space-md); padding: 0 var(--space-lg); border: 1.5px solid var(--color-wine); border-radius: var(--radius-control); background: transparent; color: var(--color-wine); font-family: inherit; font-size: 0.9375rem; font-weight: 600; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+.more:hover { background: var(--color-wine); color: var(--color-accent-ink); }
+.more:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.cats a[aria-current="true"] { background: var(--color-wine); border-color: var(--color-wine); color: var(--color-accent-ink); }
+.item:focus { outline: none; }
 
 .menu[data-tab="drinks"] { --menu-bg: var(--color-night); background: var(--color-night); color: var(--color-on-wine); }
 .menu[data-tab="drinks"] h2, .menu[data-tab="drinks"] .cat__title { color: var(--color-paper-3); }
@@ -199,6 +214,9 @@ html:is([lang="vi"], [lang="ru"], [lang="ja"]) :is(.cat__title, .sum__title, .or
 .menu[data-tab="drinks"] .tab[aria-selected="true"] { background: var(--color-on-wine); color: var(--color-night); }
 .menu[data-tab="drinks"] .cats a { border-color: color-mix(in oklab, var(--color-on-wine) 22%, transparent); }
 .menu[data-tab="drinks"] .cats a:hover { border-color: var(--color-neon); }
+.menu[data-tab="drinks"] .more { border-color: var(--color-on-wine); color: var(--color-on-wine); }
+.menu[data-tab="drinks"] .more:hover { background: var(--color-on-wine); color: var(--color-night); }
+.menu[data-tab="drinks"] .cats a[aria-current="true"] { background: var(--color-on-wine); border-color: var(--color-on-wine); color: var(--color-night); }
 .menu[data-tab="drinks"] .tag { background: color-mix(in oklab, var(--color-neon) 18%, transparent); color: var(--color-neon); }
 .menu[data-tab="drinks"] .cat__photo { background: var(--color-night-2); }
 .menu[data-tab="drinks"] :focus-visible { outline-color: var(--color-neon); }
@@ -252,6 +270,32 @@ html:is([lang="vi"], [lang="ru"], [lang="ja"]) :is(.cat__title, .sum__title, .or
 .foot__base { margin-top: var(--space-xl); font-size: 0.8125rem; }
 .foot__base p { padding-top: var(--space-md); border-top: 1px solid color-mix(in oklab, var(--color-on-wine) 14%, transparent); }
 
+.sheet { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: var(--space-md) var(--gutter) calc(var(--space-xl) + env(safe-area-inset-bottom)); border: 0; background: radial-gradient(120% 70% at 10% 0%, var(--color-wine-lift) 0%, var(--color-wine) 50%, var(--color-wine-deep) 100%); color: var(--color-on-wine); }
+.sheet[open] { display: flex; flex-direction: column; animation: rise var(--dur-short) var(--ease-out); }
+.sheet::backdrop { background: var(--color-night); }
+.sheet__top { display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
+.sheet__logo { height: 34px; width: auto; }
+.sheet__top form { margin: 0; }
+.sheet__close { width: 44px; height: 44px; border: 1.5px solid color-mix(in oklab, var(--color-on-wine) 35%, transparent); border-radius: 50%; background: transparent; color: var(--color-on-wine); font-size: 1.5rem; line-height: 1; cursor: pointer; }
+.sheet__close:focus-visible { outline: 2px solid var(--color-on-wine); outline-offset: 2px; }
+.sheet__links { display: grid; margin-top: var(--space-xl); }
+.sheet__links a { display: flex; align-items: center; min-height: 64px; border-bottom: 1px solid color-mix(in oklab, var(--color-on-wine) 18%, transparent); font-family: var(--font-display); font-size: 2rem; line-height: 1.1; color: var(--color-paper-3); text-decoration: none; }
+html[lang="ko"] .sheet__links a { font-family: var(--font-display-ko); }
+html:is([lang="vi"], [lang="ru"], [lang="ja"]) .sheet__links a { font-family: var(--font-display-intl); font-size: 1.625rem; }
+.sheet__links a[aria-current="true"] { color: var(--color-on-wine-2); }
+.sheet__links a:focus-visible { outline: 2px solid var(--color-on-wine); outline-offset: 2px; }
+.sheet__foot { margin-top: auto; padding-top: var(--space-xl); }
+.sheet__addr { font-weight: 600; font-size: 1.0625rem; color: var(--color-paper-3); }
+.sheet__hours { margin-top: var(--space-2xs); color: var(--color-on-wine-2); }
+.sheet__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-lg); margin-top: var(--space-lg); }
+
+.totop { position: fixed; right: var(--space-lg); bottom: var(--space-lg); z-index: var(--z-sticky); display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--color-wine); color: var(--color-on-wine); box-shadow: 0 12px 28px -12px color-mix(in oklab, var(--color-shadow) 60%, transparent); transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out); }
+.js .totop { opacity: 0; transform: translateY(12px); pointer-events: none; }
+.js .totop.is-visible { opacity: 1; transform: none; pointer-events: auto; }
+.totop:hover { background: var(--color-wine-deep); }
+.totop:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.totop__chev { width: 10px; height: 10px; margin-top: var(--space-2xs); border-left: 2px solid currentColor; border-top: 2px solid currentColor; transform: rotate(45deg); }
+
 .order { width: min(500px, calc(100% - var(--space-xl))); max-height: calc(100dvh - 32px); padding: var(--space-xl) var(--space-lg) var(--space-lg); border: 0; border-radius: 20px; background: var(--color-paper-3); color: var(--color-ink); }
 .order::backdrop { background: color-mix(in oklab, var(--color-shadow) 62%, transparent); }
 .order[open] { animation: rise var(--dur-short) var(--ease-out); }
@@ -272,10 +316,13 @@ html:is([lang="vi"], [lang="ru"], [lang="ja"]) :is(.cat__title, .sum__title, .or
 .actbar { display: none; }
 
 @media (max-width: 75rem) {
-  .nav__links { display: none; }
+  .nav__links { margin-left: var(--space-xs); }
+  .nav__links a { padding: var(--space-xs) var(--space-xs); }
   .build__grid { grid-template-columns: minmax(0, 1fr) 320px; gap: var(--space-xl); }
 }
 @media (max-width: 64rem) {
+  .nav__links { display: none; }
+  .nav__burger { display: block; }
   .hero__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
   .hero__text { padding-bottom: 0; }
   .hero__photo { margin-bottom: calc(var(--space-2xl) * -1); }
@@ -293,6 +340,7 @@ html:is([lang="vi"], [lang="ru"], [lang="ja"]) :is(.cat__title, .sum__title, .or
   .actbar__btn + .actbar__btn { border-left: 1px solid color-mix(in oklab, var(--color-on-wine) 22%, transparent); }
   .actbar__btn:focus-visible { outline: 2px solid var(--color-on-wine); outline-offset: -4px; }
   .actbar__btn--order { background: var(--color-on-wine); color: var(--color-wine); white-space: nowrap; font-size: 0.9375rem; gap: var(--space-2xs); }
+  .totop { right: var(--space-md); bottom: calc(60px + var(--space-md) + env(safe-area-inset-bottom)); }
   .actbar__btn--order b { font-family: var(--font-display); font-weight: 400; font-size: 1.125rem; }
   .nav__logo img { height: 34px; }
   .nav__end { gap: var(--space-sm); }
@@ -324,6 +372,6 @@ html:is([lang="vi"], [lang="ru"], [lang="ja"]) :is(.cat__title, .sum__title, .or
   .lang__toggle { padding: 0 var(--space-xs) 0 var(--space-sm); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero__photo img, .order[open], .picado__flag, .lang__menu { animation: none; }
+  .hero__photo img, .order[open], .picado__flag, .lang__menu, .sheet[open] { animation: none; }
   .sum__total output.bump { animation: none; }
 }
