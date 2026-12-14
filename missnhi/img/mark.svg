@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 52 360 136" role="img" aria-label="Miss Nhi">
+  <g fill="none" stroke="#F0A935" stroke-linecap="butt" stroke-width="13">
+    <path d="M90 140 A70 70 0 0 1 160 70 L305 70"/>
+    <path d="M116 140 A52 52 0 0 1 168 88 L325 88"/>
+    <path d="M142 140 A34 34 0 0 1 176 106 L345 106"/>
+  </g>
+  <g fill="none" stroke="#F0A935" stroke-linecap="round" stroke-width="11">
+    <path d="M50 134 Q62 146 84 146 L356 146 Q378 146 390 134"/>
+    <path d="M102 146 L102 180 M338 146 L338 180" stroke-linecap="butt"/>
+  </g>
+</svg>

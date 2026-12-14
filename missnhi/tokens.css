@@ -1,0 +1,38 @@
+:root {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.9375rem; --text-md: 1.0625rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 3.2vw + 0.75rem, 3.5rem); --text-display: clamp(2.5rem, 3.6vw + 1.3rem, 4.75rem);
+  --text-section: clamp(2rem, 2.2vw + 1rem, 3.25rem); --text-title: clamp(1.125rem, 0.6vw + 0.9rem, 1.5rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.3125rem);
+  --text-year: clamp(4.5rem, 5vw + 2rem, 7.5rem); --text-score: clamp(5rem, 6vw + 2rem, 8rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
+  --container: 1360px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 96px; --section-gap: 120px; --section-gap-l: 144px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+
+  --color-paper: oklch(97.2% 0.012 82); --color-paper-2: oklch(94% 0.028 80); --color-paper-3: oklch(90.5% 0.042 78);
+  --color-ink: oklch(23% 0.035 45); --color-ink-2: oklch(34% 0.035 45); --color-muted: oklch(47% 0.03 50);
+  --color-rule: oklch(86% 0.03 72);
+  --color-field: oklch(73% 0.155 66); --color-field-ink: oklch(22% 0.04 45); --color-field-ink-2: oklch(31% 0.05 50); --color-field-rule: oklch(62% 0.13 62);
+  --color-star: oklch(58% 0.15 60);
+  --color-wood: oklch(25.5% 0.04 40); --color-wood-2: oklch(31% 0.045 42); --color-wood-3: oklch(21% 0.035 40);
+  --color-wood-ink: oklch(95.5% 0.02 80); --color-wood-muted: oklch(80% 0.035 75); --color-wood-rule: oklch(40% 0.04 45);
+  --color-saffron: oklch(79% 0.15 72);
+  --color-accent: oklch(49% 0.13 50); --color-accent-hover: oklch(42% 0.12 48); --color-accent-ink: oklch(97% 0.015 80);
+  --color-saffron-hover: oklch(85% 0.13 78);
+  --color-focus: oklch(45% 0.18 50); --color-focus-dark: oklch(86% 0.14 80); --color-focus-ink: oklch(45% 0.18 50);
+  --color-scrim: oklch(15% 0.03 40 / 0.6);
+
+  --font-display: "Paytone One", "Jua", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK JP", "Noto Sans CJK SC", ui-rounded, ui-sans-serif, sans-serif;
+  --font-body: "Be Vietnam Pro", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK JP", "Noto Sans CJK SC", ui-sans-serif, sans-serif;
+  --font-outlier: var(--font-display);
+  --font-board: "Noto Serif", "Hiragino Mincho ProN", "Yu Mincho", "Songti SC", "Noto Serif CJK JP", "Noto Serif CJK SC", ui-serif, serif;
+  --font-sign: "Barlow Condensed", ui-sans-serif, sans-serif;
+  --lantern-red: oklch(60% 0.18 30); --lantern-saffron: oklch(80% 0.15 75); --lantern-blue: oklch(72% 0.1 225); --lantern-pink: oklch(72% 0.13 355); --lantern-green: oklch(70% 0.12 150);
+  --lantern-cord: oklch(62% 0.04 60);
+  --board-red: oklch(55% 0.19 30);
+  --shadow-board: 0 1px 2px oklch(15% 0.03 40 / 0.5); --shadow-float: 0 8px 24px -8px oklch(15% 0.03 40 / 0.5);
+  --radius-card: 14px; --radius-field: 10px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
+  --tracking-display: -0.005em;
+  --header-h: 64px;
+}
