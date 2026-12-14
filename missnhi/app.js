@@ -337,21 +337,94 @@
     updatePreview();
   }
 
-  // ---------- lanterns: swing once when they come into view, and when touched ----------
-  const swing = (l) => { l.classList.remove('is-swinging'); void l.offsetWidth; l.classList.add('is-swinging'); };
-  document.querySelectorAll('.lantern').forEach((l) => {
-    l.addEventListener('pointerenter', () => swing(l));
-    l.addEventListener('pointerdown', () => swing(l));
-    l.addEventListener('animationend', () => l.classList.remove('is-swinging'));
-  });
+  // ---------- lanterns: little pendulums in a breeze; a touch or a swipe pushes them ----------
   const garland = document.querySelector('[data-garland]');
-  if (garland && 'IntersectionObserver' in window) {
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (garland && !still.matches) {
+    const lamps = [...garland.querySelectorAll('.lantern')].map((el, i) => {
+      const len = parseFloat(el.style.getPropertyValue('--len')) || 20;
+      const w0 = 2 * Math.PI * (1.05 / Math.sqrt((len + 50) / 50)); // longer cord, slower swing
+      return { el, tassel: el.querySelector('.lantern__tassel'), i, w0, th: 0, om: 0, ph: 0, pom: 0,
+        seed: i * 1.37 + Math.random() * 6, x: 0, shown: true };
+    });
+    const measure = () => {
+      const g = garland.getBoundingClientRect();
+      lamps.forEach((l) => {
+        const r = l.el.getBoundingClientRect();
+        l.shown = r.width > 0 && getComputedStyle(l.el).display !== 'none';
+        l.x = r.left + r.width / 2 - g.left; l.top = r.top - g.top; l.bottom = r.bottom - g.top;
+      });
+    };
+    const kick = (l, v) => { l.om += v; };
+    const wave = (l, v) => {
+      kick(l, v);
+      [1, 2].forEach((d) => [-1, 1].forEach((s) => {
+        const n = lamps[l.i + d * s];
+        if (n && n.shown) setTimeout(() => kick(n, v * (d === 1 ? 0.42 : 0.18)), d * 140);
+      }));
+    };
+    let t = 0, last = 0, raf = 0, visible = false;
+    const step = (dt) => {
+      t += dt;
+      const gust = 0.6 + 0.4 * Math.sin(t * 0.21) * Math.sin(t * 0.13 + 1);
+      lamps.forEach((l) => {
+        if (!l.shown) return;
+        const p = l.x * 0.004; // the breeze reaches lanterns one after another
+        const wind = 40 * gust * (Math.sin(t * 0.8 - p + l.seed) + 0.5 * Math.sin(t * 1.9 - p * 1.6 + l.seed * 2) + 0.25 * Math.sin(t * 3.1 + l.seed * 3));
+        const acc = -l.w0 * l.w0 * l.th - 2 * 0.07 * l.w0 * l.om + wind;
+        l.om += acc * dt; l.th += l.om * dt;
+        if (l.th > 28) { l.th = 28; l.om *= -0.4; } else if (l.th < -28) { l.th = -28; l.om *= -0.4; }
+        // the tassel hangs below and trails behind the lamp
+        const w1 = 2 * Math.PI * 1.7;
+        const pacc = -w1 * w1 * l.ph - 2 * 0.12 * w1 * l.pom - 0.9 * acc;
+        l.pom += pacc * dt; l.ph = Math.max(-30, Math.min(30, l.ph + l.pom * dt));
+      });
+    };
+    const draw = () => lamps.forEach((l) => {
+      if (!l.shown) return;
+      l.el.style.transform = `rotate(${l.th.toFixed(2)}deg)`;
+      if (l.tassel) l.tassel.style.transform = `rotate(${l.ph.toFixed(2)}deg)`;
+    });
+    const loop = (now) => {
+      let dt = Math.min((now - (last || now)) / 1000, 1 / 20);
+      last = now;
+      while (dt > 0) { const h = Math.min(dt, 1 / 120); step(h); dt -= h; }
+      draw();
+      raf = visible && !document.hidden ? requestAnimationFrame(loop) : 0;
+    };
+    const run = () => { if (!raf && visible && !document.hidden) { last = 0; raf = requestAnimationFrame(loop); } };
+    // a swipe across the garland pushes the lanterns it passes, in the swipe's direction
+    let px = null, pt = 0;
+    garland.addEventListener('pointermove', (e) => {
+      const g = garland.getBoundingClientRect(), x = e.clientX - g.left, y = e.clientY - g.top;
+      if (px !== null) {
+        const v = Math.max(-3, Math.min(3, (x - px) / Math.max(8, e.timeStamp - pt)));
+        lamps.forEach((l) => {
+          if (!l.shown || y < l.top - 10 || y > l.bottom + 10) return;
+          const d = Math.abs(l.x - x);
+          if (d < 34) kick(l, v * 14 * (1 - d / 34));
+        });
+      }
+      px = x; pt = e.timeStamp;
+    });
+    garland.addEventListener('pointerleave', () => { px = null; });
+    garland.addEventListener('pointerdown', (e) => {
+      const g = garland.getBoundingClientRect(), x = e.clientX - g.left;
+      const hit = lamps.filter((l) => l.shown).sort((a, b) => Math.abs(a.x - x) - Math.abs(b.x - x))[0];
+      if (hit && Math.abs(hit.x - x) < 40) wave(hit, (x < hit.x ? 1 : -1) * 70);
+      px = x; pt = e.timeStamp;
+    });
+    let greeted = false;
     const io2 = new IntersectionObserver(([en]) => {
-      if (!en.isIntersecting) return;
-      garland.querySelectorAll('.lantern').forEach((l, i) => setTimeout(() => swing(l), i * 90));
-      io2.disconnect();
-    }, { threshold: 0.6 });
+      visible = en.isIntersecting;
+      if (visible) {
+        measure(); run();
+        if (!greeted && en.intersectionRatio > 0.5) { greeted = true; lamps.forEach((l, k) => l.shown && setTimeout(() => kick(l, 34), k * 110)); }
+      }
+    }, { threshold: [0, 0.6] });
     io2.observe(garland);
+    window.addEventListener('resize', measure);
+    document.addEventListener('visibilitychange', run);
   }
 
   // ---------- phone dock: hidden while the hero buttons are on screen ----------
