@@ -311,7 +311,7 @@ html[lang="ko"] .ko-only { display: block; }
   .top__nav, .top__wa { display: none; }
   .burger { display: inline-grid; }
   .cat { padding: var(--space-md) var(--space-md) var(--space-lg); }
-  .totop { right: var(--space-md); bottom: calc(80px + var(--space-sm)); }
+  .totop { display: none; }
   .mtabs { width: 100%; } .mtab { flex: 1 1 0; }
   .brand__word { font-size: 1.0625rem; }
   .top__in { gap: var(--space-sm); }
