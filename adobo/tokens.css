@@ -1,0 +1,24 @@
+:root {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
+  --container: 1320px; --gutter: 48px; --gap-columns: 48px; --section-gap-s: 72px; --section-gap: 104px; --section-gap-l: 128px; --nav-h: 68px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+  --color-paper: oklch(95.7% 0.010 2); --color-paper-2: oklch(91.3% 0.021 358.7); --color-paper-3: oklch(99.4% 0.004 2);
+  --color-ink: oklch(21.6% 0.044 2); --color-ink-2: oklch(38.9% 0.048 359.2); --color-muted: oklch(49.4% 0.041 1.1);
+  --color-rule: oklch(86.3% 0.027 357.3);
+  --color-accent: oklch(37.8% 0.144 15); --color-accent-ink: oklch(99.4% 0.004 2); --color-focus: oklch(37.8% 0.144 15);
+  --color-wine: oklch(37.8% 0.144 15); --color-wine-deep: oklch(31.3% 0.116 12.8); --color-wine-lift: oklch(44.1% 0.157 12.5);
+  --color-night: oklch(17.4% 0.036 354.8); --color-night-2: oklch(21.9% 0.043 358.4);
+  --color-rose: oklch(67.2% 0.074 2.3); --color-rose-tint: oklch(88.9% 0.029 358.9); --color-neon: oklch(73.6% 0.154 333.4);
+  --color-on-wine: oklch(95.7% 0.010 2); --color-on-wine-2: oklch(84% 0.04 0);
+  --color-shadow: oklch(17% 0.04 355); --color-spicy-bg: oklch(90% 0.05 40); --color-spicy-ink: oklch(42% 0.15 35);
+  --font-display: "Rye", "Black Han Sans", ui-serif, serif; --font-body: "Be Vietnam Pro", "Noto Sans KR", ui-sans-serif, system-ui, sans-serif; --font-outlier: var(--font-body); --font-ko: "Noto Sans KR", "Be Vietnam Pro", ui-sans-serif, sans-serif; --font-ja: "Noto Sans JP", "Be Vietnam Pro", ui-sans-serif, sans-serif; --font-ru: "Golos Text", ui-sans-serif, system-ui, sans-serif;
+  --font-display-ko: "Black Han Sans", "Noto Sans KR", sans-serif; --font-display-intl: "Dela Gothic One", "Noto Sans JP", sans-serif;
+  --radius-card: 16px; --radius-control: 12px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
+  --tracking-display: 0;
+}
