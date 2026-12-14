@@ -1,5 +1,5 @@
-@import url("./tokens.css");
-@import url("./base.css");
+@import url("./tokens.css?v=4");
+@import url("./base.css?v=4");
 
 body { font-size: 1rem; }
 html { --font-text: var(--font-body); }
