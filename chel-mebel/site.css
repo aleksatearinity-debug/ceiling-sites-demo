@@ -310,15 +310,12 @@ html.menu-open { overflow: hidden; }
 /* ---------- о нас ---------- */
 .why { background: var(--paper-2) var(--grain-d); padding: clamp(64px, 7vw, 112px) 0; }
 .why__grid { display: grid; gap: 40px; }
-@media (min-width: 1024px) { .why__grid { grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; } }
+@media (min-width: 1024px) { .why__grid { grid-template-columns: 1.35fr 1fr; gap: 72px; align-items: end; } }
 .why__list { display: grid; gap: 0 36px; margin-top: 28px; }
 @media (min-width: 640px) { .why__list { grid-template-columns: 1fr 1fr; } }
 .why__list li { padding: 18px 0; border-top: 1px solid rgba(28, 27, 25, .14); display: grid; gap: 4px; }
 .why__list b { font-size: 17px; font-weight: 650; } .why__list span { font-size: 14.5px; color: var(--ink-2); }
-.why__r { position: relative; }
-.why__badge { position: absolute; left: 12px; top: 12px; font-size: 12px; font-weight: 650; background: rgba(255, 255, 255, .92); padding: 4px 10px; border-radius: 999px; }
-.why__img { width: 100%; aspect-ratio: 4 / 3.6; object-fit: cover; border-radius: 6px; }
-.rv { position: relative; margin: -90px 0 0 auto; width: min(88%, 440px); background: #fff; padding: 26px 28px; border-radius: 10px; box-shadow: 0 24px 50px -28px rgba(28, 27, 25, .45); }
+.rv { position: relative; background: #fff; padding: 26px 28px 24px; border-radius: 10px; box-shadow: 0 0 0 1px var(--line); }
 .rv p { font-size: 16.5px; line-height: 1.5; }
 .rv footer { font-size: 13.5px; color: var(--ink-2); margin-top: 12px; } .rv footer b { color: var(--ink); }
 
@@ -390,4 +387,30 @@ html.touch .cnt__ymap, html.touch .cnt__ymap * { touch-action: pan-y !important;
   .sheet th, .sheet td { text-align: left; vertical-align: top; padding: 2.6px 0; border-bottom: 1px solid #e2ddd5; }
   .sheet th { width: 34%; font-weight: 500; color: #666; padding-right: 8px; } .sheet td { font-weight: 600; }
   .sheet__note { font-size: 8.5pt; color: #555; margin-top: 10px; }
+}
+
+/* ---------- спецификация: на телефоне свёрнута ---------- */
+.spec-d > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 0 2px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-weight: 650; font-size: 15px; cursor: pointer; list-style: none; }
+.spec-d > summary::-webkit-details-marker { display: none; }
+.spec-d > summary .ic { transform: rotate(90deg); transition: transform .2s var(--ease); color: var(--act); }
+.spec-d[open] > summary .ic { transform: rotate(-90deg); }
+.spec-d[open] > summary { margin-bottom: 6px; }
+@media (min-width: 1024px) { .spec-d > summary { display: none; } }
+
+/* ---------- телефон: работы и услуги листаются вбок, страница короче ---------- */
+@media (max-width: 639px) {
+  .wtabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad); }
+  .wtabs::-webkit-scrollbar { display: none; }
+  .wtabs button { flex: none; white-space: nowrap; }
+  ul.grid, ul.cards { display: grid; grid-auto-flow: column; grid-template-columns: none; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad) 4px; scroll-padding-inline: var(--pad); }
+  .grid::-webkit-scrollbar, .cards::-webkit-scrollbar { display: none; }
+  .grid { grid-auto-columns: 84%; gap: 14px; }
+  .cards { grid-auto-columns: 60%; gap: 14px; }
+  .w, .card { scroll-snap-align: start; }
+  .w[hidden] { display: none; }
+  .why__list { grid-template-columns: 1fr 1fr; gap: 0 18px; margin-top: 20px; }
+  .why__list li { padding: 14px 0; }
+  .why__list b { font-size: 15.5px; } .why__list span { font-size: 13.5px; }
+  .rv { padding: 22px 20px 20px; } .rv p { font-size: 15.5px; }
 }
