@@ -310,14 +310,12 @@ html.menu-open { overflow: hidden; }
 /* ---------- о нас ---------- */
 .why { background: var(--paper-2) var(--grain-d); padding: clamp(64px, 7vw, 112px) 0; }
 .why__grid { display: grid; gap: 40px; }
-@media (min-width: 1024px) { .why__grid { grid-template-columns: 1.35fr 1fr; gap: 72px; align-items: end; } }
+
 .why__list { display: grid; gap: 0 36px; margin-top: 28px; }
 @media (min-width: 640px) { .why__list { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1024px) { .why__list { grid-template-columns: repeat(3, 1fr); } }
 .why__list li { padding: 18px 0; border-top: 1px solid rgba(28, 27, 25, .14); display: grid; gap: 4px; }
 .why__list b { font-size: 17px; font-weight: 650; } .why__list span { font-size: 14.5px; color: var(--ink-2); }
-.rv { position: relative; background: #fff; padding: 26px 28px 24px; border-radius: 10px; box-shadow: 0 0 0 1px var(--line); }
-.rv p { font-size: 16.5px; line-height: 1.5; }
-.rv footer { font-size: 13.5px; color: var(--ink-2); margin-top: 12px; } .rv footer b { color: var(--ink); }
 
 /* ---------- контакты ---------- */
 .cnt { padding: clamp(64px, 7vw, 112px) 0; }
@@ -412,5 +410,4 @@ html.touch .cnt__ymap, html.touch .cnt__ymap * { touch-action: pan-y !important;
   .why__list { grid-template-columns: 1fr 1fr; gap: 0 18px; margin-top: 20px; }
   .why__list li { padding: 14px 0; }
   .why__list b { font-size: 15.5px; } .why__list span { font-size: 13.5px; }
-  .rv { padding: 22px 20px 20px; } .rv p { font-size: 15.5px; }
-}
+  }
