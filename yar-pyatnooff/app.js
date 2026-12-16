@@ -130,6 +130,7 @@
 
 /* hero video: a short loop; still frame for people who turn motion off */
 (function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('video').forEach(function (x) { x.removeAttribute('autoplay'); x.pause(); });
   var v = document.querySelector('.hero__bg video');
   if (!v) return;
   if (matchMedia('(max-width: 899px)').matches && v.dataset.posterTall) v.poster = v.dataset.posterTall;
