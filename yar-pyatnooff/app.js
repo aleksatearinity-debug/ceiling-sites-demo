@@ -126,43 +126,6 @@
     matchMedia('(min-width: 1100px)').addEventListener('change', function (e) { if (e.matches) menu(false); });
   }
 
-  /* map: plain Yandex map of Yaroslavl (mobile service, no fixed address), loaded when close to view */
-  var el = $('#ymap');
-  if (el && 'IntersectionObserver' in window) {
-    var touch = matchMedia('(pointer: coarse)').matches;
-    var c = [57.6261, 39.8845];
-    var init = function () {
-      ymaps.ready(function () {
-        var m = new ymaps.Map(el, { center: c, zoom: 11, controls: [] }, { suppressMapOpenBlock: false, yandexMapDisablePoiInteractivity: true });
-        m.controls.add('zoomControl', { size: 'small', position: { right: 10, top: 10 } });
-        m.behaviors.disable('scrollZoom');
-        if (touch) m.behaviors.disable('drag');
-      });
-    };
-    /* the map script is heavy: start it only once the page itself has loaded,
-       after a short pause or the first scroll/touch, and when the map is near the screen */
-    var near = false, ready = false, started = false;
-    function go() {
-      if (started || !near || !ready) return;
-      started = true;
-      var s = document.createElement('script');
-      s.src = 'https://api-maps.yandex.ru/2.1/?lang=ru_RU';
-      s.async = true; s.onload = init;
-      document.head.appendChild(s);
-    }
-    function wake() { ready = true; go(); }
-    function afterLoad() {
-      setTimeout(wake, 1800);
-      ['scroll', 'touchstart', 'pointerdown', 'keydown'].forEach(function (n) {
-        addEventListener(n, wake, { once: true, passive: true });
-      });
-    }
-    if (document.readyState === 'complete') afterLoad(); else addEventListener('load', afterLoad, { once: true });
-    new IntersectionObserver(function (en, obs) {
-      if (!en.some(function (e) { return e.isIntersecting; })) return;
-      obs.disconnect(); near = true; go();
-    }, { rootMargin: '300px' }).observe(el);
-  }
 })();
 
 /* hero video: a short loop; still frame for people who turn motion off */
