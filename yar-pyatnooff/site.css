@@ -38,7 +38,12 @@ button{font:inherit;color:inherit}
 
 .sec{padding:var(--sec) 0;position:relative}
 .head{margin-bottom:clamp(26px,3.2vw,44px);max-width:680px}
-.h2{margin:0;font:700 clamp(32px,3.8vw,52px)/1.06 var(--font-display);letter-spacing:-.03em;color:var(--navy);overflow-wrap:break-word;min-width:0}
+.eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 14px;font:600 13px/1 var(--font-body);letter-spacing:.16em;text-transform:uppercase;color:var(--glow)}
+.eyebrow::before{content:"";width:28px;height:2px;background:currentColor}
+.dark .eyebrow{color:var(--ice)}
+.sec__head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 40px;margin-bottom:clamp(28px,3.4vw,48px)}
+.res{background:var(--paper)}
+.h2{margin:0;font:700 clamp(32px,4.2vw,58px)/1.04 var(--font-display);letter-spacing:-.035em;color:var(--navy);overflow-wrap:break-word;min-width:0}
 .lead{margin:14px 0 0;color:var(--ink-2)}
 .tel{display:inline-block;padding:9px 0;margin:-9px 0;color:var(--ink);font-weight:700;white-space:nowrap;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 .tel:hover{text-decoration-thickness:2px}
@@ -101,7 +106,7 @@ button{font:inherit;color:inherit}
 .hero__price-w{position:absolute;inset:0;max-width:var(--container);margin:0 auto;pointer-events:none}
 
 /* short price list on the home page */
-.plist{padding-top:clamp(34px,3vw,44px);padding-bottom:0}
+.plist{padding-bottom:var(--sec)}
 .plist__head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 40px;margin-bottom:clamp(20px,2.6vw,34px)}
 .plist__head .lead{margin-top:10px}
 .act--dark{color:var(--navy)}
@@ -114,14 +119,6 @@ button{font:inherit;color:inherit}
 .plist__g li span{font-size:17px}
 .plist__g li b{font:800 17.5px/1.2 var(--font-body);color:var(--price);white-space:nowrap}
 
-/* page links on the home page */
-.jump{padding:clamp(30px,3.4vw,48px) 0 clamp(70px,7vw,100px)}
-.jump__in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(20px,3vw,40px)}
-.jump a{display:block;position:relative;padding:18px 36px 20px 0;border-top:2px solid var(--navy);text-decoration:none}
-.jump a::after{content:"";position:absolute;right:6px;top:26px;width:10px;height:10px;border-right:2.5px solid var(--glow);border-top:2.5px solid var(--glow);transform:rotate(45deg);transition:transform .18s var(--ease)}
-.jump a:hover::after{transform:translateX(4px) rotate(45deg)}
-.jump b{display:block;font:700 21px/1.2 var(--font-display);color:var(--navy)}
-.jump span{display:block;margin-top:6px;color:var(--ink-2);font-size:16px;line-height:1.45}
 
 /* how we clean */
 .how{overflow:hidden}
@@ -311,12 +308,9 @@ button{font:inherit;color:inherit}
   .how__list{grid-template-columns:minmax(0,1fr)}
   .rev__grid{grid-template-columns:minmax(0,1fr);gap:30px}
   .cta__in{grid-template-columns:minmax(0,1fr)}
-  .jump__in{grid-template-columns:minmax(0,1fr)}
   .plist__grid{grid-template-columns:minmax(0,1fr)}
   .plist__grid>div{margin-top:28px}
   .plist__g li span{font-size:16.5px}
-  .jump a{padding:16px 36px 18px 0}
-  .jump b{font-size:19px}
   .ftr__grid{grid-template-columns:1fr 1fr}
   .ftr__brand,.ftr__col:last-child{grid-column:1/-1}
 }
