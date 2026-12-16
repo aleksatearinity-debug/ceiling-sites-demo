@@ -133,7 +133,7 @@
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('video').forEach(function (x) { x.removeAttribute('autoplay'); x.pause(); });
   var v = document.querySelector('.hero__bg video');
   if (!v) return;
-  if (matchMedia('(max-width: 899px)').matches && v.dataset.posterTall) v.poster = v.dataset.posterTall;
+  if (matchMedia('(max-width: 899px)').matches) document.querySelectorAll('video[data-poster-tall]').forEach(function (x) { x.poster = x.dataset.posterTall; });
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); return; }
   var p = v.play && v.play();
   if (p && p.catch) p.catch(function () {});
