@@ -11,7 +11,7 @@
 <meta property="og:description" content="Расчёт по фото, выезд на дом, в офис и на дачу. Оплата после работы.">
 <meta property="og:image" content="img/hero-1200.webp">
 <link rel="icon" href="favicon.png">
-<link rel="preload" href="fonts/nunito-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/rubik-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 <script type="application/ld+json">
@@ -27,14 +27,14 @@
 
 <header class="hdr">
   <div class="wrap hdr__in">
-    <a class="brand" href="#top" aria-label="Чистый выбор, на главную"><img src="logo.png" width="532" height="418" alt="Чистый выбор"></a>
-    <nav class="nav" aria-label="Разделы"><a href="#price">Цены</a><a href="#works">До и после</a><a href="#reviews">Отзывы</a><a href="#faq">Вопросы</a><a href="#contacts">Контакты</a></nav>
+    <a class="brand" href="./" aria-label="Чистый выбор, на главную"><img src="logo.png" width="532" height="418" alt="Чистый выбор"></a>
+    <nav class="nav" aria-label="Разделы"><a href="ceny.html">Цены</a><a href="raboty.html">До и после</a><a href="otzyvy.html">Отзывы и вопросы</a><a href="kontakty.html">Контакты</a></nav>
     <a class="hdr__tel" href="tel:+79913156993">+7 991 315-69-93</a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Меню"><span></span><span></span><span></span></button>
   </div>
   <nav class="mnav" id="mnav" aria-label="Меню" hidden>
     <div class="wrap">
-      <a href="#price">Цены</a><a href="#works">До и после</a><a href="#reviews">Отзывы</a><a href="#faq">Вопросы</a><a href="#contacts">Контакты</a>
+      <a href="ceny.html">Цены</a><a href="raboty.html">До и после</a><a href="otzyvy.html">Отзывы и вопросы</a><a href="kontakty.html">Контакты</a>
       <div class="mnav__acts">
         <a class="act" href="tel:+79913156993"><svg class="ic" aria-hidden="true"><use href="#i-tel"/></svg><span>+7 991 315-69-93</span></a>
         <a class="act" href="https://max.ru/" target="_blank" rel="noopener"><img class="mx" src="img/max.png" width="96" height="96" alt=""><span>Написать в MAX</span></a>
@@ -72,75 +72,13 @@
     </figure>
   </div>
 </section>
-
-<section class="sec calc" id="price">
-  <div class="wrap">
-    <div class="head">
-      <h2 class="h2">Цены</h2>
-      <p class="lead">Отметьте, что нужно почистить. Цены минимальные, точную сумму назовём по фото.</p>
-    </div>
-    <div class="calc__grid">
-      <div class="calc__list">
-        <div class="cgroup">
-          <h3 class="cgroup__h">Мебель</h3>
-          <div class="row" data-name="Прямой диван" data-price="3000" data-unit="шт"><div class="row__t"><b>Прямой диван</b><span>от 3 000 ₽</span></div><div class="step"><button type="button" class="step__b" data-d="-1" aria-label="Меньше: Прямой диван"><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg></button><output>0</output><button type="button" class="step__b step__b--plus" data-d="1" aria-label="Больше: Прямой диван"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button></div></div>
-          <div class="row" data-name="Угловой диван" data-price="3200" data-unit="шт"><div class="row__t"><b>Угловой диван</b><span>от 3 200 ₽</span></div><div class="step"><button type="button" class="step__b" data-d="-1" aria-label="Меньше: Угловой диван"><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg></button><output>0</output><button type="button" class="step__b step__b--plus" data-d="1" aria-label="Больше: Угловой диван"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button></div></div>
-          <div class="row" data-name="Матрас, одна сторона" data-price="2500" data-unit="шт"><div class="row__t"><b>Матрас, одна сторона</b><span>от 2 500 ₽</span></div><div class="step"><button type="button" class="step__b" data-d="-1" aria-label="Меньше: Матрас, одна сторона"><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg></button><output>0</output><button type="button" class="step__b step__b--plus" data-d="1" aria-label="Больше: Матрас, одна сторона"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button></div></div>
-          <div class="row" data-name="Кресло" data-price="1000" data-unit="шт"><div class="row__t"><b>Кресло</b><span>от 1 000 ₽</span></div><div class="step"><button type="button" class="step__b" data-d="-1" aria-label="Меньше: Кресло"><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg></button><output>0</output><button type="button" class="step__b step__b--plus" data-d="1" aria-label="Больше: Кресло"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button></div></div>
-          <div class="row" data-name="Стул" data-price="400" data-unit="шт"><div class="row__t"><b>Стул</b><span>от 400 ₽</span></div><div class="step"><button type="button" class="step__b" data-d="-1" aria-label="Меньше: Стул"><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg></button><output>0</output><button type="button" class="step__b step__b--plus" data-d="1" aria-label="Больше: Стул"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button></div></div>
-          <div class="row" data-name="Подушка" data-price="200" data-unit="шт"><div class="row__t"><b>Подушка</b><span>от 200 ₽</span></div><div class="step"><button type="button" class="step__b" data-d="-1" aria-label="Меньше: Подушка"><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg></button><output>0</output><button type="button" class="step__b step__b--plus" data-d="1" aria-label="Больше: Подушка"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button></div></div>
-        </div>
-        <div class="cgroup">
-          <h3 class="cgroup__h">Ковры и шторы</h3>
-          <div class="row" data-name="Ковёр или ковролин" data-price="300" data-unit="м²" data-step="2"><div class="row__t"><b>Ковёр или ковролин</b><span>от 300 ₽ за м²</span></div><div class="step"><button type="button" class="step__b" data-d="-1" aria-label="Меньше: Ковёр или ковролин"><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg></button><output>0</output><small>м²</small><button type="button" class="step__b step__b--plus" data-d="1" aria-label="Больше: Ковёр или ковролин"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button></div></div>
-          <div class="row" data-name="Шторы" data-price="150" data-unit="м²" data-step="2"><div class="row__t"><b>Шторы</b><span>от 150 ₽ за м²</span></div><div class="step"><button type="button" class="step__b" data-d="-1" aria-label="Меньше: Шторы"><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg></button><output>0</output><small>м²</small><button type="button" class="step__b step__b--plus" data-d="1" aria-label="Больше: Шторы"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button></div></div>
-        </div>
-        <div class="cgroup">
-          <h3 class="cgroup__h">Автомобиль</h3>
-          <div class="row" data-name="Химчистка салона" data-price="1000" data-unit="шт" data-max="1"><div class="row__t"><b>Химчистка салона</b><span>от 1 000 ₽, в цеху или на выезде</span></div><div class="step"><button type="button" class="step__b" data-d="-1" aria-label="Меньше: Химчистка салона"><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg></button><output>0</output><button type="button" class="step__b step__b--plus" data-d="1" aria-label="Больше: Химчистка салона"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button></div></div>
-          <div class="row" data-name="Мягкая полировка кузова" data-price="8000" data-unit="шт" data-max="1"><div class="row__t"><b>Мягкая полировка кузова</b><span>от 8 000 ₽</span></div><div class="step"><button type="button" class="step__b" data-d="-1" aria-label="Меньше: Мягкая полировка кузова"><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg></button><output>0</output><button type="button" class="step__b step__b--plus" data-d="1" aria-label="Больше: Мягкая полировка кузова"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button></div></div>
-        </div>
-      </div>
-      <aside class="sum" aria-live="polite">
-        <p class="sum__lbl">Примерно</p>
-        <p class="sum__total">от <b id="sum-val">0</b> ₽</p>
-        <ul class="sum__items" id="sum-items"><li class="sum__empty">Пока ничего не выбрано</li></ul>
-        <button class="btn btn--main btn--block" type="button" id="sum-send">Отправить список в MAX</button>
-        <p class="sum__or">или позвоните: <a class="tel" href="tel:+79913156993">+7 991 315-69-93</a></p>
-        <p class="sum__ok" id="sum-ok" role="status"></p>
-        <p class="sum__note">Если на месте цена изменится и вы не согласитесь, выезд мастера не оплачиваете.</p>
-      </aside>
-    </div>
+<nav class="jump" aria-label="Подробнее">
+  <div class="wrap jump__in">
+    <a href="ceny.html"><b>Цены</b><span>Диван от 3 000 ₽, матрас от 2 500 ₽, салон авто от 1 000 ₽</span></a>
+    <a href="raboty.html"><b>До и после</b><span>Фото с заказов в Белгороде</span></a>
+    <a href="otzyvy.html"><b>Отзывы и вопросы</b><span>Оценка 5,0 во ВКонтакте</span></a>
   </div>
-</section>
-
-<section class="sec works" id="works">
-  <div class="wrap">
-    <div class="head">
-      <h2 class="h2">До и после</h2>
-      <p class="lead">Фото с заказов в Белгороде, без обработки.</p>
-    </div>
-    <div class="works__grid">
-      <figure class="works__big">
-        <div class="ba" style="--p:50%" data-ba>
-        <img class="ba__after" src="img/s-matt-after-717.webp" srcset="img/s-matt-after-480.webp 480w, img/s-matt-after-717.webp 717w" sizes="(min-width: 900px) 34vw, 100vw" width="717" height="810" alt="Тот же матрас после химчистки" loading="lazy">
-        <img class="ba__before" src="img/s-matt-before-717.webp" srcset="img/s-matt-before-480.webp 480w, img/s-matt-before-717.webp 717w" sizes="(min-width: 900px) 34vw, 100vw" width="717" height="810" alt="Матрас до химчистки, жёлтые пятна" loading="lazy">
-        <span class="ba__tag ba__tag--b">До</span><span class="ba__tag ba__tag--a">После</span>
-        <span class="ba__line" aria-hidden="true"><span class="ba__knob"><svg viewBox="0 0 24 24"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
-        <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Сравнить матрас до и после химчистки">
-      </div>
-        <figcaption><span>Матрас, одна сторона</span><b>от 2 500 ₽</b></figcaption>
-      </figure>
-      <div class="works__pairs">
-        <figure class="pair"><div class="pair__ph"><img src="img/corner-before-420.webp" width="783" height="585" alt="Угловой диван до химчистки" loading="lazy"><span class="tag">До</span></div><div class="pair__ph"><img src="img/corner-after-420.webp" width="783" height="585" alt="Угловой диван после химчистки" loading="lazy"><span class="tag tag--after">После</span></div><figcaption>Угловой диван</figcaption></figure>
-        <figure class="pair"><div class="pair__ph"><img src="img/loveseat-before-420.webp" width="783" height="585" alt="Голубой диван до химчистки" loading="lazy"><span class="tag">До</span></div><div class="pair__ph"><img src="img/loveseat-after-420.webp" width="783" height="585" alt="Голубой диван после химчистки" loading="lazy"><span class="tag tag--after">После</span></div><figcaption>Голубой диван</figcaption></figure>
-        <figure class="pair"><div class="pair__ph"><img src="img/seat-before-420.webp" width="538" height="717" alt="Сиденье водителя до химчистки" loading="lazy"><span class="tag">До</span></div><div class="pair__ph"><img src="img/seat-after-420.webp" width="538" height="717" alt="Сиденье водителя после химчистки" loading="lazy"><span class="tag tag--after">После</span></div><figcaption>Сиденье водителя</figcaption></figure>
-        <figure class="pair"><div class="pair__ph"><img src="img/rear-before-420.webp" width="538" height="717" alt="Задний ряд сидений до химчистки" loading="lazy"><span class="tag">До</span></div><div class="pair__ph"><img src="img/rear-after-420.webp" width="538" height="717" alt="Задний ряд сидений после химчистки" loading="lazy"><span class="tag tag--after">После</span></div><figcaption>Задний ряд авто</figcaption></figure>
-      </div>
-    </div>
-  </div>
-</section>
-
+</nav>
 <section class="sec why">
   <div class="wrap why__grid">
     <figure class="why__pic"><img src="img/proc-700.webp" srcset="img/proc-700.webp 700w, img/proc-1170.webp 1170w" sizes="(min-width: 900px) 44vw, 100vw" width="1170" height="878" alt="Химчистка углового дивана у клиента дома, рядом моющий пылесос" loading="lazy"></figure>
@@ -160,55 +98,27 @@
     </div>
   </div>
 </section>
-
-<section class="sec reviews" id="reviews">
-  <div class="wrap">
-    <div class="head">
-      <h2 class="h2">Отзывы</h2>
-      <p class="lead">Оценка 5,0 во ВКонтакте, все пять отзывов с пятёрками.</p>
-    </div>
-    <div class="rev__grid">
-      <blockquote class="rev"><p>Мастер своего дела. Оборудование хорошее, виден профессионализм. Чистили диван и матрас. Матрас после аренды был очень грязный. Сушку сделали в подарок. Работа выполнена на совесть!</p><footer><b>Инна</b><span>14 мая 2026, ВКонтакте</span></footer></blockquote>
-      <blockquote class="rev"><p>Большое спасибо, с работой справились на 5+, диван как новый. Рекомендую</p><footer><b>Ольга</b><span>23 сентября 2026, ВКонтакте</span></footer></blockquote>
-      <blockquote class="rev"><p>Выражаем благодарность за быструю химчистку коляски 3 в 1, теперь как новая. Всё быстро и качественно, молодой человек очень вежливый, дал ещё много полезных советов по уходу за коляской.</p><footer><b>Маргарита</b><span>25 февраля 2025, ВКонтакте</span></footer></blockquote>
-    </div>
-  </div>
-</section>
-
-<section class="sec faq" id="faq">
-  <div class="wrap faq__grid">
-    <div class="head"><h2 class="h2">Частые вопросы</h2><p class="lead">Не нашли свой? Позвоните, ответим: <a class="tel" href="tel:+79913156993">+7 991 315-69-93</a></p></div>
-    <div class="faq__list">
-      <details open><summary>Сколько длится чистка и когда мебель высохнет?</summary><p>Обычный диван или матрас – 1–1,5 часа, в зависимости от загрязнения. Стулья, пуфы, кресла – 10–30 минут. Сохнет мебель обычно 2–4 часа: зависит от ткани и от того, как проветривается комната.</p></details>
-      <details><summary>Какие пятна удаляете?</summary><p>Общее загрязнение по всей поверхности и пятна от крови, мочи, пота, жира, чая, кофе, вина, соков, лака, помады, ручек и фломастеров, детского пластилина, красок и воска.</p></details>
-      <details><summary>Можно ли детям и животным быть в комнате во время чистки?</summary><p>Да. Все средства сертифицированы, гипоаллергенны и безопасны для детей и животных.</p></details>
-      <details><summary>Может ли цена измениться, когда мастер приедет?</summary><p>Может, если по телефону не удалось точно описать загрязнение. Мастер объяснит причину и согласует новую цену с вами. Если вы не согласны, выезд не оплачиваете.</p></details>
-      <details><summary>Что если после высыхания остались пятна или запах?</summary><p>Позвоните нам. Если недоработка по вине мастера, он приедет повторно за наш счёт.</p></details>
-      <details><summary>Что такое озонирование?</summary><p>Очистка помещения озоном от бактерий, плесени и запахов. Через 2–3 часа озон снова превращается в кислород, в комнате остаётся свежий запах, как после грозы.</p></details>
-    </div>
-  </div>
-</section>
-
-<section class="sec cnt" id="contacts">
-  <div class="wrap"><div class="cnt__grid">
-    <div class="cnt__card">
+<section class="cta">
+  <div class="wrap cta__in">
+    <div>
       <h2 class="h2">Пришлите фото, посчитаем</h2>
+      <p class="lead">Цену называем до выезда, оплата после работы.</p>
+    </div>
+    <div class="cta__acts">
       <a class="cnt__tel" href="tel:+79913156993">+7 991 315-69-93</a>
-      <p class="cnt__addr">Белгород, ул. Крупской, 3г<br>Мебель чистим на выезде, авто в цеху или у вас</p>
       <div class="cnt__btns">
         <a class="act" href="tel:+79913156993"><svg class="ic" aria-hidden="true"><use href="#i-tel"/></svg><span>Позвонить</span></a>
         <a class="act" href="https://max.ru/" target="_blank" rel="noopener"><img class="mx" src="img/max.png" width="96" height="96" alt=""><span>Написать в MAX</span></a>
       </div>
     </div>
-    <div class="cnt__map"><div id="ymap" role="region" aria-label="Карта: Белгород, улица Крупской, 3г"></div></div>
-  </div></div>
+  </div>
 </section>
 </main>
 
 <footer class="ftr">
   <div class="wrap ftr__grid">
     <div class="ftr__brand"><p class="ftr__name">Чистый выбор</p><p>Химчистка мягкой мебели, ковров и салонов авто в Белгороде</p></div>
-    <div class="ftr__col"><p class="ftr__h">Разделы</p><a href="#price">Цены</a><a href="#works">До и после</a><a href="#reviews">Отзывы</a><a href="#faq">Вопросы</a></div>
+    <div class="ftr__col"><p class="ftr__h">Разделы</p><a href="ceny.html">Цены</a><a href="raboty.html">До и после</a><a href="otzyvy.html">Отзывы и вопросы</a><a href="kontakty.html">Контакты</a></div>
     <div class="ftr__col"><p class="ftr__h">Связаться</p><a href="tel:+79913156993">+7 991 315-69-93</a><a href="https://max.ru/" target="_blank" rel="noopener">MAX</a><a href="https://vk.com/chistyvibor" target="_blank" rel="noopener">Группа ВКонтакте</a></div>
     <div class="ftr__col"><p class="ftr__h">Адрес</p><p>Белгород, ул. Крупской, 3г</p><p class="ftr__muted">Реквизиты ИП будут здесь после запуска сайта</p></div>
   </div>

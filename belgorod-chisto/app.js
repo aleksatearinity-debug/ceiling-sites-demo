@@ -42,7 +42,7 @@
       });
     });
   });
-  render();
+  if (rows.length) render();
 
   function message() {
     var items = render();
@@ -61,7 +61,8 @@
       return Promise.resolve(ok);
     } catch (e) { return Promise.resolve(false); }
   }
-  $('#sum-send').addEventListener('click', function () {
+  var send = $('#sum-send');
+  if (send) send.addEventListener('click', function () {
     var text = message();
     var w = window.open(MAX_URL, '_blank', 'noopener');
     copy(text).then(function (ok) {
