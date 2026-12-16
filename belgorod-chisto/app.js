@@ -101,14 +101,14 @@
     }
   });
 
-  /* bubbles: rise a little faster than the page while scrolling, stand still otherwise */
+  /* bubbles: rise while scrolling (small ones slower, big ones faster), stand still otherwise */
   var bubs = $$('.bub__in');
   if (bubs.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    var H = 0, tick = false, root = document.documentElement;
+    var H = 0, tick = false, root = document.documentElement, speed = [1.5, 1.85, 2.2];
     function measure() { H = bubs[0].offsetHeight / 2 || innerHeight; }
     function paint() {
       tick = false;
-      root.style.setProperty('--rise', -((scrollY * 1.3) % H) + 'px');
+      for (var i = 0; i < 3; i++) root.style.setProperty('--r' + (i + 1), -((scrollY * speed[i]) % H) + 'px');
     }
     measure(); paint();
     addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(paint); } }, { passive: true });
