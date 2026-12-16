@@ -1,7 +1,5 @@
-@font-face{font-family:"Rubik";src:url(fonts/rubik-cyrillic-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:"Rubik";src:url(fonts/rubik-latin-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+20BD,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Golos Text";src:url(fonts/golos-text-cyrillic-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:"Golos Text";src:url(fonts/golos-text-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+20BD,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Rubik";src:url(fonts/rubik.woff2) format("woff2");font-weight:500 700;font-display:swap}
+@font-face{font-family:"Golos Text";src:url(fonts/golos.woff2) format("woff2");font-weight:400 600;font-display:swap}
 
 :root{
   --b900:#0E2052; --b800:#152F73; --b700:#1C3F96; --b500:#2F5BD3;
@@ -12,7 +10,7 @@
   --focus:#7FD1B2; --shadow:rgba(10,24,66,.45);
   --font-display:"Rubik","Golos Text",sans-serif;
   --font-body:"Golos Text",ui-sans-serif,system-ui,sans-serif;
-  --swirl:url(img/swirl.png);
+  --swirl:url(img/swirl.webp);
   --r:10px; --r-l:16px; --pill:999px;
   --container:1220px; --gutter:clamp(20px,4vw,40px);
   --sec:clamp(60px,7.5vw,108px);
@@ -87,12 +85,12 @@ button{font:inherit;color:inherit}
 /* bubbles in the logo's style: fixed to the screen, seen only through the blue blocks */
 .hero,.why,.cta,.cnt{clip-path:inset(0)}
 .why .wrap{position:relative}
-.bub{position:fixed;inset:0;z-index:0;pointer-events:none}
+.bub{position:fixed;inset:0;z-index:0;pointer-events:none;contain:strict;will-change:transform;transform:translateZ(0)}
 .why+.cta .bub,.calc+.cta .bub{display:none}
-.bub span{position:absolute;left:var(--x);top:var(--y);width:calc(var(--s)*var(--k,1));height:calc(var(--s)*var(--k,1));border-radius:50%;background:linear-gradient(150deg,rgba(120,232,168,.3),rgba(64,200,184,.16))}
-.bub span::before{content:"";position:absolute;inset:16%;border-radius:50%;border:max(1.5px,calc(var(--s)*var(--k,1)*.06)) solid transparent;border-top-color:rgba(255,255,255,.42);transform:rotate(-40deg)}
-.bub .t{background:linear-gradient(150deg,rgba(96,214,224,.26),rgba(122,168,255,.16))}
-.bub .d{background:rgba(255,255,255,.4)}
+.bub span{position:absolute;left:var(--x);top:var(--y);width:calc(var(--s)*var(--k,1));height:calc(var(--s)*var(--k,1));border-radius:50%;background:linear-gradient(150deg,rgba(120,232,168,.16),rgba(64,200,184,.08))}
+.bub span::before{content:"";position:absolute;inset:16%;border-radius:50%;border:max(1.5px,calc(var(--s)*var(--k,1)*.06)) solid transparent;border-top-color:rgba(255,255,255,.24);transform:rotate(-40deg)}
+.bub .t{background:linear-gradient(150deg,rgba(96,214,224,.14),rgba(122,168,255,.08))}
+.bub .d{background:rgba(255,255,255,.22)}
 .bub .d::before{display:none}
 .bub span:nth-child(1){--s:30px;--x:6vw;--y:18vh}
 .bub span:nth-child(2){--s:14px;--x:14vw;--y:62vh}
@@ -219,9 +217,31 @@ button{font:inherit;color:inherit}
 .cnt__map{min-height:440px;background:var(--sky-2);border-radius:var(--r-l);overflow:hidden}
 #ymap{width:100%;height:100%;min-height:440px}
 
+/* address line */
+.addr{display:inline-flex;align-items:center;gap:10px;margin-top:18px;text-decoration:none;font-size:17px;color:var(--on-b-2)}
+.addr .ic{color:var(--mint)}
+.addr span{border-bottom:1px solid transparent}
+.addr:hover span{border-bottom-color:currentColor}
+.addr--dark{color:var(--ink-2);margin:12px 0 4px}
+.addr--dark .ic{color:var(--green)}
+
+/* short price list on the home page */
+.plist{padding-top:clamp(40px,5vw,72px);padding-bottom:0}
+.plist__head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 40px;margin-bottom:clamp(20px,2.6vw,34px)}
+.plist__head .lead{margin-top:10px}
+.act--dark{color:var(--b800)}
+.act--dark:hover span{border-bottom-color:var(--b500)}
+.plist__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,5vw,72px)}
+.plist__g h3{margin:0;padding-bottom:8px;border-bottom:3px solid var(--b800);font:700 22px/1.2 var(--font-display);color:var(--b800)}
+.plist__g+.plist__g{margin-top:26px}
+.plist__g ul{list-style:none;margin:0;padding:0}
+.plist__g li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.plist__g li span{font-size:17.5px}
+.plist__g li b{font:700 18px/1.2 var(--font-display);color:var(--green);white-space:nowrap}
+
 /* page links on the home page */
-.jump{padding:clamp(20px,3vw,40px) 0 0}
-.jump__in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,40px)}
+.jump{padding:clamp(28px,3.4vw,48px) 0 clamp(44px,5vw,72px)}
+.jump__in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(20px,3vw,40px)}
 .jump a{display:block;position:relative;padding:18px 36px 20px 0;border-top:3px solid var(--b800);text-decoration:none}
 .jump a::after{content:"";position:absolute;right:6px;top:26px;width:11px;height:11px;border-right:3px solid var(--b500);border-top:3px solid var(--b500);transform:rotate(45deg);transition:transform .18s var(--ease)}
 .jump a:hover::after{transform:translateX(4px) rotate(45deg)}
@@ -276,6 +296,7 @@ button{font:inherit;color:inherit}
   .hero__grid{grid-template-columns:minmax(0,1fr);gap:0;padding-bottom:66px}
   .hero__txt{display:contents}
   .hero__h{order:1}.hero__sub{order:2;margin-top:16px}.hero__btns{order:3;margin-top:18px;gap:2px 28px}
+  .hero .addr{order:3;margin-top:10px}
   .hero__pic{order:4;margin:24px 0 0}
   .facts{order:5;margin-top:28px;padding-top:22px}
   .facts div{padding:0 16px}
@@ -303,6 +324,9 @@ button{font:inherit;color:inherit}
   .cnt__map,#ymap{min-height:300px;height:300px}
   .cta__in{grid-template-columns:minmax(0,1fr)}
   .jump__in{grid-template-columns:minmax(0,1fr)}
+  .plist__grid{grid-template-columns:minmax(0,1fr)}
+  .plist__grid>div{margin-top:26px}
+  .plist__g li span{font-size:16.5px}
   .jump a{padding:16px 36px 18px 0}
   .jump b{font-size:23px}
   .ftr__grid{grid-template-columns:1fr 1fr}

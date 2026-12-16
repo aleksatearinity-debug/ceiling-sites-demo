@@ -11,8 +11,10 @@
 <meta property="og:description" content="Расчёт по фото, выезд на дом, в офис и на дачу. Оплата после работы.">
 <meta property="og:image" content="img/hero-1200.webp">
 <link rel="icon" href="favicon.png">
-<link rel="preload" href="fonts/rubik-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/rubik.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/golos.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/s-matt-after-717.webp" imagesrcset="img/s-matt-after-480.webp 480w, img/s-matt-after-717.webp 717w" imagesizes="(min-width: 900px) 34vw, 100vw" fetchpriority="high">
+<link rel="preload" as="image" href="img/s-matt-before-717.webp" imagesrcset="img/s-matt-before-480.webp 480w, img/s-matt-before-717.webp 717w" imagesizes="(min-width: 900px) 34vw, 100vw" fetchpriority="high">
 <link rel="stylesheet" href="site.css">
 </head>
 <body class="inner">
@@ -24,7 +26,7 @@
 
 <header class="hdr">
   <div class="wrap hdr__in">
-    <a class="brand" href="./" aria-label="Чистый выбор, на главную"><img src="logo.png" width="532" height="418" alt="Чистый выбор"></a>
+    <a class="brand" href="./" aria-label="Чистый выбор, на главную"><img src="img/logo.webp" width="204" height="160" alt="Чистый выбор"></a>
     <nav class="nav" aria-label="Разделы"><a href="ceny.html">Цены</a><a href="raboty.html" aria-current="page">До и после</a><a href="otzyvy.html">Отзывы и вопросы</a><a href="kontakty.html">Контакты</a></nav>
     <a class="hdr__tel" href="tel:+79913156993">+7 991 315-69-93</a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Меню"><span></span><span></span><span></span></button>
@@ -34,7 +36,7 @@
       <a href="ceny.html">Цены</a><a href="raboty.html" aria-current="page">До и после</a><a href="otzyvy.html">Отзывы и вопросы</a><a href="kontakty.html">Контакты</a>
       <div class="mnav__acts">
         <a class="act" href="tel:+79913156993"><svg class="ic" aria-hidden="true"><use href="#i-tel"/></svg><span>+7 991 315-69-93</span></a>
-        <a class="act" href="https://max.ru/" target="_blank" rel="noopener"><img class="mx" src="img/max.png" width="96" height="96" alt=""><span>Написать в MAX</span></a>
+        <a class="act" href="https://max.ru/" target="_blank" rel="noopener"><img class="mx" src="img/max.webp" width="52" height="52" alt=""><span>Написать в MAX</span></a>
       </div>
     </div>
   </nav>
@@ -50,8 +52,8 @@
     <div class="works__grid">
       <figure class="works__big">
         <div class="ba" style="--p:50%" data-ba>
-        <img class="ba__after" src="img/s-matt-after-717.webp" srcset="img/s-matt-after-480.webp 480w, img/s-matt-after-717.webp 717w" sizes="(min-width: 900px) 34vw, 100vw" width="717" height="810" alt="Тот же матрас после химчистки" loading="lazy">
-        <img class="ba__before" src="img/s-matt-before-717.webp" srcset="img/s-matt-before-480.webp 480w, img/s-matt-before-717.webp 717w" sizes="(min-width: 900px) 34vw, 100vw" width="717" height="810" alt="Матрас до химчистки, жёлтые пятна" loading="lazy">
+        <img class="ba__after" src="img/s-matt-after-717.webp" srcset="img/s-matt-after-480.webp 480w, img/s-matt-after-717.webp 717w" sizes="(min-width: 900px) 34vw, 100vw" width="717" height="810" alt="Тот же матрас после химчистки" fetchpriority="high">
+        <img class="ba__before" src="img/s-matt-before-717.webp" srcset="img/s-matt-before-480.webp 480w, img/s-matt-before-717.webp 717w" sizes="(min-width: 900px) 34vw, 100vw" width="717" height="810" alt="Матрас до химчистки, жёлтые пятна" fetchpriority="high">
         <span class="ba__tag ba__tag--b">До</span><span class="ba__tag ba__tag--a">После</span>
         <span class="ba__line" aria-hidden="true"><span class="ba__knob"><svg viewBox="0 0 24 24"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
         <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Сравнить матрас до и после химчистки">
@@ -59,10 +61,10 @@
         <figcaption><span>Матрас, одна сторона</span><b>от 2 500 ₽</b></figcaption>
       </figure>
       <div class="works__pairs">
-        <figure class="pair"><div class="pair__ph"><img src="img/corner-before-420.webp" width="783" height="585" alt="Угловой диван до химчистки" loading="lazy"><span class="tag">До</span></div><div class="pair__ph"><img src="img/corner-after-420.webp" width="783" height="585" alt="Угловой диван после химчистки" loading="lazy"><span class="tag tag--after">После</span></div><figcaption>Угловой диван</figcaption></figure>
-        <figure class="pair"><div class="pair__ph"><img src="img/loveseat-before-420.webp" width="783" height="585" alt="Голубой диван до химчистки" loading="lazy"><span class="tag">До</span></div><div class="pair__ph"><img src="img/loveseat-after-420.webp" width="783" height="585" alt="Голубой диван после химчистки" loading="lazy"><span class="tag tag--after">После</span></div><figcaption>Голубой диван</figcaption></figure>
-        <figure class="pair"><div class="pair__ph"><img src="img/seat-before-420.webp" width="538" height="717" alt="Сиденье водителя до химчистки" loading="lazy"><span class="tag">До</span></div><div class="pair__ph"><img src="img/seat-after-420.webp" width="538" height="717" alt="Сиденье водителя после химчистки" loading="lazy"><span class="tag tag--after">После</span></div><figcaption>Сиденье водителя</figcaption></figure>
-        <figure class="pair"><div class="pair__ph"><img src="img/rear-before-420.webp" width="538" height="717" alt="Задний ряд сидений до химчистки" loading="lazy"><span class="tag">До</span></div><div class="pair__ph"><img src="img/rear-after-420.webp" width="538" height="717" alt="Задний ряд сидений после химчистки" loading="lazy"><span class="tag tag--after">После</span></div><figcaption>Задний ряд авто</figcaption></figure>
+        <figure class="pair"><div class="pair__ph"><img src="img/corner-before-420.webp" width="783" height="585" alt="Угловой диван до химчистки" loading="lazy" decoding="async"><span class="tag">До</span></div><div class="pair__ph"><img src="img/corner-after-420.webp" width="783" height="585" alt="Угловой диван после химчистки" loading="lazy" decoding="async"><span class="tag tag--after">После</span></div><figcaption>Угловой диван</figcaption></figure>
+        <figure class="pair"><div class="pair__ph"><img src="img/loveseat-before-420.webp" width="783" height="585" alt="Голубой диван до химчистки" loading="lazy" decoding="async"><span class="tag">До</span></div><div class="pair__ph"><img src="img/loveseat-after-420.webp" width="783" height="585" alt="Голубой диван после химчистки" loading="lazy" decoding="async"><span class="tag tag--after">После</span></div><figcaption>Голубой диван</figcaption></figure>
+        <figure class="pair"><div class="pair__ph"><img src="img/seat-before-420.webp" width="538" height="717" alt="Сиденье водителя до химчистки" loading="lazy" decoding="async"><span class="tag">До</span></div><div class="pair__ph"><img src="img/seat-after-420.webp" width="538" height="717" alt="Сиденье водителя после химчистки" loading="lazy" decoding="async"><span class="tag tag--after">После</span></div><figcaption>Сиденье водителя</figcaption></figure>
+        <figure class="pair"><div class="pair__ph"><img src="img/rear-before-420.webp" width="538" height="717" alt="Задний ряд сидений до химчистки" loading="lazy" decoding="async"><span class="tag">До</span></div><div class="pair__ph"><img src="img/rear-after-420.webp" width="538" height="717" alt="Задний ряд сидений после химчистки" loading="lazy" decoding="async"><span class="tag tag--after">После</span></div><figcaption>Задний ряд авто</figcaption></figure>
       </div>
     </div>
   </div>
@@ -78,7 +80,7 @@
       <a class="cnt__tel" href="tel:+79913156993">+7 991 315-69-93</a>
       <div class="cnt__btns">
         <a class="act" href="tel:+79913156993"><svg class="ic" aria-hidden="true"><use href="#i-tel"/></svg><span>Позвонить</span></a>
-        <a class="act" href="https://max.ru/" target="_blank" rel="noopener"><img class="mx" src="img/max.png" width="96" height="96" alt=""><span>Написать в MAX</span></a>
+        <a class="act" href="https://max.ru/" target="_blank" rel="noopener"><img class="mx" src="img/max.webp" width="52" height="52" alt=""><span>Написать в MAX</span></a>
       </div>
     </div>
   </div>
