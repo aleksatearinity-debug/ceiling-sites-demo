@@ -82,30 +82,34 @@ button{font:inherit;color:inherit}
 .hero__pic figcaption,.works__big figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-top:14px;font:600 20px/1.2 var(--font-display)}
 .hero__pic figcaption b{color:var(--mint);font-weight:700}
 
-/* bubbles in the logo's style: fixed to the screen, seen only through the blue blocks */
+/* bubbles in the logo's style, seen only through the blue blocks.
+   They stand still; while the page scrolls they drift up a little faster than it, so they look like they rise. */
 .hero,.why,.cta,.cnt{clip-path:inset(0)}
 .why .wrap{position:relative}
-.bub{position:fixed;inset:0;z-index:0;pointer-events:none;contain:strict;will-change:transform;transform:translateZ(0)}
+.bub{position:fixed;inset:0;z-index:0;pointer-events:none;contain:strict}
 .why+.cta .bub,.calc+.cta .bub{display:none}
-.bub span{position:absolute;left:var(--x);top:var(--y);width:calc(var(--s)*var(--k,1));height:calc(var(--s)*var(--k,1));border-radius:50%;background:linear-gradient(150deg,rgba(120,232,168,.16),rgba(64,200,184,.08))}
+.bub__in{position:absolute;left:0;top:0;width:100%;height:200%;will-change:transform;transform:translate3d(0,var(--rise,0px),0)}
+.bub span{position:absolute;left:var(--x);top:calc(var(--y) / 2);width:calc(var(--s)*var(--k,1));height:calc(var(--s)*var(--k,1));border-radius:50%;background:linear-gradient(150deg,rgba(120,232,168,.16),rgba(64,200,184,.08))}
+.bub span:nth-child(n+15){top:calc(50% + var(--y) / 2)}
 .bub span::before{content:"";position:absolute;inset:16%;border-radius:50%;border:max(1.5px,calc(var(--s)*var(--k,1)*.06)) solid transparent;border-top-color:rgba(255,255,255,.24);transform:rotate(-40deg)}
 .bub .t{background:linear-gradient(150deg,rgba(96,214,224,.14),rgba(122,168,255,.08))}
 .bub .d{background:rgba(255,255,255,.22)}
 .bub .d::before{display:none}
-.bub span:nth-child(1){--s:30px;--x:6vw;--y:18vh}
-.bub span:nth-child(2){--s:14px;--x:14vw;--y:62vh}
-.bub span:nth-child(3){--s:44px;--x:22vw;--y:84vh}
-.bub span:nth-child(4){--s:9px;--x:31vw;--y:12vh}
-.bub span:nth-child(5){--s:22px;--x:38vw;--y:44vh}
-.bub span:nth-child(6){--s:12px;--x:46vw;--y:76vh}
-.bub span:nth-child(7){--s:52px;--x:53vw;--y:22vh}
-.bub span:nth-child(8){--s:8px;--x:61vw;--y:58vh}
-.bub span:nth-child(9){--s:26px;--x:68vw;--y:88vh}
-.bub span:nth-child(10){--s:18px;--x:74vw;--y:9vh}
-.bub span:nth-child(11){--s:36px;--x:81vw;--y:40vh}
-.bub span:nth-child(12){--s:7px;--x:88vw;--y:70vh}
-.bub span:nth-child(13){--s:24px;--x:93vw;--y:24vh}
-.bub span:nth-child(14){--s:40px;--x:91vw;--y:86vh}
+.bub span:nth-child(1),.bub span:nth-child(15){--s:30px;--x:6vw;--y:18%}
+.bub span:nth-child(2),.bub span:nth-child(16){--s:14px;--x:14vw;--y:62%}
+.bub span:nth-child(3),.bub span:nth-child(17){--s:44px;--x:22vw;--y:84%}
+.bub span:nth-child(4),.bub span:nth-child(18){--s:9px;--x:31vw;--y:12%}
+.bub span:nth-child(5),.bub span:nth-child(19){--s:22px;--x:38vw;--y:44%}
+.bub span:nth-child(6),.bub span:nth-child(20){--s:12px;--x:46vw;--y:76%}
+.bub span:nth-child(7),.bub span:nth-child(21){--s:52px;--x:53vw;--y:22%}
+.bub span:nth-child(8),.bub span:nth-child(22){--s:8px;--x:61vw;--y:58%}
+.bub span:nth-child(9),.bub span:nth-child(23){--s:26px;--x:68vw;--y:88%}
+.bub span:nth-child(10),.bub span:nth-child(24){--s:18px;--x:74vw;--y:9%}
+.bub span:nth-child(11),.bub span:nth-child(25){--s:36px;--x:81vw;--y:40%}
+.bub span:nth-child(12),.bub span:nth-child(26){--s:7px;--x:88vw;--y:70%}
+.bub span:nth-child(13),.bub span:nth-child(27){--s:24px;--x:93vw;--y:24%}
+.bub span:nth-child(14),.bub span:nth-child(28){--s:40px;--x:91vw;--y:86%}
+@media (prefers-reduced-motion:reduce){.bub{position:absolute}.bub__in{transform:none}}
 
 /* before / after slider */
 .ba{position:relative;overflow:hidden;border-radius:var(--r-l);box-shadow:0 40px 70px -36px var(--shadow);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize;background:var(--b900)}
