@@ -86,17 +86,13 @@ button{font:inherit;color:inherit}
    They stand still; while the page scrolls they drift up a little faster than it, so they look like they rise. */
 .hero,.why,.cta,.cnt{clip-path:inset(0)}
 .why .wrap{position:relative}
-.bub{position:fixed;inset:0;z-index:0;pointer-events:none;contain:strict}
+.bub{position:absolute;inset:0;z-index:0;pointer-events:none}
 .why+.cta .bub,.calc+.cta .bub{display:none}
-.bub__in{position:absolute;left:0;top:0;width:100%;height:200%;will-change:transform}
-.b1{transform:translate3d(0,var(--r1,0px),0)}.b2{transform:translate3d(0,var(--r2,0px),0)}.b3{transform:translate3d(0,var(--r3,0px),0)}
-.bub span{position:absolute;left:var(--x);top:calc(var(--y) / 2);width:calc(var(--s)*var(--k,1));height:calc(var(--s)*var(--k,1));border-radius:50%;background:linear-gradient(150deg,rgba(120,232,168,.16),rgba(64,200,184,.08))}
-.bub span.c2{top:calc(50% + var(--y) / 2)}
+.bub span{position:absolute;left:var(--x);top:var(--y);width:calc(var(--s)*var(--k,1));height:calc(var(--s)*var(--k,1));border-radius:50%;background:linear-gradient(150deg,rgba(120,232,168,.16),rgba(64,200,184,.08))}
 .bub span::before{content:"";position:absolute;inset:16%;border-radius:50%;border:max(1.5px,calc(var(--s)*var(--k,1)*.06)) solid transparent;border-top-color:rgba(255,255,255,.24);transform:rotate(-40deg)}
 .bub .t{background:linear-gradient(150deg,rgba(96,214,224,.14),rgba(122,168,255,.08))}
 .bub .d{background:rgba(255,255,255,.22)}
 .bub .d::before{display:none}
-@media (prefers-reduced-motion:reduce){.bub{position:absolute}.bub__in{transform:none!important}}
 
 /* before / after slider */
 .ba{position:relative;overflow:hidden;border-radius:var(--r-l);box-shadow:0 40px 70px -36px var(--shadow);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize;background:var(--b900)}
@@ -122,12 +118,15 @@ button{font:inherit;color:inherit}
 .row__t span{font-size:16px;color:var(--green);font-weight:500;margin-top:2px}
 .step{display:flex;align-items:center;gap:4px;flex:none}
 .step__b{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;transition:background-color .16s,border-color .16s,opacity .16s}
-.step__b:hover{border-color:var(--b500)}
+@media (hover:hover){.step__b:hover{border-color:var(--b500)}}
 .step__b--plus{background:var(--b800);border-color:var(--b800);color:var(--white)}
-.step__b--plus:hover{background:var(--b500);border-color:var(--b500)}
+@media (hover:hover){.step__b--plus:hover:not(:disabled){background:var(--b500);border-color:var(--b500)}}
 .step__b:disabled{opacity:.3;cursor:default}
-.step output{min-width:34px;text-align:center;font:700 22px/1 var(--font-display);color:var(--ink-2)}
-.row.is-on .step output{color:var(--b800)}
+.step output,.step__in{min-width:34px;text-align:center;font:700 22px/1 var(--font-display);color:var(--ink-2)}
+.row.is-on .step output,.row.is-on .step__in{color:var(--b800)}
+.step__in{width:52px;padding:6px 0 4px;border:0;border-bottom:2px solid var(--line);border-radius:0;background:transparent}
+.step__in:focus{outline:none;border-bottom-color:var(--b500)}
+.step__in:focus-visible{outline:2px solid var(--b500);outline-offset:3px}
 .step small{font-size:14px;color:var(--ink-2);margin:0 4px 0 -4px}
 .sum{position:sticky;top:100px;overflow:hidden;color:var(--on-b);background:linear-gradient(160deg,var(--b700),var(--b900));border-radius:var(--r-l);padding:32px;display:grid;gap:12px;box-shadow:0 34px 56px -36px var(--shadow)}
 .sum::before{content:"";position:absolute;right:-120px;top:-110px;width:380px;aspect-ratio:1064/836;background:var(--on-b);opacity:.08;-webkit-mask:var(--swirl) center/contain no-repeat;mask:var(--swirl) center/contain no-repeat}
@@ -278,6 +277,12 @@ button{font:inherit;color:inherit}
 }
 @media (min-width:1100px){.mnav{display:none}}
 @media (max-width:899px){
+  .row{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:6px}
+  .row__t{display:contents}
+  .row__t b{grid-column:1/-1;font-size:18px}
+  .row__t span{grid-column:1;align-self:center;margin-top:0}
+  .row .step{grid-column:2;grid-row:2}
+
   body{font-size:16.5px}
   .hdr__in{height:66px;gap:26px}
   .brand img{height:52px}
