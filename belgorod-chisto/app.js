@@ -148,13 +148,28 @@
         m.geoObjects.add(new ymaps.Placemark(c, { hintContent: 'Чистый выбор, ул. Крупской, 3г' }, { preset: 'islands#redIcon' }));
       });
     };
-    new IntersectionObserver(function (en, obs) {
-      if (!en.some(function (e) { return e.isIntersecting; })) return;
-      obs.disconnect();
+    /* the map script is heavy: start it only once the page itself has loaded,
+       after a short pause or the first scroll/touch, and when the map is near the screen */
+    var near = false, ready = false, started = false;
+    function go() {
+      if (started || !near || !ready) return;
+      started = true;
       var s = document.createElement('script');
       s.src = 'https://api-maps.yandex.ru/2.1/?lang=ru_RU';
       s.async = true; s.onload = init;
       document.head.appendChild(s);
-    }, { rootMargin: '800px' }).observe(el);
+    }
+    function wake() { ready = true; go(); }
+    function afterLoad() {
+      setTimeout(wake, 1800);
+      ['scroll', 'touchstart', 'pointerdown', 'keydown'].forEach(function (n) {
+        addEventListener(n, wake, { once: true, passive: true });
+      });
+    }
+    if (document.readyState === 'complete') afterLoad(); else addEventListener('load', afterLoad, { once: true });
+    new IntersectionObserver(function (en, obs) {
+      if (!en.some(function (e) { return e.isIntersecting; })) return;
+      obs.disconnect(); near = true; go();
+    }, { rootMargin: '300px' }).observe(el);
   }
 })();
