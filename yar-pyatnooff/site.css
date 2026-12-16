@@ -306,7 +306,10 @@ button{font:inherit;color:inherit}
   .pair__ph:first-child{border-radius:12px 0 0 12px}
   .pair__ph:nth-child(2){border-radius:0 12px 12px 0}
   .faq__grid{grid-template-columns:minmax(0,1fr)}
-  .how__bg::before{background:linear-gradient(180deg,rgba(13,16,21,.88) 0%,rgba(13,16,21,.72) 55%,rgba(13,16,21,.88) 100%)}
+  .how{padding-top:0}
+  .how__bg{position:relative;inset:auto;height:min(76svh,640px)}
+  .how__bg::before{background:linear-gradient(180deg,rgba(13,16,21,.1) 0%,rgba(13,16,21,0) 40%,rgba(13,16,21,.7) 78%,var(--g950) 100%)}
+  .how__grid{margin-top:-150px}
     .how__list{grid-template-columns:minmax(0,1fr)}
   .rev__grid{grid-template-columns:minmax(0,1fr);gap:30px}
   .cta__in{grid-template-columns:minmax(0,1fr)}
