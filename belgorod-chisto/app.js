@@ -104,7 +104,7 @@
   /* bubbles: rise while scrolling (small ones slower, big ones faster), stand still otherwise */
   var bubs = $$('.bub__in');
   if (bubs.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    var H = 0, tick = false, root = document.documentElement, speed = [1.5, 1.85, 2.2];
+    var H = 0, tick = false, root = document.documentElement, speed = [1.3, 1.45, 1.6];
     function measure() { H = bubs[0].offsetHeight / 2 || innerHeight; }
     function paint() {
       tick = false;
