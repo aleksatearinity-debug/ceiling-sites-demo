@@ -1,7 +1,7 @@
 (function () {
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var fmt = function (n) { return n.toLocaleString('ru-RU').replace(/ /g, ' '); };
+  var fmt = function (n) { return String(n).replace(/\B(?=(\d{3})+$)/g, '\u00a0'); };
   var MAX_URL = 'https://max.ru/';
 
   /* calculator */
@@ -27,7 +27,7 @@
     var ul = $('#sum-items');
     ul.innerHTML = items.length ? items.map(function (it) {
       var label = it.max === 1 ? it.name : it.name + ', ' + it.q + (it.unit === 'м²' ? ' м²' : ' шт');
-      return '<li><span>' + label + '</span><span>от ' + fmt(it.sum) + ' ₽</span></li>';
+      return '<li><span>' + label + '</span><span>от\u00a0' + fmt(it.sum) + '\u00a0₽</span></li>';
     }).join('') : '<li class="sum__empty">Пока ничего не выбрано</li>';
     $('#sum-ok').textContent = '';
     return items;
@@ -125,25 +125,6 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') menu(false); });
     matchMedia('(min-width: 1100px)').addEventListener('change', function (e) { if (e.matches) menu(false); });
   }
-
-  /* hero: what we clean */
-  var tabs = $$('.case__tabs [role=tab]');
-  function pick(t, focus) {
-    tabs.forEach(function (x) {
-      var on = x === t;
-      x.setAttribute('aria-selected', on);
-      x.tabIndex = on ? 0 : -1;
-      document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
-    });
-    if (focus) t.focus();
-  }
-  tabs.forEach(function (t, i) {
-    t.addEventListener('click', function () { pick(t); });
-    t.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight') pick(tabs[(i + 1) % tabs.length], true);
-      if (e.key === 'ArrowLeft') pick(tabs[(i + tabs.length - 1) % tabs.length], true);
-    });
-  });
 
   /* map: plain Yandex map, loaded when close to view */
   var el = $('#ymap');
