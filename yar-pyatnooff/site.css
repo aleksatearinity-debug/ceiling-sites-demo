@@ -21,7 +21,7 @@
   --container:1220px; --gutter:clamp(16px,4vw,40px);
   --sec:clamp(60px,7.5vw,108px);
   --ease:cubic-bezier(.2,.7,.2,1);
-  --cap:url(img/snowcap.svg);
+  --cap:url(img/snowcap.webp);
   --crystal:url(img/crystal.svg);
 }
 *{box-sizing:border-box}
@@ -47,7 +47,7 @@ button{font:inherit;color:inherit}
 
 /* dark blocks: midnight with a cold glow, snow lying on the top edge (as on the logo) */
 .dark{position:relative;color:var(--on-d);background:radial-gradient(90% 80% at 100% 0%,rgba(92,200,242,.10),rgba(92,200,242,0) 60%),linear-gradient(170deg,var(--g800) 0%,var(--g900) 45%,var(--g950) 100%)}
-.snow::before{content:"";position:absolute;left:0;right:0;top:-1px;height:clamp(72px,7vw,100px);background:var(--cap) 0 0/auto 100% repeat-x;pointer-events:none;z-index:2}
+.snow::before{content:"";position:absolute;left:0;right:0;top:-1px;height:clamp(90px,9vw,130px);background:var(--cap) 0 0/auto 100% repeat-x;pointer-events:none;z-index:2}
 .frost-mark{position:absolute;pointer-events:none;aspect-ratio:1;background:var(--crystal) center/contain no-repeat;opacity:.13}
 
 /* the two contact links, one style everywhere */
