@@ -607,3 +607,60 @@ body{background:#fff;color:var(--ink)}
 @media (min-width:900px) and (max-width:1099px){.hcalc .tile .row__t b{min-height:2.6em}}
 @media (min-width:900px){.hcalc .sum{align-items:stretch}.hcalc .sum>*{align-self:stretch;width:auto}}
 @media (min-width:900px){.hcalc #sum-send{width:100%;margin-top:6px}}
+/* v2f: real before/after photo – same shot, 810x530 */
+.ba img{aspect-ratio:810/530}
+@media (max-width:899px){.ba img{aspect-ratio:4/3}}
+.ba__before{width:100%;object-fit:cover}
+.ba-sec__txt .act--ghost{margin-top:24px}
+
+/* ===== v3: contacts page + computer sizing ===== */
+.cnt .act,.cnt .act:hover{color:#fff}
+.cnt__grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,88px);align-items:center}
+.cnt__card .eyebrow{margin-bottom:18px}
+.cnt__addr{margin:18px 0 12px}
+.cnt__tip{margin:0 0 28px;font-size:17px;line-height:1.6;color:var(--ink);max-width:560px}
+.cnt__facts{display:flex;gap:clamp(24px,3vw,44px);margin:34px 0 0;padding:0}
+.cnt__facts div{margin:0}
+.cnt__facts dt{font:700 30px/1 var(--font-display);color:var(--navy);letter-spacing:-.03em;white-space:nowrap}
+.cnt__facts dd{margin:8px 0 0;font-size:14px;line-height:1.35;color:#5A6577}
+.cnt__ph{margin:0;border-radius:22px;overflow:hidden;background:var(--card)}
+.cnt__ph img{display:block;width:100%;height:auto}
+@media (max-width:899px){
+  .cnt__grid{grid-template-columns:minmax(0,1fr);gap:36px}
+  .cnt__facts{gap:20px}.cnt__facts dt{font-size:22px}.cnt__facts dd{font-size:13px}
+}
+/* computer: tighter sections, bigger type, wider page */
+@media (min-width:900px){
+  :root{--sec:clamp(64px,5.6vw,96px)}
+  .ba-sec__grid{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
+  .calc__list{columns:2;column-gap:clamp(32px,3.4vw,56px)}
+  .cgroup{break-inside:avoid;margin:0 0 30px}
+  .cgroup+.cgroup{margin-top:0}
+  .calc__grid{grid-template-columns:minmax(0,1fr) 340px}
+}
+@media (min-width:1200px){
+  :root{--container:1340px}
+  body{font-size:18px}
+  .lead{font-size:19px;max-width:660px}
+  .nav{gap:34px}
+  .nav a{font-size:16px}
+  .hdr__in{height:84px}
+  .act{min-height:58px;font-size:17px}
+  .tile .row__t b,.hcalc .tile .row__t b{font-size:18px}
+  .tile .row__t span,.hcalc .tile .row__t span{font-size:16px}
+  .row__t b{font-size:18px}
+  .row__t span{font-size:16px}
+  .cgroup__h{font-size:22px}
+  .rev p{font-size:17px}
+  .rev__id b{font-size:18px}
+  .how__grid>div{max-width:780px}
+  .how__list b{font-size:19px}
+  .how__list span{font-size:16.5px}
+  .faq summary{font-size:19px}
+  .faq details p{font-size:17px}
+  .sum__lbl,.hcalc .sum__lbl{font-size:15px}
+  .sum__items,.hcalc .sum__items{font-size:16px}
+  .cnt__tip,.cnt__addr{font-size:18px}
+  .pair figcaption,.pair__t{font-size:17px}
+}
+@media (min-width:900px) and (max-width:1199px){.calc__list{columns:auto}.cgroup{margin:0}.cgroup+.cgroup{margin-top:28px}}

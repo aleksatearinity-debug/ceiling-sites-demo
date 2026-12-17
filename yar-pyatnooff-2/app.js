@@ -138,19 +138,3 @@
   var p = v.play && v.play();
   if (p && p.catch) p.catch(function () {});
 })();
-
-/* before / after: switch the photo pair */
-(function () {
-  var ba = document.querySelector('[data-ba]'); if (!ba) return;
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('.ba-tab'));
-  tabs.forEach(function (t) {
-    t.addEventListener('click', function () {
-      tabs.forEach(function (x) { var on = x === t; x.classList.toggle('is-on', on); x.setAttribute('aria-selected', on); });
-      var k = t.dataset.set;
-      ba.querySelector('.ba__after').src = 'img/s-' + k + '-after.webp';
-      ba.querySelector('.ba__before').src = 'img/s-' + k + '-before.webp';
-      ba.style.setProperty('--p', '50%'); ba.querySelector('.ba__range').value = 50;
-    });
-  });
-  ['greysofa', 'headboard'].forEach(function (k) { ['before', 'after'].forEach(function (s) { var i = new Image(); i.src = 'img/s-' + k + '-' + s + '.webp'; }); });
-})();
