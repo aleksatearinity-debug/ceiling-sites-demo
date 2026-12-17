@@ -564,7 +564,7 @@ body{background:#fff;color:var(--ink)}
 }
 @media (max-width:359px){
   .row.tile{grid-template-columns:76px minmax(0,1fr);column-gap:12px}
-  .tile .step__b{width:38px;height:38px}
+  .tile .step__b{width:40px;height:40px}
 }
 @media (min-width:900px){.row.tile{display:flex;flex-direction:column;height:100%}.tile .step{margin-top:auto}}
 /* v2d: computer – photos full width, total as a wide line under them */
@@ -680,3 +680,4 @@ body{background:#fff;color:var(--ink)}
   .hero__in{padding-top:26px;padding-bottom:28px}
   .hero .facts{display:none}
 }
+@media (max-width:899px){.calc{padding-bottom:52px}}

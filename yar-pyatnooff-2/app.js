@@ -75,7 +75,8 @@
   var send = $('#sum-send');
   if (send) send.addEventListener('click', function () {
     var text = message();
-    var w = window.open(MAX_URL, '_blank', 'noopener');
+    var w = window.open(MAX_URL, '_blank');
+    if (w) w.opener = null;
     copy(text).then(function (ok) {
       $('#sum-ok').textContent = ok ? 'Список скопирован – вставьте его в чат и приложите фото' : 'Напишите в чат, что нужно почистить, и приложите фото';
     });
