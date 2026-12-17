@@ -1,0 +1,156 @@
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var fmt = function (n) { return String(n).replace(/\B(?=(\d{3})+$)/g, '\u00a0'); };
+  var MAX_URL = 'https://max.ru/';
+
+  /* calculator */
+  var rows = $$('.row');
+  var state = rows.map(function () { return 0; });
+  function render() {
+    var total = 0, items = [];
+    rows.forEach(function (row, i) {
+      var q = state[i], price = +row.dataset.price, unit = row.dataset.unit;
+      var out = row.querySelector('output'), inp = row.querySelector('.step__in');
+      if (out) out.textContent = q;
+      if (inp && document.activeElement !== inp) inp.value = q;
+      row.classList.toggle('is-on', q > 0);
+      row.querySelector('[data-d="-1"]').disabled = q === 0;
+      var max = row.dataset.max ? +row.dataset.max : 99;
+      row.querySelector('[data-d="1"]').disabled = q >= max;
+      if (q > 0) {
+        total += q * price;
+        items.push({ name: row.dataset.name, q: q, unit: unit, sum: q * price, max: max });
+      }
+    });
+    $('#sum-val').textContent = fmt(total);
+    var ul = $('#sum-items');
+    ul.innerHTML = items.length ? items.map(function (it) {
+      var label = it.max === 1 ? it.name : it.name + ', ' + it.q + (it.unit === 'м²' ? ' м²' : ' шт');
+      return '<li><span>' + label + '</span><span>от\u00a0' + fmt(it.sum) + '\u00a0₽</span></li>';
+    }).join('') : '<li class="sum__empty">Пока ничего не выбрано</li>';
+    $('#sum-ok').textContent = '';
+    return items;
+  }
+  rows.forEach(function (row, i) {
+    var step = row.dataset.step ? +row.dataset.step : 1;
+    $$('.step__b', row).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var d = +b.dataset.d;
+        var max = row.dataset.max ? +row.dataset.max : 99;
+        var next = state[i] + d * step;
+        state[i] = Math.max(0, Math.min(max, next));
+        render();
+      });
+    });
+  });
+  $$('.step__in').forEach(function (inp) {
+    var i = rows.indexOf(inp.closest('.row'));
+    inp.addEventListener('focus', function () { if (inp.value === '0') inp.value = ''; });
+    inp.addEventListener('input', function () {
+      inp.value = inp.value.replace(/\D/g, '').slice(0, 3);
+      state[i] = +inp.value || 0; render();
+    });
+    inp.addEventListener('blur', function () { inp.value = state[i]; });
+  });
+  if (rows.length) render();
+
+  function message() {
+    var items = render();
+    var lines = items.map(function (it) {
+      return it.max === 1 ? '– ' + it.name : '– ' + it.name + ': ' + it.q + (it.unit === 'м²' ? ' м²' : ' шт');
+    });
+    return 'Здравствуйте! Хочу заказать химчистку' + (lines.length ? ':\n' + lines.join('\n') : '') + '\nПришлю фото для расчёта.';
+  }
+  function copy(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return false; });
+    }
+    try {
+      var t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select(); var ok = document.execCommand('copy'); t.remove();
+      return Promise.resolve(ok);
+    } catch (e) { return Promise.resolve(false); }
+  }
+  var send = $('#sum-send');
+  if (send) send.addEventListener('click', function () {
+    var text = message();
+    var w = window.open(MAX_URL, '_blank', 'noopener');
+    copy(text).then(function (ok) {
+      $('#sum-ok').textContent = ok ? 'Список скопирован – вставьте его в чат и приложите фото' : 'Напишите в чат, что нужно почистить, и приложите фото';
+    });
+    if (!w) location.href = MAX_URL;
+  });
+
+  /* before / after */
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $$('[data-ba]').forEach(function (ba) {
+    var range = ba.querySelector('.ba__range'), drag = false, touched = false;
+    function set(p) { p = Math.max(0, Math.min(100, p)); ba.style.setProperty('--p', p + '%'); range.value = Math.round(p); }
+    function fromX(x) { var r = ba.getBoundingClientRect(); set((x - r.left) / r.width * 100); }
+    ba.addEventListener('pointerdown', function (e) { drag = true; touched = true; ba.setPointerCapture(e.pointerId); fromX(e.clientX); });
+    ba.addEventListener('pointermove', function (e) { if (drag) fromX(e.clientX); });
+    ['pointerup', 'pointercancel'].forEach(function (n) { ba.addEventListener(n, function () { drag = false; }); });
+    range.addEventListener('input', function () { touched = true; set(+range.value); });
+    if (!reduce && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (en, obs) {
+        if (!en[0].isIntersecting) return;
+        obs.disconnect();
+        var keys = [[0, 50], [0.35, 24], [0.75, 66], [1, 50]], t0 = null;
+        function ease(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+        function step(ts) {
+          if (touched) return;
+          if (!t0) t0 = ts;
+          var t = Math.min(1, (ts - t0) / 1900), i = 1;
+          while (keys[i][0] < t) i++;
+          var a = keys[i - 1], b = keys[i];
+          set(a[1] + (b[1] - a[1]) * ease((t - a[0]) / (b[0] - a[0])));
+          if (t < 1) requestAnimationFrame(step);
+        }
+        setTimeout(function () { requestAnimationFrame(step); }, 500);
+      }, { threshold: 0.6 }).observe(ba);
+    }
+  });
+
+  /* mobile menu */
+  var burger = $('.burger'), mnav = $('#mnav');
+  function menu(open) {
+    burger.setAttribute('aria-expanded', open);
+    burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Меню');
+    mnav.hidden = !open;
+  }
+  if (burger && mnav) {
+    burger.addEventListener('click', function () { menu(mnav.hidden); });
+    mnav.addEventListener('click', function (e) { if (e.target.closest('a')) menu(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') menu(false); });
+    matchMedia('(min-width: 1100px)').addEventListener('change', function (e) { if (e.matches) menu(false); });
+  }
+
+})();
+
+/* hero video: a short loop; still frame for people who turn motion off */
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('video').forEach(function (x) { x.removeAttribute('autoplay'); x.pause(); });
+  var v = document.querySelector('.hero__bg video');
+  if (!v) return;
+  if (matchMedia('(max-width: 899px)').matches) document.querySelectorAll('video[data-poster-tall]').forEach(function (x) { x.poster = x.dataset.posterTall; });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); return; }
+  var p = v.play && v.play();
+  if (p && p.catch) p.catch(function () {});
+})();
+
+/* before / after: switch the photo pair */
+(function () {
+  var ba = document.querySelector('[data-ba]'); if (!ba) return;
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.ba-tab'));
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (x) { var on = x === t; x.classList.toggle('is-on', on); x.setAttribute('aria-selected', on); });
+      var k = t.dataset.set;
+      ba.querySelector('.ba__after').src = 'img/s-' + k + '-after.webp';
+      ba.querySelector('.ba__before').src = 'img/s-' + k + '-before.webp';
+      ba.style.setProperty('--p', '50%'); ba.querySelector('.ba__range').value = 50;
+    });
+  });
+  ['greysofa', 'headboard'].forEach(function (k) { ['before', 'after'].forEach(function (s) { var i = new Image(); i.src = 'img/s-' + k + '-' + s + '.webp'; }); });
+})();
