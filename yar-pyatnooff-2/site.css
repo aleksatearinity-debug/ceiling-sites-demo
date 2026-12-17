@@ -664,3 +664,10 @@ body{background:#fff;color:var(--ink)}
   .pair figcaption,.pair__t{font-size:17px}
 }
 @media (min-width:900px) and (max-width:1199px){.calc__list{columns:auto}.cgroup{margin:0}.cgroup+.cgroup{margin-top:28px}}
+/* v3b: phone – small buttons side by side, video stays visible */
+@media (max-width:899px){
+  .hero__btns,.cnt__btns,.cta .cnt__btns{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px}
+  .hero .act,.cnt__btns .act,.cta .act{width:auto;min-height:44px;padding:0 16px 0 12px;font-size:15px;gap:8px;justify-content:center}
+  .hero .act .mx,.cnt__btns .act .mx,.cta .act .mx{width:22px;height:22px;border-radius:6px}
+  .hero .act .ic,.cnt__btns .act .ic,.cta .act .ic{width:18px;height:18px}
+}
