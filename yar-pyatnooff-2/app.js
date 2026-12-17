@@ -2,7 +2,7 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var fmt = function (n) { return String(n).replace(/\B(?=(\d{3})+$)/g, '\u00a0'); };
-  var MAX_URL = 'https://max.ru/';
+  var MSG_URL = 'https://vk.me/pyatnoof';
 
   /* calculator */
   var rows = $$('.row');
@@ -25,10 +25,11 @@
     });
     $('#sum-val').textContent = fmt(total);
     var ul = $('#sum-items');
-    ul.innerHTML = items.length ? items.map(function (it) {
+    ul.innerHTML = items.map(function (it) {
       var label = it.max === 1 ? it.name : it.name + ', ' + it.q + (it.unit === 'м²' ? ' м²' : ' шт');
       return '<li><span>' + label + '</span><span>от\u00a0' + fmt(it.sum) + '\u00a0₽</span></li>';
-    }).join('') : '<li class="sum__empty">Пока ничего не выбрано</li>';
+    }).join('');
+    var box = ul.closest('.sum'); if (box) box.classList.toggle('is-empty', !items.length);
     $('#sum-ok').textContent = '';
     return items;
   }
@@ -75,12 +76,12 @@
   var send = $('#sum-send');
   if (send) send.addEventListener('click', function () {
     var text = message();
-    var w = window.open(MAX_URL, '_blank');
+    var w = window.open(MSG_URL, '_blank');
     if (w) w.opener = null;
     copy(text).then(function (ok) {
       $('#sum-ok').textContent = ok ? 'Список скопирован – вставьте его в чат и приложите фото' : 'Напишите в чат, что нужно почистить, и приложите фото';
     });
-    if (!w) location.href = MAX_URL;
+    if (!w) location.href = MSG_URL;
   });
 
   /* before / after */
