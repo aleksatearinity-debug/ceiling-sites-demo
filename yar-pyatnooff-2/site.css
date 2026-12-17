@@ -671,11 +671,12 @@ body{background:#fff;color:var(--ink)}
   .hero .act .mx,.cnt__btns .act .mx,.cta .act .mx{width:22px;height:22px;border-radius:6px}
   .hero .act .ic,.cnt__btns .act .ic,.cta .act .ic{width:18px;height:18px}
 }
-/* v3c: phone – video on its own on top (the cleaning stripe), text below it */
+
+/* v3d: phone – text in the calm upper part, the cleaning stripe visible below */
 @media (max-width:899px){
-  .hero{display:block;min-height:0}
-  .hero__bg{position:relative;inset:auto;height:clamp(250px,46svh,400px)}
-  .hero__bg video,.hero__bg img{object-position:50% 46%}
-  .hero__bg::before{background:linear-gradient(180deg,rgba(13,16,21,0) 0%,rgba(13,16,21,0) 70%,var(--g950) 100%)}
-  .hero__in{padding-top:6px;padding-bottom:44px}
+  .hero{align-items:flex-start}
+  .hero__bg video,.hero__bg img{inset:auto;top:0;left:0;height:122%;object-position:78% 0}
+  .hero__bg::before{background:linear-gradient(180deg,rgba(13,16,21,.9) 0%,rgba(13,16,21,.78) 38%,rgba(13,16,21,.2) 62%,rgba(13,16,21,0) 78%,rgba(13,16,21,.35) 100%)}
+  .hero__in{padding-top:26px;padding-bottom:28px}
+  .hero .facts{display:none}
 }
