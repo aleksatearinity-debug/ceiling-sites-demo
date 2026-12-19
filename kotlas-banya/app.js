@@ -92,6 +92,7 @@
       var pos = [61.26624, 46.66453];
       var touch = window.matchMedia('(pointer: coarse)').matches;
       var m = L.map(el, { scrollWheelZoom: false, dragging: !touch, tap: false }).setView(pos, 16);
+      m.attributionControl.setPrefix(false);
       L.Icon.Default.imagePath = 'assets/vendor/images/';
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(m);
       L.marker(pos).addTo(m).bindPopup('Баня на дровах<br>ул. Нахимова, 10');
