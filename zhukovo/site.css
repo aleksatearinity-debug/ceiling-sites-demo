@@ -88,7 +88,7 @@ button{font:inherit}
 .mnav a:not(.btn){display:flex;align-items:center;min-height:48px;font:600 18px/1.2 var(--sans);text-decoration:none;color:var(--ink);border-radius:8px}
 .mnav a[aria-current]{color:var(--warm)}
 .mnav__label{margin-top:4px;padding:10px 0 12px;border-top:1px solid var(--line);font-size:14px;line-height:1.2}
-.mnav__group{display:flex;flex-direction:column;padding:0 0 6px 14px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.mnav__group{display:flex;flex-direction:column;padding:0 0 6px;margin-bottom:6px;border-bottom:1px solid var(--line)}
 .mnav__group a:not(.btn){font-weight:400;min-height:0;padding:10px 0;line-height:1.25}
 .mnav__acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .mnav__acts .btn{padding:0 10px}
