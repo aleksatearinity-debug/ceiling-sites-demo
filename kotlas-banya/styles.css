@@ -88,6 +88,8 @@ button, input, select, textarea { font: inherit; }
 @media (max-width: 330px) { :root { --gutter: 12px; } }
 
 body { font-size: 1.0625rem; }
+a, button, label, input, summary { -webkit-tap-highlight-color: transparent; }
+main:focus { outline: 0; }
 h1, h2 { font-weight: 900; font-variant-numeric: lining-nums; }
 h2 { font-size: clamp(1.9rem, 2vw + 1.1rem, 3.1rem); line-height: 1.04; letter-spacing: -0.01em; }
 h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-lg); line-height: 1.25; }
@@ -141,6 +143,7 @@ h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-lg);
   .drawer a { display: block; padding: 14px 4px; color: var(--color-on-dark); text-decoration: none; font-size: 1.125rem; border-bottom: 1px solid var(--color-smoke-2); }
   .drawer a:last-child { border-bottom: 0; }
   .drawer a[aria-current="page"] { color: var(--color-gold); }
+  .drawer a:active { color: var(--color-gold); }
 }
 @media (max-width: 40rem) { .top__logo img { width: 42px; } .top__in { gap: 12px; } }
 @media (max-width: 330px) { .top__phone { font-size: 0.9375rem; } .top__phone svg { display: none; } .top__logo img { width: 38px; } }
@@ -166,8 +169,10 @@ h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-lg);
 @media (max-width: 52rem) {
   .hero__in { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 40px; }
   .hero__txt { padding-bottom: 36px; }
-  .houses { gap: 8px; }
-  .house--l { aspect-ratio: 10 / 15.4; }
+  .houses { grid-template-columns: minmax(0, 1fr); }
+  .house--s, .house--m { display: none; }
+  .house--l { aspect-ratio: 10 / 10.4; --roof: 21%; }
+  .house--l img { object-position: 50% 62%; }
 }
 @media (max-width: 40rem) { .hero h1 { font-size: clamp(2.05rem, 9.2vw, 2.9rem); } .hero__lead { font-size: 1.0625rem; } .hero .btns { margin-top: 24px; } .hero__in { padding-top: 32px; } }
 
@@ -353,8 +358,3 @@ a.step:hover .more { text-decoration-color: currentColor; }
 a.step:focus-visible { outline: 3px solid var(--color-focus); outline-offset: -3px; }
 .calc__more { margin-top: 28px; }
 .calc__note { margin-top: 10px; color: var(--color-ink-2); font-size: var(--text-lead); line-height: 1.45; max-width: 50ch; }
-
-@view-transition { navigation: auto; }
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: 140ms; }
-.top { view-transition-name: top; }
-@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
