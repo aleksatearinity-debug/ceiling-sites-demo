@@ -7,16 +7,18 @@
 <meta name="description" content="Цены на баню на дровах в Котласе: пакеты с горячим чаном от 8 500 ₽, баня без чана 1 500 ₽ в час. Бронирование: 8 (953) 939-99-29.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#1b1512">
-<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
 <link rel="preload" href="assets/fonts/vollkorn-cyrillic-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/golos-text-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/golos-text-cyrillic-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
+<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"eager"}],"prerender":[{"where":{"selector_matches":".top__nav a"},"eagerness":"eager"}]}</script>
 </head>
 <body>
 <header class="top">
   <div class="container top__in">
     <a class="top__logo" href="index.html" aria-label="Баня на дровах, на главную">
-      <img src="assets/img/logo-light.svg" alt="" width="48" height="46">
+      <img src="assets/img/logo-light.webp" alt="" width="48" height="46">
       <span class="top__name">Баня на дровах</span>
     </a>
     <nav class="top__nav" aria-label="Разделы">
@@ -47,7 +49,7 @@
         <h1>Цены</h1>
         <p>Цена за весь отдых компании до&nbsp;12&nbsp;человек, а не с каждого гостя.</p>
       </div>
-      <figure class="house"><img src="assets/img/pech-800.webp" srcset="assets/img/pech-480.webp 480w, assets/img/pech-800.webp 800w, assets/img/pech-1086.webp 1086w" sizes="260px" alt="Печь-каменка на дровах" width="1086" height="1448" fetchpriority="high"></figure>
+      <figure class="house"><img src="assets/img/pech-800.webp" srcset="assets/img/pech-480.webp 480w, assets/img/pech-800.webp 800w, assets/img/pech-1086.webp 1086w" sizes="260px" alt="Печь-каменка на дровах" width="1086" height="1448" loading="lazy"></figure>
     </div>
   </section>
 
@@ -73,6 +75,7 @@
             <li>Караоке, ТВ, Wi-Fi</li>
             <li>Парковка</li>
           </ul>
+          <a class="more" href="index.html#calc">Посчитать свой отдых</a>
         </div>
       </div>
       <div class="two">
@@ -93,49 +96,15 @@
       <p class="prices__valid">Цены действуют до 25 декабря включительно. С 26 декабря действуют новогодние тарифы, уточняйте при бронировании.</p>
     </div>
   </section>
-  <section class="calc" id="calc">
-    <div class="container">
-      <h2>Посчитать свой отдых</h2>
-      <div class="calc__grid">
-        <form id="calc-form">
-          <fieldset>
-            <legend>Сколько часов</legend>
-            <div class="chips">
-              <label class="chip"><input type="radio" name="hours" value="3"><span>3 часа</span></label>
-              <label class="chip"><input type="radio" name="hours" value="4" checked><span>4 часа</span></label>
-              <label class="chip"><input type="radio" name="hours" value="5"><span>5 часов</span></label>
-              <label class="chip"><input type="radio" name="hours" value="6"><span>6 часов</span></label>
-            </div>
-          </fieldset>
-          <fieldset>
-            <legend>Горячий чан</legend>
-            <div class="chips">
-              <label class="chip"><input type="radio" name="tub" value="1" checked><span>С чаном</span></label>
-              <label class="chip"><input type="radio" name="tub" value="0"><span>Без чана</span></label>
-            </div>
-          </fieldset>
-          <fieldset>
-            <legend>К отдыху</legend>
-            <ul class="exts">
-              <li><span>Кальян<small>1 500 ₽</small></span><span class="stepper" data-key="hookah"><button type="button" data-d="-1" aria-label="Меньше кальянов" disabled>−</button><output>0</output><button type="button" data-d="1" aria-label="Больше кальянов">+</button></span></li>
-              <li><span>Берёзовый веник<small>350 ₽</small></span><span class="stepper" data-key="broom"><button type="button" data-d="-1" aria-label="Меньше веников" disabled>−</button><output>0</output><button type="button" data-d="1" aria-label="Больше веников">+</button></span></li>
-              <li><span>Банный ароматизатор<small>400 ₽</small></span><span class="stepper" data-key="aroma"><button type="button" data-d="-1" aria-label="Меньше ароматизаторов" disabled>−</button><output>0</output><button type="button" data-d="1" aria-label="Больше ароматизаторов">+</button></span></li>
-            </ul>
-          </fieldset>
-        </form>
-        <div class="sum plaque" aria-live="polite">
-          <h3>Ваш отдых</h3>
-          <ul id="sum-lines">
-            <li><span>Баня, 4 часа</span><span>6 000 ₽</span></li>
-            <li><span>Горячий чан</span><span>4 000 ₽</span></li>
-          </ul>
-          <div class="sum__total"><span>Итого</span><b id="sum-total">10 000 ₽</b></div>
-          <div class="btns">
-            <a class="btn btn--call plaque" href="tel:+79539399929"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>Позвонить</a>
-            <a class="btn btn--vk plaque" href="https://vk.me/wood029" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#vk"/></svg>Написать в ВК</a>
-          </div>
-          <p class="sum__note">По ценам до 25 декабря включительно.</p>
-        </div>
+  <section class="book wm" aria-label="Бронирование">
+    <div class="container book__in">
+      <div>
+        <h2>Забронировать баню</h2>
+        <p>Котлас, ул. Нахимова, 10. Круглосуточно, без выходных.</p>
+      </div>
+      <div class="btns">
+        <a class="btn btn--call plaque" href="tel:+79539399929"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>Позвонить</a>
+        <a class="btn btn--vk plaque" href="https://vk.me/wood029" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#vk"/></svg>Написать в ВК</a>
       </div>
     </div>
   </section>
@@ -143,7 +112,7 @@
 
 <footer class="foot">
   <div class="container foot__in">
-    <a class="foot__logo" href="index.html" aria-label="На главную"><img src="assets/img/logo-light.svg" alt="Баня на дровах" width="84" height="81" loading="lazy"></a>
+    <a class="foot__logo" href="index.html" aria-label="На главную"><img src="assets/img/logo-light.webp" alt="Баня на дровах" width="84" height="81" loading="lazy"></a>
     <div class="foot__col">
       <div class="foot__name">Баня на дровах</div>
       <div>Котлас, ул. Нахимова, 10. Круглосуточно, без выходных</div>
@@ -166,7 +135,6 @@
   var btn = document.querySelector('.top__menu'), drawer = document.getElementById('drawer');
   function close() { drawer.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); }
   btn.addEventListener('click', function () { var open = drawer.classList.toggle('is-open'); btn.setAttribute('aria-expanded', open ? 'true' : 'false'); });
-  drawer.addEventListener('click', function (e) { if (e.target.closest('a')) close(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   window.addEventListener('load', function () {
     var el = document.getElementById('map');
@@ -178,55 +146,6 @@
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
     L.marker(pos).addTo(map).bindPopup('Баня на дровах<br>ул. Нахимова, 10');
   });
-})();
-</script>
-<script>
-(function () {
-  var form = document.getElementById('calc-form');
-  if (!form) return;
-  var P = { hour: 1500, tub: 4000, vip: 14000, hookah: 1500, broom: 350, aroma: 400 };
-  var N = { hookah: 'Кальян', broom: 'Берёзовый веник', aroma: 'Банный ароматизатор' };
-  var count = { hookah: 0, broom: 0, aroma: 0 };
-  var lines = document.getElementById('sum-lines'), total = document.getElementById('sum-total');
-  function rub(n) { return n.toLocaleString('ru-RU') + ' ₽'; }
-  function hoursWord(h) { return h + (h < 5 ? ' часа' : ' часов'); }
-  function row(name, sum, gift) {
-    var li = document.createElement('li'), a = document.createElement('span'), b = document.createElement('span');
-    a.textContent = name; b.textContent = sum; li.appendChild(a); li.appendChild(b);
-    if (gift) li.className = 'is-gift';
-    lines.appendChild(li);
-  }
-  function draw() {
-    var h = +form.elements.hours.value, tub = form.elements.tub.value === '1', sum = 0;
-    lines.textContent = '';
-    if (h === 6 && tub) {
-      sum = P.vip;
-      row('VIP: баня + чан, 6 часов', rub(P.vip));
-      row('Кальян и веник', 'в подарок', true);
-    } else {
-      sum = h * P.hour;
-      row('Баня, ' + hoursWord(h), rub(h * P.hour));
-      if (tub) { sum += P.tub; row('Горячий чан', rub(P.tub)); }
-    }
-    Object.keys(count).forEach(function (k) {
-      if (!count[k]) return;
-      sum += count[k] * P[k];
-      row(N[k] + (count[k] > 1 ? ', ' + count[k] + ' шт.' : ''), rub(count[k] * P[k]));
-    });
-    total.textContent = rub(sum);
-  }
-  form.addEventListener('change', draw);
-  form.addEventListener('click', function (e) {
-    var btn = e.target.closest('.stepper button');
-    if (!btn) return;
-    var box = btn.parentNode, k = box.getAttribute('data-key');
-    count[k] = Math.max(0, Math.min(9, count[k] + (+btn.getAttribute('data-d'))));
-    box.querySelector('output').textContent = count[k];
-    box.querySelector('[data-d="-1"]').disabled = count[k] === 0;
-    box.querySelector('[data-d="1"]').disabled = count[k] === 9;
-    draw();
-  });
-  draw();
 })();
 </script>
 </body>
