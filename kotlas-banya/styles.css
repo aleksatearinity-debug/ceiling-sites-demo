@@ -358,3 +358,21 @@ a.step:hover .more { text-decoration-color: currentColor; }
 a.step:focus-visible { outline: 3px solid var(--color-focus); outline-offset: -3px; }
 .calc__more { margin-top: 28px; }
 .calc__note { margin-top: 10px; color: var(--color-ink-2); font-size: var(--text-lead); line-height: 1.45; max-width: 50ch; }
+
+.calc, .inside, .reviews, .prices, .rooms, .kitchen { position: relative; isolation: isolate; overflow: clip; }
+.calc::after, .inside::after, .reviews::after, .prices::before, .prices::after, .rooms::before, .rooms::after, .kitchen::after { content: ""; position: absolute; z-index: -1; pointer-events: none; background: var(--color-brand); opacity: 0.1; -webkit-mask: var(--art) center / contain no-repeat; mask: var(--art) center / contain no-repeat; }
+.calc::after { --art: url("assets/img/art-venik.webp"); aspect-ratio: 670 / 860; width: clamp(210px, 27vw, 400px); right: -3%; top: -50px; transform: rotate(14deg); }
+.inside::after { --art: url("assets/img/art-drova.webp"); aspect-ratio: 856 / 710; width: clamp(200px, 26vw, 380px); right: 5%; top: 34px; background: var(--color-on-dark); opacity: 0.075; }
+.reviews::after { --art: url("assets/img/art-shaika.webp"); aspect-ratio: 764 / 756; width: clamp(220px, 30vw, 430px); left: -3%; bottom: -70px; }
+.prices::before { --art: url("assets/img/art-chan.webp"); aspect-ratio: 760 / 948; width: clamp(190px, 22vw, 320px); left: 4%; bottom: 44px; }
+.prices::after { --art: url("assets/img/art-drova.webp"); aspect-ratio: 856 / 710; width: clamp(210px, 28vw, 420px); right: -2%; top: 40px; }
+.rooms::before { --art: url("assets/img/art-venik.webp"); aspect-ratio: 670 / 860; width: clamp(200px, 24vw, 360px); right: -4%; top: 38%; transform: rotate(-12deg); }
+.rooms::after { --art: url("assets/img/art-pech.webp"); aspect-ratio: 506 / 970; width: clamp(150px, 16vw, 250px); left: -1%; bottom: 30px; }
+.kitchen::after { --art: url("assets/img/art-mangal.webp"); aspect-ratio: 702 / 702; width: clamp(210px, 26vw, 390px); right: -2%; bottom: -30px; }
+@media (max-width: 60rem) {
+  .prices::before { left: auto; right: -6%; bottom: 20px; }
+  .prices::after { top: auto; bottom: 40%; right: -12%; }
+  .calc::after { top: -30px; right: -8%; }
+  .reviews::after { left: auto; right: -8%; bottom: auto; top: 20px; }
+  .inside::after { right: -6%; top: 20px; }
+}
