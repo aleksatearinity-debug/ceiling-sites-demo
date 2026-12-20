@@ -179,12 +179,45 @@
     }
   }
 
-  /* ---------- before / after pieces: tap flips to «до» ---------- */
-  document.querySelectorAll('[data-ba-toggle]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      btn.setAttribute('aria-pressed', btn.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
-    });
-  });
+  /* ---------- first screen: a finished piece on studio paper, turns back to «до» ---------- */
+  const stage = document.querySelector('[data-stage]');
+  if (stage) {
+    const items = [...stage.querySelectorAll('[data-item]')];
+    const title = stage.querySelector('[data-stage-title]');
+    const text = stage.querySelector('[data-stage-text]');
+    const segs = [...stage.querySelectorAll('[data-state-btn]')];
+    let idx = 0;
+    let touched = false;
+    const setState = (st) => {
+      stage.dataset.state = st;
+      segs.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.stateBtn === st)));
+    };
+    const show = (i) => {
+      idx = (i + items.length) % items.length;
+      items.forEach((it, k) => {
+        const on = k === idx;
+        it.hidden = !on;
+        it.classList.toggle('is-in', on);
+        if (on) it.querySelectorAll('img').forEach((im) => { im.loading = 'eager'; });
+      });
+      title.textContent = items[idx].dataset.title;
+      text.textContent = items[idx].dataset.text;
+      setState('after');
+    };
+    const user = () => { touched = true; };
+    stage.querySelector('[data-stage-flip]').addEventListener('click', () => { user(); setState(stage.dataset.state === 'before' ? 'after' : 'before'); });
+    segs.forEach((b) => b.addEventListener('click', () => { user(); setState(b.dataset.stateBtn); }));
+    stage.querySelector('[data-stage-prev]').addEventListener('click', () => { user(); show(idx - 1); });
+    stage.querySelector('[data-stage-next]').addEventListener('click', () => { user(); show(idx + 1); });
+    setState('after');
+    // warm the next pieces once the page is idle
+    window.addEventListener('load', () => setTimeout(() => items.slice(1).forEach((it) => it.querySelectorAll('img').forEach((im) => { im.loading = 'eager'; })), 1200));
+    // one quiet demonstration: the piece shows how it came in, then returns
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setTimeout(() => { if (!touched) setState('before'); }, 1600);
+      setTimeout(() => { if (!touched) setState('after'); }, 3400);
+    }
+  }
 
   /* ---------- one reveal, content visible without it ---------- */
   const rise = document.querySelectorAll('.rise');
