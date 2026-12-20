@@ -186,32 +186,6 @@
     });
   });
 
-  /* ---------- first screen: the slider shows once that it moves ---------- */
-  const peek = document.querySelector('[data-peek]');
-  if (peek && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const range = peek.querySelector('input[type="range"]');
-    let stop = false;
-    ['pointerdown', 'keydown', 'touchstart'].forEach((ev) => peek.addEventListener(ev, () => { stop = true; }, { passive: true }));
-    const keys = [[0, 50], [700, 26], [1500, 74], [2200, 50]];
-    const ease = (t) => 0.5 - Math.cos(Math.PI * t) / 2;
-    const run = () => {
-      const t0 = performance.now();
-      const tick = (now) => {
-        if (stop) return;
-        const t = now - t0;
-        let v = 50;
-        for (let i = 1; i < keys.length; i += 1) {
-          if (t <= keys[i][0]) { const [ta, va] = keys[i - 1]; const [tb, vb] = keys[i]; v = va + (vb - va) * ease((t - ta) / (tb - ta)); break; }
-        }
-        range.value = String(v);
-        peek.style.setProperty('--pos', `${v}%`);
-        if (t < keys[keys.length - 1][0]) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    };
-    setTimeout(run, 1200);
-  }
-
   /* ---------- one reveal, content visible without it ---------- */
   const rise = document.querySelectorAll('.rise');
   if (rise.length && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
