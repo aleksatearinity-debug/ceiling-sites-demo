@@ -136,12 +136,12 @@ p > .link:only-child { display: inline-flex; align-items: center; min-height: 44
 .hero-status[data-state="open"] { color: var(--color-open); }
 .hero-status[data-state="closed"] { color: var(--color-closed); }
 
-/* one full-bleed photograph of the craft; the headline sits on its dark side */
+/* one full-bleed still life of restored pieces; the headline sits on its dark side */
 .hero-photo { margin: 0; background: var(--color-night); }
 .hero-photo img { width: 100%; height: 100%; object-fit: cover; }
 @media (max-width: 1023px) {
   .hero-photo { position: relative; height: clamp(240px, 62vw, 460px); }
-  .hero-photo img { object-position: 72% 50%; }
+  .hero-photo img { object-position: 74% 60%; }
   .hero-photo::after { content: ""; position: absolute; inset: auto 0 0; height: 38%; background: linear-gradient(to bottom, var(--color-shade), var(--color-night)); pointer-events: none; }
   .hero-copy { margin-top: calc(var(--space-lg) * -1); padding-bottom: var(--space-xl); gap: 14px; }
   .hero-lead { font-size: var(--text-sm); }
@@ -149,9 +149,9 @@ p > .link:only-child { display: inline-flex; align-items: center; min-height: 44
 @media (min-width: 1024px) {
   .hero { min-height: clamp(450px, calc(100svh - 132px), 680px); display: grid; align-items: center; }
   .hero-photo { position: absolute; inset: 0; z-index: -1; }
-  .hero-photo img { object-position: 62% 50%; }
+  .hero-photo img { object-position: 70% 55%; }
   .hero-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, var(--color-night) 0%, var(--color-night-fade) 40%, var(--color-shade) 70%), linear-gradient(to top, var(--color-night-fade) 0%, var(--color-shade) 30%); pointer-events: none; }
-  .hero-copy { max-width: min(560px, 50%); }
+  .hero-copy { max-width: min(640px, 52%); }
   .hero h1 { max-width: 12em; }
 }
 @media (min-width: 1024px) and (max-height: 640px) {
