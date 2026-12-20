@@ -179,6 +179,13 @@
     }
   }
 
+  /* ---------- before / after pieces: tap flips to «до» ---------- */
+  document.querySelectorAll('[data-ba-toggle]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      btn.setAttribute('aria-pressed', btn.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+    });
+  });
+
   /* ---------- one reveal, content visible without it ---------- */
   const rise = document.querySelectorAll('.rise');
   if (rise.length && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
