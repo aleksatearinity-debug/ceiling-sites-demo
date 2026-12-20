@@ -1,0 +1,68 @@
+@font-face { font-family: "Prata"; font-style: normal; font-weight: 400; font-display: swap; src: url("../assets/fonts/prata-cyr.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Prata"; font-style: normal; font-weight: 400; font-display: swap; src: url("../assets/fonts/prata-lat.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Onest"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../assets/fonts/onest-cyr.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Onest"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../assets/fonts/onest-lat.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Onest fallback"; src: local("Arial"); size-adjust: 104%; ascent-override: 92%; descent-override: 24%; line-gap-override: 0%; }
+@font-face { font-family: "Prata fallback"; src: local("Times New Roman"); size-adjust: 118%; ascent-override: 88%; descent-override: 24%; line-gap-override: 0%; }
+:root {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.9375rem; --text-md: 1.0625rem; --text-lg: 1.25rem; --text-xl: 1.5rem; --text-2xl: 1.875rem; --text-3xl: 2.375rem;
+  --text-display: clamp(2.25rem, 2.9vw + 1.35rem, 4.25rem);
+  --text-section: clamp(1.875rem, 1.9vw + 1.15rem, 3.125rem);
+  --text-title: clamp(1.3125rem, 0.5vw + 1.1rem, 1.625rem);
+  --text-lead: clamp(1.0625rem, 0.35vw + 0.95rem, 1.25rem);
+  --text-figure: clamp(2.25rem, 2vw + 1.4rem, 3.5rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 200ms; --dur-long: 420ms;
+  --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
+  --container: 1240px; --gutter: clamp(16px, 4vw, 48px); --gap-columns: clamp(16px, 2.6vw, 40px);
+  --section-gap-s: clamp(40px, 5vw, 64px); --section-gap: clamp(64px, 8vw, 128px); --section-gap-l: clamp(72px, 9vw, 144px);
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+
+  /* light grounds: milk paper, flat */
+  --color-paper: oklch(97.2% 0.009 84);
+  --color-paper-2: oklch(94.6% 0.014 80);
+  --color-paper-3: oklch(91% 0.018 78);
+  --color-card: oklch(99.4% 0.004 84);
+  /* inks on light */
+  --color-ink: oklch(21% 0.018 50);
+  --color-ink-2: oklch(37% 0.02 52);
+  --color-muted: oklch(49% 0.022 55);
+  --color-rule: oklch(87% 0.014 76);
+  --color-rule-strong: oklch(76% 0.02 70);
+  /* dark grounds: espresso, flat */
+  --color-night: oklch(20.5% 0.017 50);
+  --color-night-2: oklch(24% 0.019 50);
+  --color-night-3: oklch(29% 0.022 52);
+  --color-rule-dark: oklch(35% 0.024 55);
+  --color-cream: oklch(95% 0.016 84);
+  --color-cream-2: oklch(79% 0.022 76);
+  /* gold of their crown; deep gold for text on light */
+  --color-gold: oklch(80% 0.092 82);
+  --color-gold-2: oklch(86% 0.08 86);
+  --color-gold-deep: oklch(48% 0.08 62);
+  --color-accent: var(--color-gold);
+  --color-accent-ink: oklch(20% 0.02 50);
+  --color-vk: oklch(58.5% 0.216 258);
+  --color-white: oklch(100% 0 0);
+  --color-open: oklch(80% 0.13 148);
+  --color-open-deep: oklch(45% 0.11 148);
+  --color-closed: oklch(78% 0.1 50);
+  --color-closed-deep: oklch(50% 0.13 40);
+  --color-focus: oklch(66% 0.16 62);
+  --color-scrim: oklch(12% 0.01 55 / 0.92);
+  --color-shade: oklch(20.5% 0.017 50 / 0);
+  --color-chip-dark: oklch(14% 0.01 55 / 0.78);
+  --color-footer-faint: oklch(62% 0.02 70);
+
+  --font-display: "Prata", "Prata fallback", ui-serif, serif;
+  --font-body: "Onest", "Onest fallback", ui-sans-serif, sans-serif;
+  --font-outlier: var(--font-display);
+
+  --radius-card: 4px; --radius-btn: 999px; --radius-img: 3px; --radius-pill: 999px; --rule-hair: 1px;
+  --shadow-card: 0 1px 2px oklch(22% 0.02 50 / 0.05), 0 10px 28px oklch(22% 0.02 50 / 0.06);
+  --shadow-panel: 0 24px 40px oklch(8% 0.01 55 / 0.5);
+  --shadow-knob: 0 6px 18px oklch(8% 0.01 55 / 0.45);
+  --shadow-line: 0 0 0 1px oklch(10% 0.01 55 / 0.25);
+  --tracking-display: 0;
+}
