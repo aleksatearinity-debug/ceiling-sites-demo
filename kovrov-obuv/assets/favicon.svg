@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Дом быта 33</title>
+  <rect width="64" height="64" rx="14" fill="#1C1612"/>
+  <g fill="#D8B66F" transform="translate(8 13) scale(1)">
+    <path d="M6.2 29 3.4 13.3c-.15-.86.83-1.45 1.52-.9L14.2 19.6l8.86-12.1c.47-.64 1.41-.64 1.88 0l8.86 12.1 9.28-7.2c.69-.55 1.67.04 1.52.9L41.8 29Z"/>
+    <circle cx="3.7" cy="10.4" r="2.5"/>
+    <circle cx="24" cy="4.1" r="2.8"/>
+    <circle cx="44.3" cy="10.4" r="2.5"/>
+    <rect x="6.2" y="30.8" width="35.6" height="4.6" rx="1.4"/>
+  </g>
+</svg>
