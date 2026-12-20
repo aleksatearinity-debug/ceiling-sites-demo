@@ -118,7 +118,7 @@ p > .link:only-child { display: inline-flex; align-items: center; min-height: 44
 
 /* ---------- home: the master, edge to edge ---------- */
 .hero { position: relative; overflow: hidden; background: var(--color-night); color: var(--color-cream); isolation: isolate; }
-.hero-media { margin: 0; background: var(--color-night-2); }
+.hero-media { margin: 0; background: var(--color-night); }
 .hero-media img { width: 100%; height: 100%; object-fit: cover; }
 .hero-media::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
 .hero-copy { position: relative; z-index: 1; display: grid; gap: var(--space-md); align-content: center; }
@@ -150,6 +150,7 @@ p > .link:only-child { display: inline-flex; align-items: center; min-height: 44
 @media (min-width: 1024px) {
   .hero { display: grid; align-items: center; min-height: clamp(440px, calc(100svh - 98px), 640px); }
   .hero-media { position: absolute; top: 0; right: 0; bottom: 0; width: min(58%, 900px); }
+  .hero-media::after { left: -2px; }
   .hero-media img { object-position: 50% 28%; }
   .hero-media::after { background: linear-gradient(to right, var(--color-night) 0%, var(--color-shade) 42%), linear-gradient(to top, var(--color-night-fade) 0%, var(--color-shade) 28%); }
   .hero-copy { padding-block: var(--space-xl); max-width: min(54%, 640px); }
