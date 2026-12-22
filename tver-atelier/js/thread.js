@@ -63,7 +63,10 @@
       } else if (kind === 'hero') {
         const e0 = spot('eye'), eye = e0 && [e0[0] - b.left, e0[1] - b.top];
         p = wide ? [...curls(-14, 72, W * 0.36, 64, Math.round(W * 0.36 / 118), 25), [W * 0.42, 78], [W * 0.49, 52], [W * 0.56, 34], ...curls(W * 0.5 + (R - W * 0.5) * 0.4, 60, W * 0.5 + (R - W * 0.5) * 0.64, 50, 1, 24), [W * 0.5 + (R - W * 0.5) * 0.83, 66], [R - 18, 44], [R + 6, 150], ...(eye ? [...down(R, 150, eye[1] - 150, 10), [R - 4, eye[1] - 84], [R - 60, eye[1] - 46], [eye[0] + 70, eye[1] - 44], [eye[0] + 16, eye[1] - 26], [eye[0], eye[1]]] : down(R, 150, H, 12))]
-          : [...curls(-14, 31, W + 14, 27, Math.max(4, Math.round(W / 92)), 10)];
+          : (() => {                                                      /* on a phone the thread is tied to the ring of the shears */
+            const k = loc(s.querySelector('.cut')), rx = k.l + k.w * 0.737, ry = k.t + k.h * 0.25;
+            return [[rx - 3, ry + 5], [rx + 9, ry - 1], [rx + 26, ry - 12], ...curls(rx + 50, 30, W + 14, 27, Math.max(3, Math.round((W - rx) / 92)), 10)];
+          })();
         x = wide ? R : -14;
       } else if (!wide) {
         const row = s.querySelector('.looks');

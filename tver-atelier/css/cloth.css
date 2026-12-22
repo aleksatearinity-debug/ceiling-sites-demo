@@ -66,7 +66,7 @@
 .cloth .hero__open { gap: 0 18px; margin-top: 4px; }
 .cloth .hero__open .hero__rate { flex-basis: auto; }
 .cloth .hero h1 { font-size: 4.5rem; font-size: min(100cqi / 4.98, 7.375rem); line-height: 0.88; max-width: none; }
-.cloth .hero__photo { z-index: 1; min-height: 0; aspect-ratio: 1.04 / 1; rotate: 1.5deg; background: none; }
+.cloth .hero__photo { z-index: 1; min-height: 0; align-self: start; margin: 28px -30px 0 0; aspect-ratio: 1.32 / 1; rotate: 1.5deg; background: none; }
 .cloth .hero__photo .sewn { position: absolute; inset: 0; --stitch: 26px; }
 .cloth .hero__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .cloth .ledger b { font: 600 1.1875rem/1 var(--font-body); }
@@ -299,7 +299,7 @@
   .tags { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 196px; }
   .out--still { --w: 300px; right: 12px; }
   .out--pair { --w: 250px; left: -40px; }
-  .cloth .hero__photo { order: -1; width: 100%; max-height: none; aspect-ratio: 3 / 2; }
+  .cloth .hero__photo { order: -1; width: 100%; max-height: none; margin: 0; aspect-ratio: 3 / 2; }
   .cloth .hero h1 { font-size: min(100cqi / 4.98, 6.25rem); }
   .hero__photo .ink--pins { top: -56px; width: 96px; }
 
@@ -446,18 +446,26 @@
 }
 
 /* the narrowest phones */
-/* a tablet or a narrow window: words and the photo side by side, so the title and the button are on the first screen */
+/* a tablet or a narrow window: the whole workshop across the screen, under it the title in one line, words on the left, prices on the right */
 @media (min-width: 36rem) and (max-width: 60rem) {
-  .cloth .hero { grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr); align-items: start; gap: clamp(26px, 4.6vw, 46px); padding: 58px var(--gutter) 150px; }
-  .cloth .hero__photo { order: 0; margin-top: 8px; aspect-ratio: 0.74; }
-  .cloth .hero .actions { gap: 18px clamp(9px, 1.9vw, 16px); }
-  .hero__photo { --shears: clamp(170px, 27vw, 250px); --sx: calc(100% - var(--shears) * 0.8); --sy: calc(100% - var(--shears) * 0.4); }
+  .cloth .hero { gap: 22px; padding: 50px var(--gutter) 150px; }
+  .cloth .hero__photo { aspect-ratio: 1.8 / 1; }
+  .hero__photo { --shears: 176px; --sx: -40px; --sy: -32px; }
   .hero__photo .ink--pins { display: none; }
+  .cloth .hero__panel { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 14px clamp(24px, 4.6vw, 48px); align-items: start; }
+  .cloth .hero h1, .cloth .hero__open { grid-column: 1 / -1; }
+  .cloth .hero h1 { font-size: min(100cqi / 10.3, 5.75rem); }
+  .cloth .hero__sub, .cloth .hero .actions { grid-column: 1; }
+  .cloth .hero .ledger { grid-column: 2; grid-row: 2 / span 2; margin: 0; }
+  .cloth .hero .actions { gap: 18px clamp(9px, 1.9vw, 16px); }
 }
-@media (min-width: 44.01rem) and (max-width: 60rem) {   /* one row beside the photo: the messengers show only their marks */
-  .cloth .hero .actions > :is(.btn, .chan) { --up: 4px; min-height: 52px; padding-inline: 18px; font-size: 1.5625rem; }
-  .cloth .hero .actions .chan--ico { width: 56px; padding-inline: 0; }
+@media (min-width: 44.01rem) and (max-width: 78rem) {   /* one row: Telegram and VK are known by their marks, the words come back when there is room */
+  .cloth .hero .actions .chan--ico { width: 62px; padding-inline: 0; }
   .cloth .hero .actions .chan--ico span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (min-width: 44.01rem) and (max-width: 60rem) {
+  .cloth .hero .actions > :is(.btn, .chan) { --up: 4px; min-height: 52px; padding-inline: 18px; font-size: 1.5625rem; }
+  .cloth .hero .actions .chan--ico { width: 54px; padding-inline: 0; }
 }
 /* between a phone and a tablet there is room for three in a row */
 @media (min-width: 36rem) and (max-width: 44rem) {

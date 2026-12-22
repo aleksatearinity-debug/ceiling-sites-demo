@@ -1,5 +1,5 @@
-@import url("./tokens.css?v=7dce9e77");
-@import url("./base.css?v=7dce9e77");
+@import url("./tokens.css?v=8a7bc156");
+@import url("./base.css?v=8a7bc156");
 
 /* pages change with a short fade and the header stays put */
 @view-transition { navigation: auto; }
