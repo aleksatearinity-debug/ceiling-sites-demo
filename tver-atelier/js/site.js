@@ -25,14 +25,28 @@
     const set = (open) => {
       btn.setAttribute('aria-expanded', String(open));
       drawer.hidden = !open;
-      document.body.classList.toggle('menu-open', open);
+      document.documentElement.classList.toggle('menu-open', open);
       btn.querySelector('.menu-btn__label').textContent = open ? 'Закрыть' : 'Меню';
       btn.setAttribute('aria-label', open ? 'Закрыть меню' : 'Меню');
     };
     btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !drawer.hidden) { set(false); btn.focus(); } });
     window.matchMedia('(min-width: 68.01rem)').addEventListener('change', (m) => { if (m.matches) set(false); });
+    window.addEventListener('pageshow', (e) => { if (e.persisted) set(false); });
   }
+
+  /* ---------- a button goes down under a finger even at a quick tap, and stays down long enough to be seen; a swipe over it does not count ---------- */
+  const press = '.btn, .chan, .tags a, .side a, .chips button, .score a, .work button, .board__pic, .menu-btn, .drawer nav a, .top__tel, .hero__open a, .lnk, .foot a, .faq summary, .opt label, .big-tel';
+  let held = null, since = 0, wait = 0;
+  const down = () => { clearTimeout(wait); wait = 0; if (held) { since = performance.now(); held.classList.add('is-down'); } };
+  const free = (tap) => { if (!held) return; if (tap && wait) down(); clearTimeout(wait); wait = 0; const el = held; held = null; setTimeout(() => el.classList.remove('is-down'), Math.max(0, 190 - (performance.now() - since))); };
+  document.addEventListener('pointerdown', (e) => {
+    const el = e.button ? null : e.target.closest(press); if (!el || el.disabled) return;
+    if (held) held.classList.remove('is-down'); held = el; if (e.pointerType === 'touch') wait = setTimeout(down, 55); else down();
+  }, { passive: true });
+  document.addEventListener('pointerup', () => free(true), { passive: true });
+  document.addEventListener('pointercancel', () => free(false), { passive: true });
+  window.addEventListener('pageshow', () => document.querySelectorAll('.is-down').forEach((el) => el.classList.remove('is-down')));
 
   /* ---------- before / after ---------- */
   document.querySelectorAll('[data-slide]').forEach((s) => {
@@ -55,7 +69,7 @@
   const chips = document.querySelectorAll('.chips button');
   const works = [...document.querySelectorAll('.work')];
   const more = document.querySelector('[data-more]');
-  const FIRST = 16;
+  const FIRST = window.matchMedia('(max-width: 44rem)').matches ? 8 : 16;
   let filter = 'all', whole = false;
   const sift = () => {
     const fit = works.filter((w) => filter === 'all' || w.dataset.cat === filter);
@@ -87,9 +101,9 @@
       bf.classList.toggle('is-pair', bf.children.length > 1);
       bp.replaceChildren(...[...w.querySelector('figcaption').childNodes].map((n) => n.cloneNode(true)));
     };
-    const close = () => { box.hidden = true; document.body.classList.remove('menu-open'); if (opener) opener.focus(); };
+    const close = () => { box.hidden = true; document.documentElement.classList.remove('menu-open'); if (opener) opener.focus(); };
     works.forEach((w) => w.querySelector('button').addEventListener('click', (e) => {
-      opener = e.currentTarget; box.hidden = false; document.body.classList.add('menu-open');
+      opener = e.currentTarget; box.hidden = false; document.documentElement.classList.add('menu-open');
       show(vis().indexOf(w)); box.querySelector('.box__x').focus();
     }));
     box.querySelector('.box__x').addEventListener('click', close);

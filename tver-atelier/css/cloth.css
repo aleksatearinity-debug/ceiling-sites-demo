@@ -3,8 +3,11 @@
 @font-face { font-family: "Amatic SC"; src: url("../assets/fonts/amatic-sc-cyrillic-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
 @font-face { font-family: "Amatic SC"; src: url("../assets/fonts/amatic-sc-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
+/* takes about as much room while the real face is loading, so the lines do not jump */
+@font-face { font-family: "Hand Stand-in"; src: local("Arial Narrow"), local("Roboto Condensed"), local("Arial"), local("Roboto"), local("Liberation Sans"); size-adjust: 63%; }
+
 .cloth {
-  --font-hand: "Amatic SC", "Golos Text", cursive;
+  --font-hand: "Amatic SC", "Hand Stand-in", "Golos Text", cursive;
   --chalk: color-mix(in oklab, var(--color-on-brand) 82%, transparent);
   --thread: var(--color-brand);
   --linen: url("../assets/draw/weave.webp") 0 0 / 144px;
@@ -79,24 +82,24 @@
 .cloth .hero__rate b { font: 700 2.125rem/1 var(--font-hand); }
 /* ---------- what can be pressed is thick: a linen patch with a side, a shadow and real stitches; it goes down under the finger.
    What is only for reading (reviews, the quote, the two-hour offer) stays flat ---------- */
-.cloth .btn, .cloth .chan, .tags a {
+.cloth .btn, .cloth .chan, .cloth .side a, .cloth .chips button, .cloth .score a, .tags a {
   --cloth: var(--color-rose); --side: color-mix(in oklab, var(--cloth) 56%, var(--color-ink)); --up: 6px;
   position: relative; min-height: 60px; padding: 2px 24px 0; border-radius: 9px 7px 10px 8px / 8px 10px 7px 9px; background: var(--linen), var(--cloth); color: var(--color-ink);
   font: 700 1.9375rem/1 var(--font-hand); letter-spacing: 0.012em; text-decoration: none; white-space: nowrap; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
   box-shadow: inset 0 2px 2px color-mix(in oklab, var(--color-paper) 58%, transparent), inset 0 -7px 9px -4px color-mix(in oklab, var(--color-ink) 34%, transparent), 0 var(--up) 0 var(--side), 0 calc(var(--up) + 1px) 1px color-mix(in oklab, var(--color-ink) 55%, transparent), 0 calc(var(--up) * 1.7 + 5px) 14px -1px color-mix(in oklab, var(--color-ink) 42%, transparent);
   transition: translate var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
 }
-.cloth .chan { --cloth: var(--color-mint); padding-inline: 18px; }
-.cloth .btn::after, .cloth .chan::after, .tags a::after { content: ""; position: absolute; inset: -7px; border: 24px solid transparent; border-image: url("../assets/draw/sew-ink.webp") 72 round; }
-@media (hover: hover) { .cloth .btn:hover, .cloth .chan:hover, .tags a:hover { --up: 8px; translate: 0 -2px; background: var(--linen), color-mix(in oklab, var(--cloth) 88%, var(--color-paper)); } }
-.cloth .btn:active, .cloth .chan:active, .tags a:active { --up: 1px; translate: 0 5px; transform: none; transition-duration: 60ms; background: var(--linen), color-mix(in oklab, var(--cloth) 94%, var(--color-ink)); }
-.cloth .btn:focus-visible, .cloth .chan:focus-visible, .tags a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 9px; }
+.cloth .chan, .cloth .side a, .cloth .chips button, .cloth .score a { --cloth: var(--color-mint); padding-inline: 18px; }
+.cloth .btn::after, .cloth .chan::after, .cloth .side a::after, .cloth .chips button::after, .cloth .score a::after, .tags a::after { content: ""; position: absolute; inset: -7px; border: 24px solid transparent; border-image: url("../assets/draw/sew-ink.webp") 72 round; }
+@media (hover: hover) { .cloth .btn:hover, .cloth .chan:hover, .cloth .side a:hover, .cloth .chips button:hover, .cloth .score a:hover, .tags a:hover { --up: 8px; translate: 0 -2px; background: var(--linen), color-mix(in oklab, var(--cloth) 88%, var(--color-paper)); } }
+.cloth .btn:is(:active, .is-down), .cloth .chan:is(:active, .is-down), .cloth .side a:is(:active, .is-down), .cloth .chips button:is(:active, .is-down), .cloth .score a:is(:active, .is-down), .tags a:is(:active, .is-down) { --up: 1px; translate: 0 5px; transform: none; transition-duration: 60ms; background: var(--linen), color-mix(in oklab, var(--cloth) 94%, var(--color-ink)); }
+.cloth .btn:focus-visible, .cloth .chan:focus-visible, .cloth .side a:focus-visible, .cloth .chips button:focus-visible, .cloth .score a:focus-visible, .tags a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 9px; }
 .cloth .on-brand .btn:focus-visible, .cloth .on-brand .chan:focus-visible { outline-color: var(--color-on-brand); }
 .cloth .chan svg { width: 24px; height: 24px; }
 .cloth .chan .ico-tg, .cloth .chan .ico-vk { fill: var(--color-ink); }
 .cloth .actions { gap: 28px 22px; }
 .cloth .top .btn { --up: 4px; min-height: 42px; padding-inline: 16px; font-size: 1.5rem; }
-.cloth .top .btn:active { --up: 1px; translate: 0 3px; }
+.cloth .top .btn:is(:active, .is-down) { --up: 1px; translate: 0 3px; }
 .cloth .top .btn::after { inset: -5px; border-width: 17px; }
 .cloth .urgent .btn { --cloth: var(--color-brand); --side: var(--color-brand-2); color: var(--color-on-brand); }
 .cloth .urgent .btn::after { border-image-source: url("../assets/draw/sew-chalk.webp"); }
@@ -108,7 +111,12 @@
 .tags a::after { inset: -9px; border-width: 31px; }
 .tags a:nth-child(1) { rotate: -1.3deg; } .tags a:nth-child(2) { rotate: 0.9deg; } .tags a:nth-child(3) { rotate: -0.7deg; } .tags a:nth-child(4) { rotate: 1.3deg; }
 @media (hover: hover) { .tags a:hover { --up: 12px; translate: 0 -3px; } }
-.tags a:active { --up: 2px; translate: 0 7px; }
+.tags a:is(:active, .is-down) { --up: 2px; translate: 0 7px; }
+/* everything else that can be tapped answers too, only quieter */
+.cloth :is(.board__pic, .work button) { transition: scale var(--dur-short) var(--ease-out); }
+.cloth :is(.board__pic, .work button):is(:active, .is-down) { scale: 0.975; }
+.cloth :is(.lnk, .foot a, .hero__open a, .top__tel, .big-tel, .drawer nav a, .faq summary, .menu-btn):is(:active, .is-down) { opacity: 0.55; }
+.cloth .opt label { transition: translate var(--dur-micro) var(--ease-out); } .cloth .opt label:is(:active, .is-down) { translate: 0 2px; }
 
 /* ---------- drawings that come out of the green: a chalk line on the cloth, the same thing in real on the white.
    Two windows meet at the edge of the cloth and show one picture each ---------- */
@@ -128,6 +136,8 @@
 
 /* ---------- services ---------- */
 .cloth .board h3 { font-size: 2.375rem; }
+.cloth .chan.board__more { --up: 5px; min-height: 44px; margin-top: 18px; padding-inline: 16px; font-size: 1.5rem; }
+.cloth .chan.board__more::after { inset: -5px; border-width: 18px; }
 .cloth .urgent { background: none; padding: 38px 52px; margin-top: var(--space-2xl); --stitch: 22px; }
 .cloth .urgent b { font: 700 4rem/0.9 var(--font-hand); color: var(--color-ink); }
 .cloth .urgent p { color: var(--color-ink); }
@@ -141,9 +151,12 @@
 .cloth .trio + .more { margin-top: var(--space-xl); }
 .cloth .tcard .tile { background: var(--color-paper); padding: var(--space-xs); gap: var(--space-xs); }
 
-/* ---------- clothes on a line, the lady from their sign stands beside ---------- */
+/* ---------- clothes on a line, the lady from their sign stands beside; a tape measure comes out of the pink cloth ---------- */
+.cloth .sec--sew .sec__head { display: block; max-width: 34rem; margin-bottom: 0; } .cloth .sec--sew .sec__head p { margin-top: 10px; }
+.cloth .sec--sew > .out--tape { left: auto; right: max(calc(var(--gutter) - 20px), calc((100vw - var(--container)) / 2 + 20px)); }
 .cloth .looks { grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 0.92fr); gap: var(--space-lg); padding-top: 96px; align-items: start; }
 .cloth .looks figure { position: relative; }
+.cloth .looks:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
 .cloth .looks figure::before { content: ""; position: absolute; z-index: 1; left: -7%; right: -7%; top: 0; translate: 0 -70%; aspect-ratio: 2 / 1; pointer-events: none; background: url("../assets/obj/hanger.webp") center / contain no-repeat; }
 .looks__lady { align-self: end; justify-self: end; width: 100%; height: auto; margin-top: -110px; color: var(--color-brand); }
 
@@ -155,8 +168,9 @@
 .cloth .quote footer { color: var(--color-ink-2); }
 
 /* ---------- unusual orders ---------- */
+.cloth .odd { align-items: center; }
 .cloth .odd__big { rotate: 0.8deg; }
-.cloth .odd__side { padding-top: 132px; }
+.cloth .odd__big img { aspect-ratio: 1.12 / 1; object-position: 50% 40%; }
 
 /* ---------- pets ---------- */
 .cloth .pets { grid-template-columns: minmax(0, 1fr) 190px minmax(0, 1.1fr); gap: var(--space-xl); }
@@ -170,9 +184,11 @@
 .cloth .rev { border-top: 0; padding: 34px 36px 32px; }
 .cloth .rev:nth-child(even) { --cloth: var(--color-paper-3); } .cloth .rev:nth-child(odd) { --cloth: var(--color-paper-2); }
 .cloth .rev:nth-child(3n+1) { rotate: -0.7deg; } .cloth .rev:nth-child(3n+2) { rotate: 0.5deg; } .cloth .rev:nth-child(3n) { rotate: -0.3deg; }
-.cloth .score a b { font: 700 4.75rem/0.9 var(--font-hand); }
+.cloth .score { gap: 20px; }
+.cloth .score a { --up: 5px; display: inline-flex; gap: 11px; min-height: 62px; padding: 4px 18px 2px; }
+.cloth .score a b { font: 700 3.5rem/0.9 var(--font-hand); color: var(--color-ink); }
+.cloth .score a span { max-width: none; font: 500 0.9375rem/1.25 var(--font-body); color: var(--color-ink); white-space: nowrap; text-decoration: none; }
 
-.cloth .revs__more { margin-top: 44px; gap: 28px; }
 .cloth .visit .actions { gap: 28px; }
 .cloth .odd .btn { margin-bottom: 16px; }
 
@@ -187,11 +203,79 @@
 .cloth .foot .foot__name { font-family: var(--font-display); }
 .zip-pull { position: absolute; z-index: 1; right: max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter))); top: -46px; width: 104px; aspect-ratio: 260 / 364; background: url("../assets/obj/slider.webp") center / contain no-repeat; }
 
+/* ================================================== the other pages */
+.cloth .page-head { overflow: clip; background: var(--linen-soft), var(--color-brand); padding-block: 92px 60px; --thread: var(--chalk); }
+.cloth .page-head .container { position: relative; z-index: 1; }
+.cloth .page-head h1 { max-width: none; margin-bottom: 12px; font-size: clamp(3.75rem, 5.4vw + 0.5rem, 6rem); line-height: 0.9; }
+.cloth .page-head .actions { margin-top: 26px; }
+.edge .out { color: var(--color-on-brand); }
+.edge .out--tape { --w: 600px; left: auto; right: max(calc(var(--gutter) - 30px), calc((100vw - var(--container)) / 2 + 6px)); }
+.edge .out--cushion { --w: 236px; right: max(calc(var(--gutter) + 40px), calc((100vw - var(--container)) / 2 + 130px)); }
+.edge--visit .out--pair { --w: 300px; left: auto; right: max(calc(var(--gutter) + 30px), calc((100vw - var(--container)) / 2 + 90px)); }
+.out--shears { --real-img: url("../assets/obj/shears_a.webp"); --chalk-img: url("../assets/obj/shears_a-chalk.webp"); --w: 400px; --ar: 0.92; right: max(var(--gutter), calc((100vw - var(--container)) / 2 + 40px)); top: 0; }
+.cloth .sec--after { padding-top: 132px; }
+
+/* a photo or a slider with a zigzag over its edge, nothing is cut off */
+.hem { position: relative; display: block; }
+.hem::after { content: ""; position: absolute; z-index: 3; inset: -7px; pointer-events: none; border: var(--stitch) solid transparent; border-image: url("../assets/draw/stitch-ink.svg") 36 round; }
+
+/* prices */
+.cloth .side { gap: 19px; padding-right: 6px; }
+.cloth .side a { --up: 5px; min-height: 44px; border-left: 0; justify-content: flex-start; font-size: 1.5625rem; }
+.cloth .side a::after, .cloth .chips button::after { inset: -5px; border-width: 18px; }
+.cloth :is(.side a, .chips button):is(:active, .is-down) { translate: 0 4px; }
+.cloth .side a.is-here, .cloth .chips button[aria-pressed="true"] { --cloth: var(--color-brand); --side: var(--color-brand-2); --up: 1px; translate: 0 4px; color: var(--color-on-brand); }
+.cloth .side a.is-here::after, .cloth .chips button[aria-pressed="true"]::after { border-image-source: url("../assets/draw/sew-chalk.webp"); }
+.cloth .pblock { position: relative; padding-bottom: 76px; margin-bottom: 72px; border-bottom: 0; }
+.cloth .pblock:not(:last-child)::after { content: ""; position: absolute; left: 0; right: 0; bottom: -15px; height: 30px; pointer-events: none; background: url("../assets/draw/seam-ink.svg") 0 0 repeat-x; }
+.cloth .pblock h2 { font-size: clamp(3rem, 2.6vw + 1.4rem, 4.25rem); margin-bottom: 10px; }
+.cloth .ptable caption { font: 700 2.375rem/1 var(--font-hand); }
+.cloth .three { border-top: 0; padding: 36px 40px 40px; }
+.cloth .three > div { padding: 0 var(--space-lg) 0 0; }
+.cloth .three > div + div { padding-left: var(--space-lg); border-left: 2px dashed color-mix(in oklab, var(--color-ink) 38%, transparent); }
+.cloth .three b { font: 700 clamp(2.375rem, 2.6vw + 0.5rem, 3.5rem)/0.95 var(--font-hand); color: var(--color-ink); }
+.cloth .three > div > span { color: var(--color-ink); }
+.cloth .pstrip { position: relative; gap: var(--space-lg); padding-top: 104px; }
+.cloth .pstrip figure { position: relative; z-index: 1; }
+.cloth .pstrip figure::before { content: ""; position: absolute; z-index: 1; left: -7%; right: -7%; top: 0; translate: 0 -70%; aspect-ratio: 2 / 1; pointer-events: none; background: url("../assets/obj/hanger.webp") center / contain no-repeat; }
+.cloth .pphoto figcaption { margin-top: 18px; }
+/* a question opens with a sewing button: its thread is a plus, turned it is a cross */
+.cloth .faq summary { padding-right: 2px; }
+.cloth .faq summary::after { content: ""; flex: none; width: 46px; height: 46px; background: url("../assets/obj/knob.webp") center / 74px 74px no-repeat; transition: rotate var(--dur-long) var(--ease-out); }
+.cloth .faq details[open] summary::after { transform: none; rotate: 45deg; }
+
+/* works: photos pinned to the same pink cloth as on the home page */
+.cloth .chips { gap: 22px 20px; margin-bottom: 76px; padding-right: 420px; }
+.cloth .chips button { --up: 5px; min-height: 44px; font: 700 1.5625rem/1 var(--font-hand); }
+.cloth .sec--wall { padding-top: 84px; }
+.cloth .gallery { gap: 64px var(--space-xl); }
+.cloth .work { position: relative; }
+.cloth .work::before { content: ""; position: absolute; z-index: 2; left: calc(50% - 46px); top: -44px; width: 86px; aspect-ratio: 1; pointer-events: none; background: url("../assets/obj/pin_rose.webp") center / contain no-repeat; }
+.cloth .work:nth-child(3n+2)::before { background-image: url("../assets/obj/pin_brand.webp"); } .cloth .work:nth-child(3n)::before { background-image: url("../assets/obj/pin_mint.webp"); }
+.cloth .work:nth-child(4n+1) { rotate: -0.8deg; } .cloth .work:nth-child(4n+2) { rotate: 0.6deg; } .cloth .work:nth-child(4n+3) { rotate: -0.4deg; } .cloth .work:nth-child(4n) { rotate: 0.9deg; }
+.cloth .work .tile { padding: var(--space-xs); gap: var(--space-xs); background: var(--color-paper); }
+.cloth .gallery-more { margin-top: 60px; }
+.cloth .actions--end { margin-top: 56px; }
+
+/* contacts */
+.cloth .sewn--tall { min-height: 640px; }
+.cloth .facade { margin-top: 40px; }
+.cloth .facade figcaption { margin-top: var(--space-2xs); padding-left: var(--space-sm); }
+
+/* the booking form stays as it is: only the top of the page and the button are of cloth */
+.cloth .summary h2, .cloth .done h2 { font-family: var(--font-display); font-weight: 400; line-height: 1.1; letter-spacing: var(--tracking-display); }
+.cloth .summary h2 { font-size: var(--text-2xl); } .cloth .done h2 { font-size: var(--text-section); }
+.cloth .doc h2 { font-size: 2.375rem; }
+
 /* ================================================== tablet */
 
 @media (max-width: 74.99rem) {
 
   .hero__photo { --shears: 280px; --sx: -54px; --sy: -72px; }
+  .edge--visit .out--pair { --w: 216px; right: 8px; }
+  .out--shears { --w: 290px; right: 8px; }
+  .cloth .page-head p { max-width: 46ch; }
+  .cloth .three { padding-inline: 32px; } .cloth .three > div { padding-right: 10px; } .cloth .three > div + div { padding-left: 16px; }
   .tags { grid-template-columns: repeat(4, minmax(0, 1fr)) 176px; gap: 24px; }
   .tags a { padding-inline: 14px; }
   .out--still { --w: 278px; }
@@ -215,60 +299,144 @@
   .cloth .urgent { padding: 34px 38px; }
   .cloth .pets { grid-template-columns: minmax(0, 1fr) 150px; }
   .cloth .pets__grid { grid-column: 1 / -1; }
+  .cloth .page-head { padding-bottom: 72px; }
+  .cloth .side { gap: 20px 18px; padding-right: 0; margin-bottom: 28px; }
+  .cloth .chips { padding-right: 300px; }
+  .edge .out--tape { --w: 460px; }
+  .edge .out--cushion { --w: 210px; right: 24px; }
+  .cloth .page-head p { max-width: 40ch; }
 }
 
 /* ================================================== phone */
 @media (max-width: 44rem) {
-  .cloth { --stitch: 18px; }
-  .cloth h2, .cloth .irina__big { font-size: clamp(3rem, 13.4vw, 3.75rem); }
-  .cloth .hero { padding: 40px var(--gutter) 158px; }
+  .cloth { --stitch: 18px; --sec: 52px; }
+  .cloth h2, .cloth .irina__big { font-size: clamp(2.625rem, 12.4vw, 3.5rem); }
+  .cloth .sec__head { gap: var(--space-xs); margin-bottom: var(--space-lg); }
+
+  /* the same patches, but of the size of a finger: the picture is small, the place to press is 44 px and more */
+  .cloth :is(.btn, .chan) { --up: 3px; min-height: clamp(35px, 10.4vw, 42px); padding: 1px clamp(12px, 3.9vw, 16px) 0; font-size: clamp(1.25rem, 5.8vw, 1.4375rem); gap: 7px; border-radius: 7px 6px 8px 6px / 6px 8px 6px 7px; }
+  .cloth :is(.btn, .chan)::after { inset: -5px; border-width: 15px; }
+  .cloth :is(.btn, .chan):is(:active, .is-down) { --up: 0px; translate: 0 3px; }
+  .cloth .chan svg { width: 18px; height: 18px; }
+  .cloth .actions { gap: 18px 16px; margin-top: 0; }
+  .cloth .actions > :is(.btn, .chan), .cloth .hero .actions > .btn, .cloth .hero .actions .chan, .cloth .odd .btn, .cloth .urgent .btn { flex: 0 0 auto; width: auto; }
+  .cloth .actions > .chan--ico, .cloth .hero .actions .chan--ico { width: 46px; padding-inline: 0; }                      /* Telegram and VK are known by their marks */
+  .cloth .chan--ico span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  /* first screen */
+  .cloth .hero { gap: 18px; padding: 38px var(--gutter) 146px; }
   .cloth .hero__photo { rotate: 1.2deg; }
   .cloth .hero__photo .sewn { --stitch: 19px; }
   .hero__photo { --shears: 184px; --sx: calc(100% - 172px); --sy: calc(100% - 86px); }
   .hero__photo .ink--pins { display: none; }
-  /* the same patches, but of the size of a finger, not of a mouse pointer */
-  .cloth .btn, .cloth .chan { --up: 4px; min-height: 46px; padding-inline: 18px; font-size: 1.5625rem; gap: 9px; }
-  .cloth .btn::after, .cloth .chan::after { inset: -5px; border-width: 17px; }
-  .cloth .btn:active, .cloth .chan:active { --up: 1px; translate: 0 3px; }
-  .cloth .chan svg { width: 20px; height: 20px; }
-  .tags { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 20px; margin-top: 168px; }
-  .tags a { --up: 6px; min-height: 76px; padding: 8px 12px; font-size: 1.8125rem; }
-  .tags a::after { inset: -6px; border-width: 20px; }
-  .tags a:active { --up: 2px; translate: 0 4px; }
-  .out--still { --w: 268px; right: -34px; }
-  .out--pair { --w: 186px; left: -46px; }
-  .out--tape { --w: 460px; left: 8%; }
-  .out--cushion { --w: 214px; right: -16px; }
-  .cloth .sec--brand { padding-bottom: 148px; }
-  .cloth .sec--revs { padding-top: 104px; }
-  .cloth .sec--first { padding-top: var(--space-2xl); }
-  .cloth .board h3 { font-size: 2.25rem; }
-  .cloth .urgent { padding: 34px 32px 44px; margin-top: var(--space-xl); }
-  .cloth .urgent .btn { margin-top: 14px; }
-  .cloth .trio { gap: var(--space-lg); padding-top: 52px; margin-top: -18px; }
+  .cloth .hero__panel { gap: 15px; }
+  .cloth .hero__sub { font-size: 1.0625rem; line-height: 1.45; }
+  .cloth .ledger { margin-top: 8px; }
+  .cloth .ledger li { padding-block: 5px; }
+  .cloth .ledger b { font-size: 1.0625rem; }
+  .cloth .hero__open { gap: 0 18px; } .cloth .hero__open > * { min-height: 44px; }
+  .cloth .hero__rate b { font-size: 1.75rem; }
+  .out--still { --w: 236px; right: -30px; }
+  .out--pair { --w: 160px; left: -44px; }
+  .tags { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 21px 18px; margin-top: 146px; }
+  .tags a { --up: 5px; min-height: clamp(52px, 16vw, 64px); padding: 4px 8px; font-size: clamp(1.4375rem, 6.6vw, 1.6875rem); }
+  .tags a::after { inset: -5px; border-width: 17px; }
+  .tags a:is(:active, .is-down) { --up: 1px; translate: 0 4px; }
+
+  /* services: four short lines, the whole line opens its prices */
+  .cloth .sec { padding-block: 62px var(--sec); }
+  .cloth .sec--first { padding-top: 70px; }
+  .cloth .board { gap: 0; border-top: 1px solid var(--color-rule); }
+  .cloth .board__col { position: relative; display: grid; grid-template-columns: 74px minmax(0, 1fr) 12px; gap: 1px 14px; align-items: end; padding: 9px 2px 9px 0; border-bottom: 1px solid var(--color-rule); }
+  .cloth .board__pic { grid-row: 1 / span 2; aspect-ratio: 1; margin: 0; }
+  .cloth .board h3 { margin: 0; font-size: 1.75rem; line-height: 1; }
+  .cloth .board__top { grid-column: 2; } .cloth .board__top p { display: none; }
+  .cloth .rows { grid-column: 2; align-self: start; margin: 0; }
+  .cloth .rows li { justify-content: flex-start; flex-wrap: wrap; gap: 0 7px; padding: 0; border: 0; } .cloth .rows li:nth-child(n+2) { display: none; }
+  .cloth .board__col::after { content: ""; grid-column: 3; grid-row: 1 / span 2; align-self: center; width: 9px; height: 9px; border: solid var(--color-ink-2); border-width: 2px 2px 0 0; rotate: 45deg; translate: -3px 0; }
+  .cloth .chan.board__more { position: absolute; z-index: 1; inset: 0; grid-area: auto; align-self: stretch; justify-self: stretch; width: auto; min-height: 0; margin: 0; border-radius: 0; background: none; box-shadow: none; translate: none; }
+  .cloth .chan.board__more::after { display: none; } .cloth .chan.board__more span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .cloth .chan.board__more:is(:active, .is-down) { background: color-mix(in oklab, var(--color-ink) 9%, transparent); }
+  .cloth .urgent { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px 14px; padding: 28px 28px 30px; margin-top: 34px; }
+  .cloth .urgent b { font-size: clamp(2.125rem, 11vw, 2.875rem); } .cloth .urgent p { grid-column: 1 / -1; grid-row: 2; }
+
+  /* works, clothes on the line */
+  .cloth .trio { gap: var(--space-lg); padding-top: 52px; margin-top: -22px; }
   .cloth .tcard { rotate: none !important; }
-  .cloth .looks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 92px var(--space-sm); padding-top: 84px; }
+  .cloth .trio + .more { margin-top: 26px; }
+  .cloth .looks { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 41%; gap: 14px; margin-inline: calc(var(--gutter) * -1); padding: 66px var(--gutter) 0; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter); overscroll-behavior-x: contain; scrollbar-width: none; position: relative; }
+  .cloth .looks::-webkit-scrollbar { display: none; } .cloth .looks figure { scroll-snap-align: start; }
   .looks__lady { display: none; }
-  .cloth .irina__photo { max-width: none; }
-  .cloth .quote { padding: 30px 28px; }
-  .cloth .irina__more figure { max-width: none; }
-  .cloth .score { flex-wrap: nowrap; gap: var(--space-md); }
-  .cloth .score a b { font-size: 4rem; }
-  .cloth .odd { padding-top: 74px; }
-  .cloth .odd__side { padding-top: 0; }
-  .cloth .pets { grid-template-columns: minmax(0, 1fr); position: relative; }
-  .pets > .ink--dog { position: absolute; right: 10px; top: 0; width: 98px; }
-  .cloth .pets h2 { padding-right: 104px; }
-  .cloth .rev { padding: 30px 30px 28px; rotate: none !important; }
-  .cloth .sewn--map { min-height: 320px; }
-  .cloth .facts .big-tel { margin-top: 6px; }
-  .cloth .actions, .cloth .revs__more, .cloth .visit .actions { gap: 22px 18px; }
-  .cloth .more--row { gap: 26px; }
-  .cloth .odd .btn { margin-bottom: 20px; }
-  .cloth .actions .chan { flex: 1 1 auto; }
+  .cloth .more--row { gap: 18px; }
+  .cloth .sec--sew > .out--tape { --w: 372px; right: -58px; }
+  .cloth .sec--sew { padding-top: 128px; }
+
+  /* Irina, the robot, pets */
+  .cloth .irina__photo { max-width: none; } .cloth .irina__photo img { aspect-ratio: 1 / 1; object-position: 50% 16%; }
+  .cloth .irina { gap: 18px; }
+  .cloth .irina__more { margin-top: 22px; } .cloth .irina__more { display: none; }
+  .cloth .odd { padding-top: 0; gap: 20px; } .cloth .odd__side { padding-top: 0; }
+  .cloth .odd__big img { aspect-ratio: 1.2 / 1; }
+  .cloth .odd .btn { margin: 16px 0 0; }
+  .cloth .pets { grid-template-columns: minmax(0, 1fr); gap: 30px; position: relative; }
+  .cloth .pets h2 { margin-bottom: 14px; padding-right: 92px; }
+  .pets > .ink--dog { position: absolute; right: 6px; top: 0; width: 86px; }
+  .cloth .sec--brand { padding-bottom: 126px; }
+
+  /* reviews, address */
+  .out--cushion { --w: 190px; right: -14px; }
+  .cloth .sec--revs { padding-top: 84px; padding-bottom: 30px; }
+  .cloth .score { flex-wrap: nowrap; gap: 18px; margin-top: 12px; }
+  .cloth .score a { --up: 4px; flex: 1 1 0; gap: 9px; min-height: 50px; padding: 2px 10px 0; }
+  .cloth .score a::after { inset: -5px; border-width: 16px; }
+  .cloth .score a b { font-size: 2.5rem; } .cloth .score a span { font-size: 0.8125rem; white-space: normal; text-align: left; }
+  .cloth .rev { padding: 28px 28px 26px; rotate: none !important; } .cloth .rev p { font-size: 1rem; line-height: 1.45; }
+  .cloth .facts .big-tel { margin-top: 2px; font-size: 2.5rem; }
+  .cloth .facts > div { padding-block: 11px; }
+  .cloth .visit { gap: 30px; }
+  .cloth .sewn--map { min-height: 280px; }
+
+  .cloth .foot { padding-top: calc(var(--space-xl) + 44px); }
+  .cloth .foot .foot__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; } .cloth .foot .foot__grid > :first-child { grid-column: 1 / -1; }
+
+  /* the menu */
+  .cloth .drawer nav a { min-height: 52px; font-size: 1.625rem; }
+  .cloth .drawer .actions { margin-top: 26px; } .cloth .drawer .actions > * { flex: 0 0 auto; }
+
+  /* the other pages */
+  .cloth .page-head { padding-block: 56px 112px; }
+  .cloth .page-head h1 { font-size: clamp(2.875rem, 14.6vw, 4rem); }
+  .cloth .page-head p { font-size: 1.0625rem; line-height: 1.45; }
+  .cloth .page-head .actions { margin-top: 20px; }
+  .cloth .sec--after { padding-top: 122px; }
+  .edge .out--tape { --w: 372px; right: -56px; }
+  .out--shears { --w: 216px; right: 0; }
+  .edge--visit .out--pair { --w: 186px; left: auto; right: 4px; }
+  .edge .out--cushion { --w: 180px; right: 6px; }
+  .cloth .side, .cloth .chips { gap: 16px 14px; }
+  .cloth .side a, .cloth .chips button { --up: 3px; min-height: clamp(35px, 10.4vw, 42px); padding-inline: clamp(10px, 3.4vw, 14px); font-size: clamp(1.1875rem, 5.4vw, 1.375rem); }
+  .cloth .side a::after, .cloth .chips button::after { inset: -5px; border-width: 15px; }
+  .cloth :is(.side a, .chips button):is(:active, .is-down), .cloth .side a.is-here, .cloth .chips button[aria-pressed="true"] { --up: 0px; translate: 0 3px; }
+  .cloth .side { margin-bottom: 26px; }
+  .cloth .pphoto .slide { aspect-ratio: 1 / 1.12; } .cloth .pphoto .tile--fur { aspect-ratio: 1 / 0.92; }
+  .cloth .pblock { padding-bottom: 48px; margin-bottom: 50px; } .cloth .pblock h2 { font-size: clamp(2.5rem, 11.6vw, 3.125rem); }
+  .cloth .ptable caption { font-size: 1.9375rem; }
+  .cloth .three { padding: 28px 30px 30px; }
+  .cloth .three > div, .cloth .three > div + div { padding: 12px 0; border-left: 0; }
+  .cloth .three > div + div { border-top: 2px dashed color-mix(in oklab, var(--color-ink) 38%, transparent); }
+  .cloth .three b { font-size: 2.75rem; }
+  .cloth .pstrip { gap: var(--space-md) var(--space-sm); padding-top: 74px; }
+  .cloth .sec--wall { padding-top: 112px; }
+  .cloth .chips { padding-right: 0; margin-bottom: 58px; }
+  .cloth .gallery { gap: 46px var(--space-md); }
+  .cloth .work::before { left: calc(50% - 34px); top: -32px; width: 64px; }
+  .cloth .work .tile { padding: 6px; gap: 6px; } .cloth .work .tile i { left: 4px; top: 4px; padding: 3px 5px; font-size: 0.6875rem; line-height: 1.1; min-height: 0; }
+  .cloth .work figcaption { font-size: 0.875rem; line-height: 1.35; overflow-wrap: break-word; } .cloth .work figcaption b { font-size: 0.9375rem; line-height: 1.25; }
+  .cloth .gallery-more { margin-top: 38px; } .cloth .gallery-more .chan { min-width: 0; }
+  .cloth .actions--end { margin-top: 40px; }
+  .cloth .sewn--tall { min-height: 340px; }
 }
-.cloth .drawer .actions { margin-top: 30px; }
 
 /* the narrowest phones */
-@media (max-width: 23rem) { .cloth .ruler__seg span { font-size: 0.75rem; } .cloth .score { gap: var(--space-sm); } .cloth .score a b { font-size: 3.125rem; } .cloth .score span { font-size: 0.8125rem; } .cloth .btn, .cloth .chan { padding-inline: 12px; font-size: 1.4375rem; } .tags a { font-size: 1.625rem; } }
-@media (prefers-reduced-motion: reduce) { .tags a, .cloth .btn, .cloth .chan { transition: none; } }
+@media (max-width: 23rem) { .cloth .wide { display: none; } .cloth .ruler__seg span { font-size: 0.75rem; } .cloth .ruler__seg b { font-size: 1.125rem; } .cloth .score a { padding-inline: 7px; gap: 6px; } .cloth .score a b { font-size: 2.125rem; } .cloth .score a span { font-size: 0.75rem; } .cloth .facts .big-tel { font-size: 2.25rem; } .cloth .actions > .chan--ico, .cloth .hero .actions .chan--ico { width: 42px; } .cloth .foot__grid a { font-size: 0.875rem; } .cloth .foot__grid a[data-tel] { white-space: nowrap; } }
+@media (prefers-reduced-motion: reduce) { .tags a, .cloth .btn, .cloth .chan, .cloth .side a, .cloth .chips button, .cloth .score a, .cloth .faq summary::after { transition: none; } }

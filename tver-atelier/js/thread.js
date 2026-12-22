@@ -50,19 +50,28 @@
     seed = 7;
     parts.forEach((p) => p.svg.remove()); parts = [];
     const W = document.documentElement.clientWidth, wide = W >= 1100;
-    const box = document.querySelector('.sec > .container').getBoundingClientRect(), pad = parseFloat(getComputedStyle(document.querySelector('.sec > .container')).paddingLeft) || 0;
+    const wrap = document.querySelector('.sec > .container'), box = wrap.getBoundingClientRect(), pad = parseFloat(getComputedStyle(wrap).paddingLeft) || 0;
     const L = Math.max(16, box.left + pad - 46), R = Math.min(W - 16, box.right - pad + 46);
     let x = -14, was = null;                                             /* where the thread left the previous section */
     secs.forEach((s, n0) => {
       const b = s.getBoundingClientRect(), up = was === null ? 0 : Math.min(0, was - b.top), H = b.height, kind = s.dataset.thread, loc = (el) => { const r = el.getBoundingClientRect(); return { l: r.left - b.left, t: r.top - b.top, r: r.right - b.left, b: r.bottom - b.top, w: r.width, h: r.height }; };
       let p = []; was = b.bottom;
-      if (kind === 'hero') {
+      if (kind === 'head') p = curls(-14, wide ? 44 : 30, W + 14, wide ? 38 : 26, Math.max(4, Math.round(W / (wide ? 170 : 92))), wide ? 17 : 10);
+      else if (kind === 'rope') {                                         /* a short line for clothes inside a block */
+        const f = [...s.querySelectorAll('figure')].filter((e) => e.offsetWidth).map(loc), y = f[0].t - f[0].w * 0.302;
+        p = [[-12, y - 12]]; f.forEach((r, i) => { p.push([r.l + r.w / 2, y]); if (f[i + 1]) p.push([(r.r + f[i + 1].l) / 2, y + 6]); }); p.push([b.width + 12, y - 10]);
+      } else if (kind === 'hero') {
         const e0 = spot('eye'), eye = e0 && [e0[0] - b.left, e0[1] - b.top];
         p = wide ? [...curls(-14, 72, W * 0.36, 64, Math.round(W * 0.36 / 118), 25), [W * 0.42, 78], [W * 0.49, 52], [W * 0.56, 34], ...curls(W * 0.5 + (R - W * 0.5) * 0.4, 60, W * 0.5 + (R - W * 0.5) * 0.64, 50, 1, 24), [W * 0.5 + (R - W * 0.5) * 0.83, 66], [R - 18, 44], [R + 6, 150], ...(eye ? [...down(R, 150, eye[1] - 150, 10), [R - 4, eye[1] - 84], [R - 60, eye[1] - 46], [eye[0] + 70, eye[1] - 44], [eye[0] + 16, eye[1] - 26], [eye[0], eye[1]]] : down(R, 150, H, 12))]
           : [...curls(-14, 31, W + 14, 27, Math.max(4, Math.round(W / 92)), 10)];
         x = wide ? R : -14;
       } else if (!wide) {
-        if (kind === 'line') {
+        const row = s.querySelector('.looks');
+        if (kind === 'line' && row.scrollWidth > row.clientWidth + 4) {      /* on a phone the clothes are a row that is moved with a finger, the line moves with them */
+          const f = [...row.querySelectorAll('figure')], y = f[0].offsetTop - f[0].offsetWidth * 0.302, q = [[-14, y - 7]];
+          f.forEach((e, i) => { q.push([e.offsetLeft + e.offsetWidth / 2, y]); if (f[i + 1]) q.push([(e.offsetLeft + e.offsetWidth + f[i + 1].offsetLeft) / 2, y + 5]); }); q.push([row.scrollWidth, y - 7]);
+          parts.extra = [{ s: row, q }];
+        } else if (kind === 'line') {
           const f = [...s.querySelectorAll('.looks figure')].map(loc), rows = [...new Set(f.map((r) => Math.round(r.t)))];
           rows.forEach((t, i) => {
             const row = f.filter((r) => Math.round(r.t) === t), y = t - row[0].w * 0.302, q = [[-14, y - 6]];
@@ -104,7 +113,7 @@
         svg.setAttribute('class', 'thread'); svg.setAttribute('aria-hidden', 'true'); path.setAttribute('d', smooth(q));
         const low = sec.classList.contains('on-brand') ? null : path.cloneNode();                    /* on the light cloth the thread is real, so it has a shadow */
         if (low) { low.setAttribute('class', 'thread__low'); svg.append(low); }
-        svg.append(path); sec.prepend(svg); parts.push({ svg, path, low, sec, len: path.getTotalLength(), last: kind === 'end' }); return path;
+        svg.append(path); if (sec.classList.contains('looks')) svg.style.width = `${sec.scrollWidth}px`; sec.prepend(svg); parts.push({ svg, path, low, sec, len: path.getTotalLength(), last: kind === 'end' }); return path;
       };
       if (p.length > 1) add(s, p);
       (parts.extra || []).forEach((e) => add(e.s, e.q)); parts.extra = null;
@@ -122,7 +131,7 @@
     parts.forEach((p) => {
       if (still) return;
       const r = p.sec.getBoundingClientRect(), k = Math.min(1, Math.max(0, (vh * 0.92 - r.top) / (r.height + vh * 0.12)));
-      const on = p.sec.dataset.thread === 'hero' ? 1 : Math.min(1, k * 1.25);
+      const on = /^he/.test(p.sec.dataset.thread) ? 1 : Math.min(1, k * 1.25);
       [p.path, p.low].forEach((q) => { if (q) { q.style.strokeDasharray = `${p.len} ${p.len}`; q.style.strokeDashoffset = String(p.len * (1 - on)); } });
       if (p.last && needle) needle.style.opacity = on > 0.985 ? '1' : '0';
     });
