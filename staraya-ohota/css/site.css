@@ -78,7 +78,6 @@ a{color:inherit} .nw,a[href^="tel"]{white-space:nowrap}
 .rock2{transform-origin:50% 90%;animation:rock2 .56s steps(1,end) infinite;animation-play-state:paused} .is-run .rock2{animation-play-state:running} @keyframes rock2{0%,100%{transform:rotate(-.7deg)}50%{transform:rotate(.7deg) translateY(-.9%)}}
 .sedlo .cv{min-height:calc(var(--u)*73)}
 .p-sedlo{left:calc(var(--edge)*-1);top:calc(var(--u)*8.5);width:calc(var(--u)*62 + var(--edge));height:calc(var(--u)*56);z-index:1} .p-sedlo img{object-position:50% 40%}
-.t-sedlo{right:calc(var(--u)*-2.4);bottom:calc(var(--u)*3);transform:rotate(-3deg)}
 .f-tam{width:calc(var(--u)*9);left:calc(var(--u)*25);top:calc(var(--u)*18.6);z-index:2}
 .sedlo__txt{position:relative;z-index:5;margin-left:calc(var(--u)*67);width:calc(var(--u)*30);padding-top:calc(var(--u)*17)} .sedlo__txt .lead{margin-top:1.3rem}
 .nod{transform-origin:50% 100%;animation:nod 4.6s ease-in-out infinite alternate} .f-vavilon .nod,.f-k-vav .nod{transform-origin:100% 70%;animation-duration:5.4s} .f-pozemka .nod,.f-k-poz .nod{transform-origin:100% 40%;animation-duration:4.1s;animation-direction:alternate-reverse} @keyframes nod{from{transform:rotate(-.9deg)}to{transform:rotate(1.1deg)}}
@@ -168,8 +167,8 @@ a{color:inherit} .nw,a[href^="tel"]{white-space:nowrap}
 .hero__acts{margin-top:.7rem;gap:.35rem 1.35rem} .hero__acts .btn{width:100%}
 .f-rider{width:calc(var(--rh)/1.0613);right:1vw;top:var(--rt);bottom:auto} .f-lavr{width:calc(var(--rh)*.76);right:-15vw;top:calc(var(--rt) - 1vw);bottom:auto}
 .f-ground{width:190vw;left:-62vw;top:calc(var(--rt) + var(--rh) - 49vw);bottom:auto} .f-borzye{width:76vw;left:auto;right:1vw;top:calc(var(--rt) + var(--rh) - 30vw);bottom:auto} .f-zayac{width:19vw;left:2vw;top:calc(var(--rt) + var(--rh) - 12vw);bottom:auto} .f-trava{display:none}
-.sedlo{margin-top:9vw} .p-sedlo{position:relative;left:0;top:0;width:100%;height:109vw} .t-sedlo{right:var(--gut);bottom:-4vw} .f-tam{width:18vw;left:38vw;top:22vw}
-.sedlo__txt{margin:0;width:auto;padding:11vw var(--gut) 0} .sedlo__txt .lead{margin-top:.9rem}
+.sedlo{margin-top:9vw} .p-sedlo{position:relative;left:0;top:0;width:100%;height:109vw} .f-tam{width:18vw;left:38vw;top:22vw}
+.sedlo__txt{margin:0;width:auto;padding:7vw var(--gut) 0} .sedlo__txt .lead{margin-top:.9rem}
 .urok{margin-top:17vw} .p-urok{position:relative;right:0;width:100%;height:76vw} .t-urok{left:var(--gut);bottom:-4vw} .f-dub{width:58vw;right:-16vw;top:-10vw}
 .urok__txt{width:auto;padding:11vw var(--gut) 0} .urok__txt .lead{margin-top:.9rem}
 .dvor .cv{padding-top:14vw}
