@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кабинет мастера | Ателье Ирины Герасимовой</title>
+<meta name="description" content="Пример кабинета: заявки, цены, тексты и фото сайта.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#005552">
+<meta property="og:title" content="Кабинет мастера | Ателье Ирины Герасимовой">
+<meta property="og:description" content="Пример кабинета: заявки, цены, тексты и фото сайта.">
+<meta property="og:image" content="https://aleksatearinity-debug.github.io/ceiling-sites-demo/tver-atelier/assets/img/og-atelier.jpg">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preload" href="assets/fonts/oranienbaum-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="css/site.css?v=97a330ff"><link rel="stylesheet" href="css/kabinet.css?v=97a330ff">
+</head>
+<body data-page="kabinet.html">
+<a class="skip" href="#main">К содержанию</a>
+<aside class="kab-demo" aria-label="Пример">Пример кабинета, изменения видны только на этом устройстве</aside>
+<header class="kab-top">
+  <div class="kab-top__in">
+    <a class="brand" href="index.html" aria-label="Ателье Ирины Герасимовой, открыть сайт">
+      <img class="mark" src="assets/img/mark.png" width="44" height="44" alt="">
+      <span class="brand__name">Кабинет мастера</span>
+    </a>
+    <div class="kab-tabs" role="tablist" aria-label="Разделы кабинета"><button type="button" role="tab" id="t-zayavki" aria-controls="zayavki" aria-selected="true" data-tab="zayavki">Заявки<span class="kab-n" data-new hidden></span></button><button type="button" role="tab" id="t-ceny" aria-controls="ceny" aria-selected="false" data-tab="ceny">Цены</button><button type="button" role="tab" id="t-teksty" aria-controls="teksty" aria-selected="false" data-tab="teksty">Тексты</button><button type="button" role="tab" id="t-foto" aria-controls="foto" aria-selected="false" data-tab="foto">Фото</button></div>
+    <a class="kab-site" href="index.html" target="_blank" aria-label="Открыть сайт"><svg class="kab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span>Открыть сайт</span></a>
+    <button class="btn kab-save" type="button" data-save disabled>Сохранить</button>
+  </div>
+  <p class="kab-note" role="status" data-note hidden></p>
+</header>
+<main id="main" class="kab-main">
+  <div class="kab-edit">
+    <section id="zayavki" role="tabpanel" aria-labelledby="t-zayavki"></section>
+    <section id="ceny" role="tabpanel" aria-labelledby="t-ceny" hidden></section>
+    <section id="teksty" role="tabpanel" aria-labelledby="t-teksty" hidden></section>
+    <section id="foto" role="tabpanel" aria-labelledby="t-foto" hidden></section>
+    <div class="kab-end" data-end hidden><button class="btn" type="button" data-save disabled>Сохранить</button><button class="chan" type="button" data-reset>Вернуть как было</button></div>
+  </div>
+  <aside class="kab-view" data-view hidden aria-label="Как это выглядит на сайте"><p>Так сайт выглядит на телефоне</p><iframe title="Сайт ателье" data-src="index.html"></iframe></aside>
+</main>
+<noscript><p class="kab-noscript">Чтобы открыть кабинет, включите JavaScript в браузере.</p></noscript>
+<dialog class="kab-dlg" id="dlg"></dialog>
+<script src="js/store.js?v=97a330ff"></script><script src="js/content.js?v=97a330ff"></script><script src="js/kabinet.js?v=97a330ff"></script>
+</body>
+</html>
