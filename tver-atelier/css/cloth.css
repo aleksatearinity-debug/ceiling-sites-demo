@@ -239,6 +239,13 @@
 .cloth .pstrip figure { position: relative; z-index: 1; }
 .cloth .pstrip figure::before { content: ""; position: absolute; z-index: 1; left: -7%; right: -7%; top: 0; translate: 0 -70%; aspect-ratio: 2 / 1; pointer-events: none; background: url("../assets/obj/hanger.webp") center / contain no-repeat; }
 .cloth .pphoto figcaption { margin-top: 18px; }
+/* a tablet or a narrow window: the photo stands beside its prices instead of being blown up to the whole width */
+@media (min-width: 36rem) and (max-width: 60rem) {
+  .cloth .pgrid { grid-template-columns: minmax(0, 1fr) clamp(13.5rem, 37vw, 21rem); gap: var(--space-xl) clamp(26px, 4.4vw, 48px); }
+  .cloth .pgrid--even { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cloth .pphoto--more { display: block; }
+}
+.cloth .actions--under { margin-top: 34px; }
 /* a question opens with a sewing button: its thread is a plus, turned it is a cross */
 .cloth .faq summary { padding-right: 2px; }
 .cloth .faq summary::after { content: ""; flex: none; width: 46px; height: 46px; background: url("../assets/obj/knob.webp") center / 74px 74px no-repeat; transition: rotate var(--dur-long) var(--ease-out); }
@@ -346,6 +353,7 @@
   /* services: four short lines, the whole line opens its prices */
   .cloth .sec { padding-block: 62px var(--sec); }
   .cloth .sec--first { padding-top: 70px; }
+  .cloth main > :is(.sec:last-child, .sec--odd) { padding-bottom: calc(var(--sec) + 32px); }   /* the zip covers 34 px of the last section */
   .cloth .board { gap: 0; border-top: 1px solid var(--color-rule); }
   .cloth .board__col { position: relative; display: grid; grid-template-columns: 74px minmax(0, 1fr) 12px; gap: 1px 14px; align-items: end; padding: 9px 2px 9px 0; border-bottom: 1px solid var(--color-rule); }
   .cloth .board__pic { grid-row: 1 / span 2; aspect-ratio: 1; margin: 0; }
@@ -364,7 +372,7 @@
   .cloth .trio { gap: var(--space-lg); padding-top: 52px; margin-top: -22px; }
   .cloth .tcard { rotate: none !important; }
   .cloth .trio + .more { margin-top: 26px; }
-  .cloth .looks { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 41%; gap: 14px; margin-inline: calc(var(--gutter) * -1); padding: 66px var(--gutter) 0; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter); overscroll-behavior-x: contain; scrollbar-width: none; position: relative; }
+  .cloth .looks { --look: min((100vw - 2 * var(--gutter)) * 0.41, 190px); grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: var(--look); gap: 14px; margin-inline: calc(var(--gutter) * -1); padding: calc(var(--look) * 0.4 + 22px) var(--gutter) 0; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter); overscroll-behavior-x: contain; scrollbar-width: none; position: relative; }
   .cloth .looks::-webkit-scrollbar { display: none; } .cloth .looks figure { scroll-snap-align: start; }
   .looks__lady { display: none; }
   .cloth .more--row { gap: 18px; }
@@ -418,7 +426,7 @@
   .cloth .side a::after, .cloth .chips button::after { inset: -5px; border-width: 15px; }
   .cloth :is(.side a, .chips button):is(:active, .is-down), .cloth .side a.is-here, .cloth .chips button[aria-pressed="true"] { --up: 0px; translate: 0 3px; }
   .cloth .side { margin-bottom: 26px; }
-  .cloth .pphoto .slide { aspect-ratio: 1 / 1.12; } .cloth .pphoto .tile--fur { aspect-ratio: 1 / 0.92; }
+  .cloth .pphoto .tile--fur { aspect-ratio: 1 / 0.92; }
   .cloth .pblock { padding-bottom: 48px; margin-bottom: 50px; } .cloth .pblock h2 { font-size: clamp(2.5rem, 11.6vw, 3.125rem); }
   .cloth .ptable caption { font-size: 1.9375rem; }
   .cloth .three { padding: 28px 30px 30px; }
@@ -438,5 +446,12 @@
 }
 
 /* the narrowest phones */
+/* between a phone and a tablet there is room for three in a row */
+@media (min-width: 36rem) and (max-width: 44rem) {
+  .cloth .three { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 32px 26px 32px 30px; }
+  .cloth .three > div { padding: 0 10px 0 0; } .cloth .three > div + div { padding: 0 6px 0 16px; border-top: 0; border-left: 2px dashed color-mix(in oklab, var(--color-ink) 38%, transparent); }
+  .cloth .three b { font-size: clamp(2.125rem, 6.1vw, 2.75rem); }
+  .cloth .pstrip { grid-template-columns: repeat(3, minmax(0, 1fr)); } .cloth .pstrip figure:nth-child(3) { display: block; }
+}
 @media (max-width: 23rem) { .cloth .wide { display: none; } .cloth .ruler__seg span { font-size: 0.75rem; } .cloth .ruler__seg b { font-size: 1.125rem; } .cloth .score a { padding-inline: 7px; gap: 6px; } .cloth .score a b { font-size: 2.125rem; } .cloth .score a span { font-size: 0.75rem; } .cloth .facts .big-tel { font-size: 2.25rem; } .cloth .actions > .chan--ico, .cloth .hero .actions .chan--ico { width: 42px; } .cloth .foot__grid a { font-size: 0.875rem; } .cloth .foot__grid a[data-tel] { white-space: nowrap; } }
 @media (prefers-reduced-motion: reduce) { .tags a, .cloth .btn, .cloth .chan, .cloth .side a, .cloth .chips button, .cloth .score a, .cloth .faq summary::after { transition: none; } }

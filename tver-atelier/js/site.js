@@ -51,7 +51,7 @@
   /* ---------- before / after ---------- */
   document.querySelectorAll('[data-slide]').forEach((s) => {
     const r = s.querySelector('input');
-    const upd = () => s.style.setProperty('--pos', `${r.value}%`);
+    const upd = () => { s.style.setProperty('--pos', `${r.value}%`); s.style.setProperty('--p', r.value); };
     r.addEventListener('input', upd); upd();
   });
 

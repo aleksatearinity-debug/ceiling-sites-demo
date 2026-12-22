@@ -1,5 +1,5 @@
-@import url("./tokens.css?v=164f1716");
-@import url("./base.css?v=164f1716");
+@import url("./tokens.css?v=4b8e3d3e");
+@import url("./base.css?v=4b8e3d3e");
 
 /* pages change with a short fade and the header stays put */
 @view-transition { navigation: auto; }
@@ -318,19 +318,20 @@ html.menu-open { overflow: hidden; }   /* on the page itself, not on body: other
 @media (max-width: 40rem) { .three b { font-size: 2.5rem; } .three { grid-template-columns: minmax(0, 1fr); } .three > div, .three > div + div { padding: var(--space-md) 0; border-left: 0; } .three > div + div { border-top: 1px solid var(--color-rule); } }
 
 /* slider */
-.slide { position: relative; overflow: hidden; aspect-ratio: 880 / 1354; background: var(--color-paper-2); touch-action: pan-y; user-select: none; }
+.slide { container-type: inline-size; position: relative; overflow: hidden; aspect-ratio: 880 / 986; background: var(--color-paper-2); touch-action: pan-y; user-select: none; }
 .slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 .slide .slide__after { clip-path: inset(0 0 0 var(--pos)); }
 .slide__line { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: var(--color-paper); pointer-events: none; }
-.slide__knob { position: absolute; top: 50%; left: var(--pos); width: 48px; height: 48px; margin: calc(-1 * var(--space-lg)) 0 0 calc(-1 * var(--space-lg)); border-radius: 50%; background: var(--color-paper); color: var(--color-ink); display: grid; place-items: center; pointer-events: none; box-shadow: 0 2px 10px color-mix(in oklab, var(--color-ink) 25%, transparent); }
+.slide__knob { position: absolute; top: 74%; left: var(--pos); width: 48px; height: 48px; margin: calc(-1 * var(--space-lg)) 0 0 calc(-1 * var(--space-lg)); border-radius: 50%; background: var(--color-paper); color: var(--color-ink); display: grid; place-items: center; pointer-events: none; box-shadow: 0 2px 10px color-mix(in oklab, var(--color-ink) 25%, transparent); }
 .slide__knob svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; }
 .slide input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; cursor: ew-resize; }
 .js .slide input { opacity: 0; }
 html:not(.js) .slide input, html:not(.js) .slide__knob { display: none; }
 .slide input:focus-visible ~ .slide__knob { outline: 2px solid var(--color-focus); outline-offset: 3px; }
-.slide__tag { position: absolute; top: 12px; padding: var(--space-2xs) var(--space-sm); font-size: var(--text-xs); font-weight: 600; border-radius: var(--radius-btn); pointer-events: none; }
-.slide__tag--b { left: 12px; background: var(--color-paper); color: var(--color-ink); }
-.slide__tag--a { right: 12px; background: var(--color-brand); color: var(--color-on-brand); }
+.slide__tag { position: absolute; z-index: 1; top: 12px; padding: var(--space-2xs) var(--space-sm); font-size: var(--text-xs); font-weight: 600; border-radius: var(--radius-btn); pointer-events: none; }
+.slide__tag--b { left: 12px; opacity: calc((var(--p) - 16) / 8); background: var(--color-paper); color: var(--color-ink); }
+.slide__tag--a { right: 12px; opacity: calc((86 - var(--p)) / 6); background: var(--color-brand); color: var(--color-on-brand); }
+@container (max-width: 21rem) { .slide__tag { top: 9px; padding: 3px 7px; font-size: 0.75rem; } .slide__tag--b { left: 9px; } .slide__tag--a { right: 6px; } }
 
 /* works page */
 .chips { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-bottom: var(--space-xl); }
