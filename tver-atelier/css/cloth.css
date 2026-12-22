@@ -68,7 +68,7 @@
 .cloth .hero h1 { font-size: 4.5rem; font-size: min(100cqi / 4.98, 7.375rem); line-height: 0.88; max-width: none; }
 .cloth .hero__photo { z-index: 1; min-height: 0; aspect-ratio: 1.04 / 1; rotate: 1.5deg; background: none; }
 .cloth .hero__photo .sewn { position: absolute; inset: 0; --stitch: 26px; }
-.cloth .hero__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 42% 50%; }
+.cloth .hero__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .cloth .ledger b { font: 600 1.1875rem/1 var(--font-body); }
 .cloth .hero .ink { color: var(--chalk); }
 /* the shears are chalk on the green and steel where they lie on the photo */
@@ -331,10 +331,10 @@
   .cloth .chan--ico span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
   /* first screen */
-  .cloth .hero { gap: 18px; padding: 38px var(--gutter) 146px; }
+  .cloth .hero { gap: 18px; padding: 42px var(--gutter) 146px; }
   .cloth .hero__photo { rotate: 1.2deg; }
   .cloth .hero__photo .sewn { --stitch: 19px; }
-  .hero__photo { --shears: 184px; --sx: calc(100% - 172px); --sy: calc(100% - 86px); }
+  .hero__photo { --shears: 148px; --sx: -36px; --sy: -27px; }
   .hero__photo .ink--pins { display: none; }
   .cloth .hero__panel { gap: 15px; }
   .cloth .hero__sub { font-size: 1.0625rem; line-height: 1.45; }
@@ -446,6 +446,19 @@
 }
 
 /* the narrowest phones */
+/* a tablet or a narrow window: words and the photo side by side, so the title and the button are on the first screen */
+@media (min-width: 36rem) and (max-width: 60rem) {
+  .cloth .hero { grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr); align-items: start; gap: clamp(26px, 4.6vw, 46px); padding: 58px var(--gutter) 150px; }
+  .cloth .hero__photo { order: 0; margin-top: 8px; aspect-ratio: 0.74; }
+  .cloth .hero .actions { gap: 18px clamp(9px, 1.9vw, 16px); }
+  .hero__photo { --shears: clamp(170px, 27vw, 250px); --sx: calc(100% - var(--shears) * 0.8); --sy: calc(100% - var(--shears) * 0.4); }
+  .hero__photo .ink--pins { display: none; }
+}
+@media (min-width: 44.01rem) and (max-width: 60rem) {   /* one row beside the photo: the messengers show only their marks */
+  .cloth .hero .actions > :is(.btn, .chan) { --up: 4px; min-height: 52px; padding-inline: 18px; font-size: 1.5625rem; }
+  .cloth .hero .actions .chan--ico { width: 56px; padding-inline: 0; }
+  .cloth .hero .actions .chan--ico span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
 /* between a phone and a tablet there is room for three in a row */
 @media (min-width: 36rem) and (max-width: 44rem) {
   .cloth .three { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 32px 26px 32px 30px; }
