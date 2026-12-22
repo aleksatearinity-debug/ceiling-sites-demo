@@ -13,7 +13,7 @@
       const near = c.y < scrollY + vh * 1.3 && c.y + c.h > scrollY - vh * .3; if (!near && c.p !== null) return;
       const t = c.hero ? Math.min(1, scrollY / (vh * .9)) : Math.min(1, Math.max(0, (scrollY + vh - c.y) / (vh + c.h)));
       c.p = c.p === null ? t : c.p + (t - c.p) * .16; if (Math.abs(t - c.p) > .0008) live = true; else c.p = t;
-      const [x0, x1, y0, y1, a0, a1] = c.r, m = (a, b) => a + (b - a) * c.p, side = innerWidth > 1000 ? 1 : .5; c.el.style.transform = `translate3d(${(m(x0, x1) * u * side).toFixed(2)}px,${(m(y0, y1) * u).toFixed(2)}px,0) rotate(${m(a0, a1).toFixed(2)}deg)`;
+      const [x0, x1, y0, y1, a0, a1] = c.r, m = (a, b) => a + (b - a) * c.p, side = innerWidth > 1000 ? 1 : c.hero ? 0 : .4; c.el.style.transform = `translate3d(${(m(x0, x1) * u * side).toFixed(2)}px,${(m(y0, y1) * u).toFixed(2)}px,0) rotate(${m(a0, a1).toFixed(2)}deg)`;
     });
     if (live) { root.classList.add('is-run'); clearTimeout(stop); stop = setTimeout(() => root.classList.remove('is-run'), 160); raf = requestAnimationFrame(frame); }
   };
