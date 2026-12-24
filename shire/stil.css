@@ -178,7 +178,7 @@ img,figure,tr,li,dl>div,h1,h2,h3,.bum,.za-da{break-inside:avoid}h1,h2,h3{break-a
 @media print and (max-width:760px){.foot .sh{background:none!important;color:var(--vish)!important}}
 html:has(#menu[open]){overflow:hidden}
 .law p{text-wrap:wrap}
-@media (max-width:760px){.foot .sh,.vyv .s3{white-space:normal}.foot .s1{white-space:nowrap;font-size:min(31px,calc((100vw - 32px)/9.8))}}
+@media (max-width:760px){.vyv .s3{letter-spacing:-.015em}.foot .sh,.vyv .s3{white-space:normal}.foot .s1{white-space:nowrap;font-size:min(31px,calc((100vw - 32px)/9.8))}}
 @media (min-width:1900px){.kres .k{height:max(44vw,min(56.25vw,calc(var(--vh) - var(--head))))}}
 @media (max-width:760px){#zh .p{margin-left:auto}.js #zh>li>a::after{content:"";flex:none;width:9px;height:9px;margin:-6px 2px 0 1px;border:solid var(--vish);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .2s}.js #zh [aria-current]::after{margin-top:6px;border-color:var(--ink);transform:rotate(225deg)}}
 @media (min-width:375px) and (max-width:760px){.nm b{font-size:16px}.nm i{font-size:15px}}
