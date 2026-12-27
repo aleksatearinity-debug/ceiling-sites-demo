@@ -235,7 +235,7 @@ html{scroll-padding-top:76px}
 .hero .btn:hover{background:var(--rust)}
 .hero a:not(.btn):hover{color:var(--rust)}
 .hero :focus-visible{outline-color:var(--ink)}
-.hero-p{order:-1;position:relative;inset:auto;display:block;height:clamp(74vw,100svh - 356px,111vw);overflow:hidden}
+.hero-p{order:-1;position:relative;inset:auto;display:block;height:clamp(84vw,100svh - 356px,111vw);overflow:hidden}
 .hero-p img{height:auto}
 .hero-t{max-width:none;padding:18px var(--m) 0}
 .hero h1{font-size:clamp(2.6rem,15.4vw,7rem);line-height:.93}
@@ -302,6 +302,9 @@ summary{font-size:1.3125rem}
 @media (max-width:360px){
 .top{gap:4px}
 .js .home:not(.past) .quick{gap:14px;font-size:1rem}
+.hero-t{padding-top:12px}
+.hero .lead{font-size:1.1875rem;margin:.72em 0 .75em}
+.near{font-size:clamp(.94rem,5.3vw,1rem);margin-top:10px}
 .name{font-size:1.0625rem;white-space:normal}
 .btn.sm{padding-inline:10px}
 }
