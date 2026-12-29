@@ -117,7 +117,7 @@ strong{font-weight:680}
 }
 .hero.is-temno{--la:0;--lb:0;--lc:0;animation:none}
 .hero__txt{padding:calc(var(--top) + clamp(8px,3.2vh,38px)) var(--pad) 26px}
-.hero__txt p{margin-top:18px;max-width:31em;font-size:21px;line-height:1.38}
+.hero__txt p{margin-top:18px;max-width:31em;font-size:21px;line-height:1.38;text-shadow:0 0 14px #0b1330cc,0 1px 4px #0b133080}
 .hero .nochi{padding:0 var(--pad) clamp(18px,3.2vh,32px)}
 
 .nochi{--w:clamp(66px,5.12vw,92px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px clamp(20px,2.6vw,44px);align-items:end}
@@ -540,6 +540,15 @@ strong{font-weight:680}
   .hero .nochi__ot{display:none}
   .hero .okno{height:80px}
   .hero .nochi{padding-bottom:14px;gap:8px}
+}
+@media (max-width:760px) and (orientation:portrait) and (max-height:620px){
+  .hero{min-height:576px}
+  .hero h1{font-size:40px}
+  .hero__txt p{margin-top:8px}
+  .hero__x{display:none}
+  .hero .okno{height:72px}
+  .hero .nochi{gap:7px;padding-bottom:10px}
+  .hero:not(.is-svoe) .lamp{--w:max(100cqw,124cqh)}
 }
 @media (min-width:561px) and (max-width:980px) and (max-height:560px){
   .hero{min-height:500px}
