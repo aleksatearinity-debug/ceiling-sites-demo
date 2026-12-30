@@ -3,26 +3,24 @@ const burger=$('.burger'),nav=$('#nav');
 burger.addEventListener('click',()=>{const o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
 const cover=$('.mapcover');
 if(cover)cover.addEventListener('click',()=>cover.remove());
-$$('.tabs button').forEach(b=>b.addEventListener('click',()=>{
-$$('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
-$$('.stage figure').forEach(f=>f.hidden=f.dataset.v!==b.dataset.v);
-}));
-const lb=$('.lb');
-if(lb){
-const big=$('img',lb);
-$$('.shot').forEach(s=>s.addEventListener('click',()=>{const i=$('img',s);big.src=i.getAttribute('src');big.alt=i.alt;lb.hidden=false;$('button',lb).focus()}));
-lb.addEventListener('click',e=>{if(e.target!==big)lb.hidden=true});
-addEventListener('keydown',e=>{if(e.key==='Escape')lb.hidden=true});
+$$('#nav a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');burger.setAttribute('aria-expanded',false)}));
+const lb=$('.lb'),shots=$$('.shot');
+if(shots.length){
+const big=$('img',lb),cap=$('p',lb);let at=0;
+const show=n=>{at=(n+shots.length)%shots.length;const i=$('img',shots[at]);big.src=i.getAttribute('src');big.alt=i.alt;cap.textContent=shots[at].nextElementSibling.textContent};
+const shut=()=>{lb.hidden=true;shots[at].focus({preventScroll:true})};
+shots.forEach((s,n)=>s.addEventListener('click',()=>{show(n);lb.hidden=false;$('.lx',lb).focus()}));
+$('.lp',lb).addEventListener('click',()=>show(at-1));
+$('.ln',lb).addEventListener('click',()=>show(at+1));
+$('.lx',lb).addEventListener('click',shut);
+lb.addEventListener('click',e=>{if(e.target===lb)shut()});
+let x0=0;lb.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)show(at+(d<0?1:-1))});
+addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')shut();if(e.key==='ArrowLeft')show(at-1);if(e.key==='ArrowRight')show(at+1)});
 }
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const parse=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');return m?new Date(+m[1],m[2]-1,+m[3]):null};
 const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
-const quick=$('.quick');
-if(quick){
-const f=quick.elements.from,t=quick.elements.to;
-const today=new Date();f.min=iso(add(today,1));t.min=iso(add(today,2));
-f.addEventListener('change',()=>{const d=parse(f.value);if(d){t.min=iso(add(d,1));if(t.value&&t.value<=f.value)t.value=''}});
-}
 const months=$('.months');
 if(months){
 const form=$('#order'),err=$('.err',form);
@@ -34,25 +32,17 @@ const busy=d=>{const s=iso(d);return busyRanges.some(([a,b])=>s>=a&&s<b)};
 const ny=d=>{const m=d.getMonth(),n=d.getDate();return(m===11&&n>=30)||(m===0&&n<=8)};
 const clearBetween=(a,b)=>{for(let d=a;d<b;d=add(d,1))if(busy(d))return false;return true};
 let from=null,to=null;
-const q=new URLSearchParams(location.search);
-const qf=parse(q.get('from')),qt=parse(q.get('to'));
 const first=new Date(today.getFullYear(),today.getMonth(),1);
 let view=new Date(first);
 if(add(today,3).getMonth()!==today.getMonth())view=new Date(today.getFullYear(),today.getMonth()+1,1);
-if(qf&&qf>today){
-view=new Date(qf.getFullYear(),qf.getMonth(),1);
-if(!busy(qf)){from=qf;if(qt&&qt>qf&&clearBetween(qf,qt))to=qt}
-else err.textContent='Этот день занят, выберите другой';
-if(from&&qt&&!to)err.textContent='Внутри этих дат есть занятые дни, выберите другие';
-}
-if(q.get('g'))form.elements.g.value=q.get('g');
-if(q.get('banya'))form.elements.banya.checked=true;
 const nights=n=>{const a=n%10,b=n%100;return a===1&&b!==11?'ночь':a>=2&&a<=4&&(b<12||b>14)?'ночи':'ночей'};
 const say=d=>`${d.getDate()} ${gen[d.getMonth()]}`;
 const money=n=>n.toLocaleString('ru-RU');
+const send=$('[type=submit]',form);
 function summary(){
+send.textContent=from&&to?`Отправить заявку на ${from.getMonth()===to.getMonth()?from.getDate():say(from)}–${say(to)}`:'Отправить заявку';
 const dates=$('.sum .dates'),total=$('.sum .total');
-if(!from){dates.textContent='Даты пока не выбраны';total.textContent='9 000–13 000 ₽ за сутки';return}
+if(!from){dates.textContent='Даты пока не выбраны';total.textContent='Отметьте в календаре заезд и выезд';return}
 if(!to){dates.textContent=`Заезд ${say(from)}`;total.textContent='Теперь отметьте день выезда';return}
 const n=Math.round((to-from)/864e5);
 let hol=false;for(let d=from;d<to;d=add(d,1))if(ny(d))hol=true;

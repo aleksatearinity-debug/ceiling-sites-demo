@@ -21,25 +21,25 @@
 <body>
 <header class="top">
 <a class="brand" href="index.html"><img src="img/mark.svg" width="272" height="220" alt="Воробьиное гнездо, КижиБлиже"><span>Воробьиное гнездо</span></a>
-<nav id="nav"><a href="index.html">Главная</a><a href="dom.html">Дом и баня</a><a href="progulki.html">Прогулки</a><a href="bron.html">Даты и бронь</a></nav>
-<a class="tel" href="tel:+79062074613">8 906 207-46-13</a>
+<nav id="nav"><a href="index.html">Главная</a><a href="index.html#dom">Дом</a><a href="index.html#bereg">Берег и баня</a><a href="index.html#doroga">Как добраться</a><a href="progulki.html">Прогулки</a><a href="index.html#bron">Цены и даты</a></nav>
+<a class="tel" href="tel:+79062074613">8 906 207-46-13</a>
+<a class="btn small" href="index.html#bron">Забронировать</a>
 <button class="burger" type="button" aria-controls="nav" aria-expanded="false">Меню</button>
 </header>
 <main>
 <section class="text">
 <h1>Персональные данные</h1>
-<p>Оставляя заявку, вы передаёте имя и номер телефона Воробьеву Ивану Сергеевичу (ИНН 100116704376). Они нужны только для того, чтобы связаться с вами и оформить бронь.</p>
-<p>Данные не передаются посторонним и не используются для рассылок. Чтобы их удалить, позвоните по номеру <a href="tel:+79062074613">8 906 207-46-13</a> или <a href="https://vk.me/sparrowsnest_guesthouse">напишите в ВК</a>.</p>
+<p>Оставляя заявку, вы передаёте имя и номер телефона Воробьеву Ивану Сергеевичу (ИНН 100116704376). Они нужны только для того, чтобы связаться с вами и оформить бронь.</p>
+<p>Данные не передаются посторонним и не используются для рассылок. Чтобы их удалить, позвоните по номеру <a href="tel:+79062074613">8 906 207-46-13</a> или <a href="https://vk.me/sparrowsnest_guesthouse">напишите во ВКонтакте</a>.</p>
 </section>
 </main>
 <footer>
-<div class="map"><iframe src="https://yandex.ru/map-widget/v1/?ll=35.249681%2C62.054582&z=11&pt=35.249681%2C62.054582%2Cpm2rdm" title="Воробьиное гнездо на карте" loading="lazy"></iframe><button type="button" class="mapcover" aria-label="Включить управление картой"></button></div>
 <div class="foot">
 <img src="img/logo-full-w.svg" width="272" height="347" alt="КижиБлиже, Воробьиное гнездо">
 <div>
 <p class="fname">Воробьиное гнездо</p>
 <p>Республика Карелия, Медвежьегорский округ,<br>деревня Воробьи, 10А</p>
-<p><a href="tel:+79062074613">8 906 207-46-13</a><br><a href="https://vk.me/sparrowsnest_guesthouse">Написать в ВК</a><br><a href="https://vk.ru/sparrowsnest_guesthouse">Наша группа ВК</a></p>
+<p><a href="tel:+79062074613">8 906 207-46-13</a><br><a class="vk" href="https://vk.me/sparrowsnest_guesthouse"><img src="img/vk.svg" width="20" height="20" alt="">Написать во ВКонтакте</a><br><a href="https://vk.ru/sparrowsnest_guesthouse">Группа с новостями</a></p>
 </div>
 <div class="legal">
 <p>Воробьев Иван Сергеевич<br>ИНН 100116704376</p>
@@ -47,6 +47,7 @@
 </div>
 </div>
 </footer>
+<div class="lb" hidden><img alt=""><p></p><button type="button" class="lp" aria-label="Предыдущее фото">←</button><button type="button" class="ln" aria-label="Следующее фото">→</button><button type="button" class="lx">Закрыть</button></div>
 <script src="app.js" defer></script>
 </body>
 </html>

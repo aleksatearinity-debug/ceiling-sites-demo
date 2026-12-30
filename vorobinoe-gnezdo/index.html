@@ -21,74 +21,110 @@
 <body>
 <header class="top">
 <a class="brand" href="index.html"><img src="img/mark.svg" width="272" height="220" alt="Воробьиное гнездо, КижиБлиже"><span>Воробьиное гнездо</span></a>
-<nav id="nav"><a href="index.html" aria-current=page>Главная</a><a href="dom.html">Дом и баня</a><a href="progulki.html">Прогулки</a><a href="bron.html">Даты и бронь</a></nav>
-<a class="tel" href="tel:+79062074613">8 906 207-46-13</a>
+<nav id="nav"><a href="index.html" aria-current=page>Главная</a><a href="index.html#dom">Дом</a><a href="index.html#bereg">Берег и баня</a><a href="index.html#doroga">Как добраться</a><a href="progulki.html">Прогулки</a><a href="index.html#bron">Цены и даты</a></nav>
+<a class="tel" href="tel:+79062074613">8 906 207-46-13</a>
+<a class="btn small" href="index.html#bron">Забронировать</a>
 <button class="burger" type="button" aria-controls="nav" aria-expanded="false">Меню</button>
 </header>
 <main>
-<section class="hero">
-<img src="img/zakat-1280.webp" srcset="img/zakat-480.webp 480w, img/zakat-960.webp 960w, img/zakat-1280.webp 1280w" sizes="100vw" width="1280" height="960" alt="Закат над Онежским озером, на горизонте церкви Кижей" fetchpriority="high" style="object-position:40% 62%">
+<section class="first">
+<div class="p1"><img src="img/zakat-1280.webp" srcset="img/zakat-480.webp 480w, img/zakat-960.webp 960w, img/zakat-1280.webp 1280w" sizes="(max-width:760px) 100vw, 62vw" width="1280" height="960" alt="Закат над Онежским озером, на горизонте церкви Кижей" fetchpriority="high" style="object-position:45% 58%"></div>
+<div class="p2"><img src="img/veranda-dom-1200.webp" srcset="img/veranda-dom-480.webp 480w, img/veranda-dom-960.webp 960w, img/veranda-dom-1200.webp 1200w" sizes="(max-width:760px) 100vw, 38vw" width="1200" height="1600" alt="Дом с крытой верандой на берегу" fetchpriority="high" style="object-position:50% 38%"></div>
+<div class="hello">
 <h1>Гостевой дом напротив Кижей</h1>
-<div class="nest" aria-hidden="true"><svg viewBox="0 0 1440 160" preserveAspectRatio="none"><path fill="#fff" d="M0 0C360 150 1080 150 1440 0V160H0Z"/><g fill="#6f3a35"><path d="M-20 0C360 172 1080 172 1460 -8C1080 150 360 150 -20 0Z"/><path d="M90 30C420 196 1000 162 1390 6C1000 178 420 210 90 30Z"/><path d="M250 70C560 178 920 180 1280 40C920 196 560 192 250 70Z"/></g></svg><img src="img/sparrow-w.svg" alt=""></div>
-</section>
-<div class="intro"><p class="lead">Дом на берегу Онежского озера в деревне Воробьи. Сдаётся целиком, до 8 гостей, 9 000–13 000 ₽ за сутки</p></div>
-<section class="house">
-<a class="pic out" href="dom.html"><img src="img/veranda-dom-1200.webp" srcset="img/veranda-dom-480.webp 480w, img/veranda-dom-960.webp 960w, img/veranda-dom-1200.webp 1200w" sizes="(max-width:760px) 100vw, 50vw" width="1200" height="1600" alt="Дом с крытой верандой на зелёном берегу" loading="lazy" style="object-position:35% 40%"></a>
-<a class="pic in" href="dom.html"><img src="img/komnata-1202.webp" srcset="img/komnata-480.webp 480w, img/komnata-960.webp 960w, img/komnata-1202.webp 1202w" sizes="(max-width:760px) 100vw, 50vw" width="1202" height="1600" alt="Кухня-гостиная с гирляндой ламп и лестницей в мансарду" loading="lazy"></a>
-<div class="say">
-<h2>Дом на 6–8 гостей</h2>
-<p>Две комнаты с двуспальными кроватями внизу и ещё два двуспальных места в мансарде. Удобнее всего вшестером, максимум восемь человек.</p>
-<p><a class="btn" href="dom.html">Посмотреть дом</a></p>
+<p>Деревянный дом на берегу Онежского озера, в деревне Воробьи. Сдаём целиком, до 8 гостей. 9 000–13 000 ₽ за сутки.</p>
+<a class="btn" href="#bron">Выбрать даты</a>
 </div>
 </section>
-<section class="way">
+
+<section class="room" id="dom">
+<div class="txt">
+<h2>Дом</h2>
+<p>Весь дом ваш, других гостей в нём не будет. Удобнее всего вшестером, максимум восемь человек.</p>
+</div>
+<div class="photos">
+<figure class="big"><button type="button" class="shot"><img src="img/komnata-1202.webp" srcset="img/komnata-480.webp 480w, img/komnata-960.webp 960w, img/komnata-1202.webp 1202w" sizes="(max-width:760px) 100vw, 50vw" width="1202" height="1600" alt="Кухня-гостиная с лампами и лестницей в мансарду" loading="lazy"></button><figcaption>Кухня-гостиная</figcaption></figure>
+<figure class=""><button type="button" class="shot"><img src="img/spalnya-1202.webp" srcset="img/spalnya-480.webp 480w, img/spalnya-960.webp 960w, img/spalnya-1202.webp 1202w" sizes="(max-width:760px) 50vw, 25vw" width="1202" height="1600" alt="Спальня с двуспальной кроватью у окна" loading="lazy"></button><figcaption>Спальня внизу</figcaption></figure>
+<figure class=""><button type="button" class="shot"><img src="img/spalnya2-687.webp" srcset="img/spalnya2-480.webp 480w, img/spalnya2-687.webp 687w" sizes="(max-width:760px) 50vw, 25vw" width="687" height="1230" alt="Вторая спальня с двуспальной кроватью" loading="lazy"></button><figcaption>Вторая спальня внизу</figcaption></figure>
+<figure class=""><button type="button" class="shot"><img src="img/mansarda-1202.webp" srcset="img/mansarda-480.webp 480w, img/mansarda-960.webp 960w, img/mansarda-1202.webp 1202w" sizes="(max-width:760px) 50vw, 25vw" width="1202" height="1600" alt="Мансарда с лоскутными покрывалами" loading="lazy"></button><figcaption>Мансарда</figcaption></figure>
+<figure class=""><button type="button" class="shot"><img src="img/kuhnya-708.webp" srcset="img/kuhnya-480.webp 480w, img/kuhnya-708.webp 708w" sizes="(max-width:760px) 50vw, 25vw" width="708" height="1268" alt="Кухня с мойкой, чайником и посудой" loading="lazy"></button><figcaption>Кухня</figcaption></figure>
+</div>
+<dl class="has">
+<div><dt>Спать</dt><dd>Две двуспальные кровати внизу и два двуспальных места в мансарде. Бельё, полотенца и пледы</dd></div>
+<div><dt>Готовить</dt><dd>Холодильник, плитка, СВЧ, чайник и посуда</dd></div>
+<div><dt>Мыться</dt><dd>Горячая вода, душ, биотуалет. Есть отопление</dd></div>
+<div><dt>С питомцем</dt><dd>Можно, предупредите заранее</dd></div>
+</dl>
+</section>
+
+<section class="shore" id="bereg">
+<div class="wide"><img src="img/bereg-1440.webp" srcset="img/bereg-480.webp 480w, img/bereg-960.webp 960w, img/bereg-1440.webp 1440w" sizes="100vw" width="1440" height="1080" alt="Скамьи и костровище у воды рядом с домом" loading="lazy" style="object-position:50% 62%"></div>
+<div class="near">
+<div class="lft">
+<h2>Берег и баня</h2>
+<p>Дом стоит у самой воды. Здесь костровище, мангал, коптильня и весельная лодка, сап-борд можно взять в аренду.</p>
+<figure class="land"><button type="button" class="shot"><img src="img/banya-1440.webp" srcset="img/banya-480.webp 480w, img/banya-960.webp 960w, img/banya-1440.webp 1440w" sizes="(max-width:760px) 100vw, 50vw" width="1440" height="972" alt="Баня с крытой террасой" loading="lazy" style="object-position:50% 60%"></button><figcaption>Баня. Топим по заказу, оплачивается отдельно</figcaption></figure>
+</div>
+<figure class=""><button type="button" class="shot"><img src="img/veranda-960.webp" srcset="img/veranda-480.webp 480w, img/veranda-960.webp 960w" sizes="(max-width:760px) 50vw, 25vw" width="960" height="1280" alt="Веранда со столом и видом на озеро" loading="lazy" style="object-position:50% 60%"></button><figcaption>Веранда со столом</figcaption></figure>
+<figure class=""><button type="button" class="shot"><img src="img/veranda-vid-1200.webp" srcset="img/veranda-vid-480.webp 480w, img/veranda-vid-960.webp 960w, img/veranda-vid-1200.webp 1200w" sizes="(max-width:760px) 50vw, 25vw" width="1200" height="1600" alt="Гамак на веранде и озеро" loading="lazy"></button><figcaption>Вид с веранды</figcaption></figure>
+</div>
+</section>
+
+<section class="said">
+<div>
+<h2>Что пишут гости</h2>
+<p>5,0 из 5 во ВКонтакте, 13 оценок. <a href="https://vk.ru/sparrowsnest_guesthouse">Читать все отзывы</a></p>
+</div>
+<div>
+<blockquote><p>Про виды с веранды и рыбалку можно рассказывать очень много и долго</p><cite>Дима</cite></blockquote>
+<blockquote><p>Рекомендую и баню – очень мягкий пар и окунаться в Онегу с видом на Кижи – особое удовольствие</p><cite>Лариса</cite></blockquote>
+</div>
+</section>
+
+<section class="road" id="doroga">
+<div class="txt">
 <h2>Как добраться</h2>
-<div>
-<p class="lead">Добираться нужно по воде. Встречаем и провожаем с острова Кижи или из деревни Оятевщина.</p>
-<p>До Оятевщины можно доехать на машине, а до Кижей из Петрозаводска летом ходит «Метеор». Напишите, когда будете, и Иван вас заберёт.</p>
-<p>Нас зовут Ваня, Лена и Рома Воробьёвы. Дом мы построили сами и живём рядом: встречаем, размещаем, рассказываем про эти места и топим баню.</p>
+<p>Последний отрезок по воде. Встретим вас на катере и отвезём обратно, время согласуем заранее.</p>
+<h3>Летом без машины</h3>
+<p>Из Петрозаводска на «Метеоре» до острова Кижи, там встречаем.</p>
+<h3>На машине</h3>
+<p>До деревни Оятевщина, там встречаем.</p>
 </div>
+<div class="map"><iframe src="https://yandex.ru/map-widget/v1/?ll=35.235%2C62.062&z=13&pt=35.249681%2C62.054582%2Cpm2rdm" title="Воробьиное гнездо на карте" loading="lazy"></iframe><button type="button" class="mapcover" aria-label="Включить управление картой"></button></div>
 </section>
-<section class="view">
-<div class="view-head">
-<h2>Вид в разное время</h2>
-<div class="tabs" role="tablist" aria-label="Время суток"><button type="button" role="tab" data-v="utro" aria-selected="false">Утро</button><button type="button" role="tab" data-v="den" aria-selected="false">День</button><button type="button" role="tab" data-v="zakat" aria-selected="false">Закат</button><button type="button" role="tab" data-v="noch" aria-selected="true">Ночь</button></div>
+
+<section class="book" id="bron">
+<div class="txt">
+<h2>Цены и даты</h2>
+<p>9 000–13 000 ₽ за сутки за весь дом, баня оплачивается отдельно.</p>
 </div>
-<div class="stage"><figure data-v="utro" hidden><img src="img/veranda-vid-1200.webp" srcset="img/veranda-vid-480.webp 480w, img/veranda-vid-960.webp 960w, img/veranda-vid-1200.webp 1200w" sizes="100vw" width="1200" height="1600" alt="Вид с веранды на озеро и дальний берег" loading="lazy" style="object-position:50% 45%"><figcaption>Кофе на веранде, гамак и вид на озеро.</figcaption></figure><figure data-v="den" hidden><img src="img/bereg-1440.webp" srcset="img/bereg-480.webp 480w, img/bereg-960.webp 960w, img/bereg-1440.webp 1440w" sizes="100vw" width="1440" height="1080" alt="Берег у дома: костровище, скамьи и озеро" loading="lazy" style="object-position:50% 60%"><figcaption>Весельная лодка, рыбалка, мангал и коптильня у воды.</figcaption></figure><figure data-v="zakat" hidden><img src="img/zakat-1280.webp" srcset="img/zakat-480.webp 480w, img/zakat-960.webp 960w, img/zakat-1280.webp 1280w" sizes="100vw" width="1280" height="960" alt="Солнце садится в озеро рядом с Кижским погостом" loading="lazy" style="object-position:50% 55%"><figcaption>Солнце садится за озером, купола Кижей видно на горизонте.</figcaption></figure><figure data-v="noch"><img src="img/siyanie-1280.webp" srcset="img/siyanie-480.webp 480w, img/siyanie-960.webp 960w, img/siyanie-1280.webp 1280w" sizes="100vw" width="1280" height="960" alt="Северное сияние над озером и подсвеченные церкви Кижей" loading="lazy" style="object-position:60% 60%"><figcaption>Над Кижами бывает северное сияние.</figcaption></figure></div>
-</section>
-<section class="banya">
-<img src="img/banya-kamni-1440.webp" srcset="img/banya-kamni-480.webp 480w, img/banya-kamni-960.webp 960w, img/banya-kamni-1440.webp 1440w" sizes="100vw" width="1440" height="972" alt="Баня с террасой и камни на берегу" loading="lazy" style="object-position:40% 50%">
-<div>
-<h2>Баня</h2>
-<p>Топим по заказу, оплачивается отдельно. Напишите о ней, когда бронируете.</p>
-<p><a class="btn light" href="dom.html#banya">Про баню</a></p>
+<div class="cal">
+<div class="calnav"><button type="button" class="prev" aria-label="Предыдущий месяц">←</button><button type="button" class="next" aria-label="Следующий месяц">→</button></div>
+<div class="months"></div>
+<p class="key"><span class="k-busy">7</span>занято<span class="k-sel">7</span>ваши даты</p>
 </div>
-</section>
-<section class="words">
-<h2>Отзывы гостей</h2>
-<p class="rate">Оценка 5,0 из 5 в ВК</p>
-<blockquote><p>«Про виды с веранды и рыбалку можно рассказывать очень много и долго»</p><cite>Дима</cite></blockquote>
-<blockquote><p>«Рекомендую и баню – очень мягкий пар и окунаться в Онегу с видом на Кижи – особое удовольствие»</p><cite>Лариса</cite></blockquote>
-</section>
-<section class="end">
-<h2>Свободные даты</h2>
-<form class="quick" action="bron.html" method="get">
-<label>Заезд<input type="date" name="from" min="2026-12-31"></label>
-<label>Выезд<input type="date" name="to" min="2027-01-01"></label>
-<label>Гостей<select name="g"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
-<button class="btn solid" type="submit">Посмотреть даты</button>
+<form id="order" novalidate>
+<div class="sum" aria-live="polite"><p class="dates">Даты пока не выбраны</p><p class="total">Отметьте в календаре заезд и выезд</p></div>
+<div class="two"><label>Гостей<select name="g"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+<label>Прогулка<select name="trip"><option value="">Без прогулки</option><option>Вокруг острова Кижи</option><option>Кижское ожерелье</option><option>Оленьи острова</option><option>Рыбалка в Кижских шхерах</option></select></label></div>
+<label class="check"><input type="checkbox" name="banya">Истопить баню</label>
+<label>Имя<input name="name" autocomplete="name"></label>
+<label>Телефон<input name="phone" type="tel" autocomplete="tel" inputmode="tel"></label>
+<label class="check"><input type="checkbox" name="ok"><span>Даю согласие на <a href="policy.html">обработку персональных данных</a></span></label>
+<p class="err" role="alert"></p>
+<button class="btn white" type="submit">Отправить заявку</button>
+<p class="note">Перезвоним, подтвердим даты и назовём точную цену. Можно и сразу: <a href="tel:+79062074613">8 906 207-46-13</a> или <a class="vk" href="https://vk.me/sparrowsnest_guesthouse"><img src="img/vk.svg" width="20" height="20" alt="">ВКонтакте</a></p>
 </form>
-<p class="acts"><a class="btn" href="https://vk.me/sparrowsnest_guesthouse">Написать в ВК</a></p>
+<div class="done" hidden><h3>Заявка готова</h3><p class="what"></p><p>Перезвоним и подтвердим бронь. Наш номер: <a href="tel:+79062074613">8 906 207-46-13</a></p></div>
 </section>
 </main>
 <footer>
-<div class="map"><iframe src="https://yandex.ru/map-widget/v1/?ll=35.249681%2C62.054582&z=11&pt=35.249681%2C62.054582%2Cpm2rdm" title="Воробьиное гнездо на карте" loading="lazy"></iframe><button type="button" class="mapcover" aria-label="Включить управление картой"></button></div>
 <div class="foot">
 <img src="img/logo-full-w.svg" width="272" height="347" alt="КижиБлиже, Воробьиное гнездо">
 <div>
 <p class="fname">Воробьиное гнездо</p>
 <p>Республика Карелия, Медвежьегорский округ,<br>деревня Воробьи, 10А</p>
-<p><a href="tel:+79062074613">8 906 207-46-13</a><br><a href="https://vk.me/sparrowsnest_guesthouse">Написать в ВК</a><br><a href="https://vk.ru/sparrowsnest_guesthouse">Наша группа ВК</a></p>
+<p><a href="tel:+79062074613">8 906 207-46-13</a><br><a class="vk" href="https://vk.me/sparrowsnest_guesthouse"><img src="img/vk.svg" width="20" height="20" alt="">Написать во ВКонтакте</a><br><a href="https://vk.ru/sparrowsnest_guesthouse">Группа с новостями</a></p>
 </div>
 <div class="legal">
 <p>Воробьев Иван Сергеевич<br>ИНН 100116704376</p>
@@ -96,6 +132,7 @@
 </div>
 </div>
 </footer>
+<div class="lb" hidden><img alt=""><p></p><button type="button" class="lp" aria-label="Предыдущее фото">←</button><button type="button" class="ln" aria-label="Следующее фото">→</button><button type="button" class="lx">Закрыть</button></div>
 <script src="app.js" defer></script>
 </body>
 </html>
