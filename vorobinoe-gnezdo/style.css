@@ -113,6 +113,8 @@ label.check input{width:20px;height:20px;accent-color:#fff;flex:none}
 .err:empty{display:none}
 .book .btn{justify-self:start;max-width:100%}
 .note{font-size:15px;color:#f1e2e0}
+.demo{font-size:15px;color:#fff;border-top:1px solid #ffffff55;padding-top:12px}
+select:disabled{opacity:1;color:#5d5654;cursor:default}
 .done{display:grid;gap:12px;font-size:19px}
 .done h3{font-size:26px}
 .done[hidden],#order[hidden]{display:none}

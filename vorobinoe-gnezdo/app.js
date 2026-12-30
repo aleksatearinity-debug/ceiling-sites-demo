@@ -55,7 +55,18 @@ const nights=n=>{const a=n%10,b=n%100;return a===1&&b!==11?'ночь':a>=2&&a<=4
 const say=d=>`${d.getDate()} ${gen[d.getMonth()]}`;
 const money=n=>n.toLocaleString('ru-RU');
 const send=$('[type=submit]',form);
+const trip=form.elements.trip,none=trip.options[0],fish=[...trip.options].find(o=>o.text.startsWith('Рыбалка'));
+const boat=d=>d.getMonth()>=4&&d.getMonth()<=9;
+function trips(){
+const ice=!!from&&!boat(from)&&!(to&&boat(to));
+const early=!!to&&to.getMonth()<6&&!ice;
+[...trip.options].slice(1).forEach(o=>o.hidden=o.disabled=ice||(early&&o===fish));
+if(trip.selectedOptions[0]?.disabled)trip.value='';
+none.text=ice?'Катер не ходит':'Без прогулки';
+trip.disabled=ice;
+}
 function summary(){
+trips();
 send.textContent=from&&to?`Отправить заявку на ${from.getMonth()===to.getMonth()?from.getDate():say(from)}–${say(to)}`:'Отправить заявку';
 const dates=$('.sum .dates'),total=$('.sum .total');
 if(!from){dates.textContent='Даты пока не выбраны';total.textContent='Отметьте в календаре заезд и выезд';return}
