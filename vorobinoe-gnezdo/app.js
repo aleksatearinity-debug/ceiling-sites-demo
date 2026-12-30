@@ -1,8 +1,24 @@
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const burger=$('.burger'),nav=$('#nav');
 burger.addEventListener('click',()=>{const o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
-const cover=$('.mapcover');
-if(cover)cover.addEventListener('click',()=>cover.remove());
+const map=$('.map');
+if(map&&'IntersectionObserver' in window){
+const io=new IntersectionObserver(e=>{
+if(!e[0].isIntersecting)return;
+io.disconnect();
+const s=document.createElement('script');s.src='https://api-maps.yandex.ru/2.1/?lang=ru_RU';
+s.onload=()=>window.ymaps&&ymaps.ready(()=>{
+const at=map.dataset.at.split(',').map(Number);
+const m=new ymaps.Map($('.live',map),{center:[62.06,35.235],zoom:12,controls:['zoomControl']},{suppressMapOpenBlock:true,yandexMapDisablePoiInteractivity:true});
+m.behaviors.disable('scrollZoom');
+if(matchMedia('(pointer:coarse)').matches)m.behaviors.disable('drag');
+m.geoObjects.add(new ymaps.Placemark(at,{hintContent:'Воробьиное гнездо'},{preset:'islands#redIcon'}));
+map.classList.add('on');
+});
+document.head.append(s);
+},{rootMargin:'300px'});
+io.observe(map);
+}
 $$('#nav a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');burger.setAttribute('aria-expanded',false)}));
 const lb=$('.lb'),shots=$$('.shot');
 if(shots.length){
